@@ -60,4 +60,17 @@ describe('AccountsStore', () => {
     expect(router.url).toBe('/dashboard?tab=pending&status=Under%20review');
     backend.expectOne((req) => req.params.get('status') === 'Under review').flush([]);
   });
+
+  it('moves a page past the end to the last page', async () => {
+    backend.expectOne((req) => req.url === '/api/accounts').flush([]);
+    await router.navigateByUrl('/dashboard?page=9&size=7');
+    backend
+      .expectOne((req) => req.params.get('_page') === '9')
+      .flush([], { headers: { 'X-Total-Count': '26' } });
+    TestBed.tick();
+    await new Promise((resolve) => setTimeout(resolve));
+
+    expect(router.url).toBe('/dashboard?page=3');
+    backend.expectOne((req) => req.params.get('_page') === '3').flush([]);
+  });
 });
