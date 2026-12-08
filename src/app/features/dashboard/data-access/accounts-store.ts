@@ -8,18 +8,21 @@ import { keepPrevious, toLoadState } from '@shared/utils/to-load-state';
 import { distinctUntilChanged, map, merge, Subject, switchMap } from 'rxjs';
 import { AccountsApi } from './accounts-api';
 import {
+  type AccountGroupKey,
   type AccountsQuery,
   applyPatch,
   type AccountSortKey,
   isSameQuery,
   nextSort,
+  parseAccountsGroup,
   parseAccountsQuery,
+  type SortOrder,
   toQueryParams,
 } from './accounts-query';
 
 /**
- * Accounts table, on the dashboard ("My accounts") and on the Accounts page. The URL is the source of truth: this store reads the query
- * from it and writes changes back through the router, never into its own state.
+ * "My accounts" on the dashboard. The URL is the source of truth: this store reads the
+ * query from it and writes changes back through the router, never into its own state.
  */
 const LOADING: LoadState<Page<AccountRow>> = { status: 'loading' };
 
@@ -29,12 +32,11 @@ export class AccountsStore {
   readonly #router = inject(Router);
   readonly #reload$ = new Subject<void>();
 
-  readonly #query$ = inject(ActivatedRoute).queryParamMap.pipe(
-    map(parseAccountsQuery),
-    distinctUntilChanged(isSameQuery),
-  );
+  readonly #params$ = inject(ActivatedRoute).queryParamMap;
+  readonly #query$ = this.#params$.pipe(map(parseAccountsQuery), distinctUntilChanged(isSameQuery));
 
   readonly query = toSignal(this.#query$, { requireSync: true });
+  readonly groupBy = toSignal(this.#params$.pipe(map(parseAccountsGroup)), { requireSync: true });
 
   readonly state = toSignal(
     merge(this.#query$, this.#reload$.pipe(map(() => this.query()))).pipe(
@@ -79,6 +81,19 @@ export class AccountsStore {
   /** Ascending, then descending, then back to the default order. */
   sortBy(key: AccountSortKey): void {
     this.patchQuery(nextSort(this.query(), key));
+  }
+
+  /** From the Sort menu: a field and an order, or null for the default order. */
+  setSort(sort: AccountSortKey | null, order: SortOrder): void {
+    this.patchQuery({ sort, order: sort ? order : 'asc' });
+  }
+
+  setGroup(group: AccountGroupKey | null): void {
+    void this.#router.navigate([], {
+      queryParams: { group },
+      queryParamsHandling: 'merge',
+      scroll: 'manual',
+    });
   }
 
   resetFilters(): void {

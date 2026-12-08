@@ -16,4 +16,6 @@ export { type SortDirection, SortButton } from './sort-button';
 export { PageSection } from './page-section';
 export { FormField, InputDirective } from './form-field';
 export { RowLink } from './row-link';
-export { Menu, MenuItem } from './menu';
+export { Menu, MenuItem, MenuItemCheckbox, MenuItemRadio } from './menu';
+export { type Choice, type ChoiceGroup, ChoiceMenu } from './choice-menu';
+export { SearchField } from './search-field';

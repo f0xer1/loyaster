@@ -57,6 +57,7 @@ npm start           # app on http://localhost:4200; /api is proxied to port 3001
 - **Back to the list.** Filter "My accounts", open an account, then press **Accounts** in the nav or the breadcrumb: you land on "My accounts" with the same filters. Back returns to the scroll position you left.
 - **Rollback.** Add a policy whose number starts with `FAIL-`, for example `FAIL-0001`. The row appears at once, the API returns 500, and the row is removed. The dialog stays open with the values still filled in.
 - **Async validation.** Type `17030212` as a policy number: it is already taken.
+- **Messages.** In Communication, Filter by state or attachments and Group by sender; the default view keeps new messages first.
 - **Replies.** On Maritime Logistics (`/accounts/103`), press **Reply** on a message and send a reply. The message moves to "Responded" with your reply in its thread. A reply that starts with `FAIL-` makes the API return 500: the form stays open with your text and shows the reason.
 - **Errors.** Stop the API and reload: each widget shows its own error with a Retry button, and a toast explains the network problem.
 
@@ -71,7 +72,7 @@ The mock API keeps its data in memory. Restart it to get the original seed back.
 | `AccountsStore`      | Dashboard | the "My accounts" query (read from the URL), the page of rows, total, page count, active filter count |
 | `WorkQueueStore`     | Dashboard | the tab (from the URL), items, tab counters                                                           |
 | `AccountDetailStore` | Account   | winnability, messages, recommendations, with an optimistic "Applied" overlay                          |
-| `PoliciesStore`      | Account   | policies, derived totals and exposure, optimistic save with rollback                                  |
+| `PoliciesStore`      | Account   | policies, derived rows and exposure, optimistic save with rollback                                    |
 
 Every store has the same shape:
 
@@ -80,7 +81,7 @@ Every store has the same shape:
 - command methods;
 - one RxJS pipeline per data source that ends in `toSignal`.
 
-Derived values are always `computed`, never stored. This covers the table range label, the policies `TOTAL` row with premium-weighted rate change and loss ratio, the exposure chart and the work queue counters.
+Derived values are always `computed`, never stored. This covers the table range label, the policies `TOTAL` row with premium-weighted rate change and loss ratio (over the rows the Policies search and filters leave), the exposure chart and the work queue counters.
 
 **The URL is the only source of truth for the dashboard tables** ([ADR 0003](docs/adr/0003-url-as-source-of-truth.md)):
 
@@ -148,7 +149,7 @@ Full table: [ADR 0006](docs/adr/0006-data-fetching-and-caching.md).
 - [x] **Dashboard:**
   - work queue with tabs (roving tabindex, URL state);
   - portfolio goals, quick actions, market intelligence;
-  - "My accounts" with server-side search, status / appetite filters, sort on ten columns, paging and page size, all in the URL.
+  - "My accounts" with server-side search, status / appetite filters, sort on eleven columns (headers or the Sort menu), paging and page size, all in the URL. Group arranges the rows of the page by status, line or appetite (`group` in the URL, no new request). "+ New" is a stub like the quick actions.
 - [x] **Navigation**: the header (greeting and main nav) stays pinned while the page scrolls, on screens at least 768 px wide and 640 px tall. "Accounts" leads to "My accounts" on the dashboard (`/dashboard#my-accounts`) from any page, and is the current item on account pages. See [Navigation and scrolling](#navigation-and-scrolling).
 - [x] **Account page:**
   - resolver with a cached detail request;

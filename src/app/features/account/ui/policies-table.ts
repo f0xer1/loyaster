@@ -18,6 +18,7 @@ import {
 } from '@shared/ui';
 import { lossRatioTone } from '@shared/utils/tone';
 import { type PoliciesTotals, type PolicyRow } from '../data-access/policy-math';
+import { type PolicyGroup } from '../policies-panel/policy-view';
 
 /** A rate increase above this is flagged in red. */
 const HIGH_RATE_CHANGE = 5;
@@ -43,7 +44,11 @@ const HIGH_RATE_CHANGE = 5;
   templateUrl: './policies-table.html',
 })
 export class PoliciesTable {
+  /** All policies; decides between loading, error, "no policies yet" and the table. */
   readonly state = input.required<LoadState<readonly PolicyRow[]>>();
+  /** The rows to show after search and filters, grouped; a group without label is ungrouped. */
+  readonly groups = input.required<readonly PolicyGroup[]>();
+  /** Totals of the rows shown. */
   readonly totals = input.required<PoliciesTotals>();
   readonly canEdit = input(false);
   /** Row saved last; highlighted so the user sees where it went. */

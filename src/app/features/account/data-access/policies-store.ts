@@ -7,11 +7,12 @@ import { toLoadState } from '@shared/utils/to-load-state';
 import { defer, finalize, type Observable, Subject, switchMap, tap } from 'rxjs';
 import { AccountApi } from './account-api';
 import { PoliciesApi } from './policies-api';
-import { computeExposure, computeTotals, type PolicyRow, toRow } from './policy-math';
+import { computeExposure, type PolicyRow, toRow } from './policy-math';
 
 /**
- * Policies of one account. Totals, exposure and cards are derived, so an optimistic
- * row changes them at once and a rollback restores them without extra code.
+ * Policies of one account. Rows, exposure and cards are derived (the table's TOTAL is
+ * computed from the rows it shows), so an optimistic row changes them at once and a
+ * rollback restores them without extra code.
  */
 @Injectable()
 export class PoliciesStore {
@@ -48,7 +49,6 @@ export class PoliciesStore {
         return { status: 'error', error: state.error };
     }
   });
-  readonly totals = computed(() => computeTotals(this.#policies()));
   readonly exposure = computed(() => computeExposure(this.#policies()));
 
   constructor() {
