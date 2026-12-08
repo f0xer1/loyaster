@@ -15,11 +15,13 @@ Option 2:
 ```
 features/account/
   account.routes.ts       routes, resolver, guard, store providers
-  account-page.ts/.html   the only smart component of the page
+  account-page/           the only smart component of the page
   data-access/            API services, stores, resolver, pure maths
-  ui/                     presentational components
+  ui/                     presentational components, one folder each
   policy-form/            the routed dialog, its form model and validators
 ```
+
+Every component has its own folder: `name.ts` (class only), `name.html`, `name.spec.ts`, and `name.css` only when it has styles of its own. Tailwind classes live in the template, so most components have no stylesheet.
 
 `policy-form/` is a separate folder because the dialog is a second smart component with its own route.
 

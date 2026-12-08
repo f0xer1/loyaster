@@ -1,0 +1,10 @@
+<button
+  type="button"
+  class="-mx-1 inline-flex items-center gap-1 rounded-sm px-1 uppercase hover:text-fg"
+  [class.text-link]="direction() !== 'none'"
+  [attr.aria-label]="ariaLabel()"
+  (click)="sortToggle.emit()"
+>
+  <ng-content />
+  <ui-icon [name]="icon()" [size]="12" />
+</button>

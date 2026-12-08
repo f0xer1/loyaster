@@ -1,0 +1,6 @@
+<ui-icon [name]="icon()" [size]="24" class="text-fg-muted" />
+<p class="font-semibold">{{ title() }}</p>
+@if (message(); as text) {
+  <p class="max-w-sm text-fg-muted">{{ text }}</p>
+}
+<ng-content />

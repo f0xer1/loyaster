@@ -1,0 +1,16 @@
+<span aria-hidden="true" class="inline-flex gap-1">
+  @for (step of steps; track step) {
+    <span
+      class="size-2 rounded-full border-[1.5px] border-primary"
+      [class.bg-primary]="step <= rank()"
+    ></span>
+  }
+</span>
+@if (showLabel()) {
+  <span
+    aria-hidden="true"
+    [class]="compact() ? 'hidden text-fg-secondary @min-[86rem]:inline' : 'text-fg-secondary'"
+  >
+    {{ level() }}
+  </span>
+}

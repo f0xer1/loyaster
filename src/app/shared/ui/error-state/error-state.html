@@ -1,0 +1,6 @@
+<ui-icon name="alert" [size]="24" class="text-danger-fg" />
+<p>{{ error().message }}</p>
+<button type="button" uiButton variant="outline" size="sm" (click)="retry.emit()">
+  <ui-icon name="retry" [size]="14" />
+  Try again
+</button>

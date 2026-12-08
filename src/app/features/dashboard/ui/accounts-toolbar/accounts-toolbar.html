@@ -1,0 +1,26 @@
+<ui-search-field label="Search accounts" [value]="query()" (valueChange)="typed$.next($event)" />
+<app-accounts-filter [value]="filter()" (apply)="filterChange.emit($event)" />
+<ui-choice-menu
+  label="Sort"
+  icon="arrow-up-down"
+  [groups]="sortChoices"
+  [selected]="sortSelection()"
+  (selectedChange)="emitSort($event)"
+/>
+<ui-choice-menu
+  label="Group"
+  icon="layers"
+  [groups]="groupings"
+  [selected]="[groupChoice(groupBy())]"
+  (selectedChange)="groupChange.emit(groupFromChoice($event[0]))"
+/>
+<button type="button" uiButton size="sm" (click)="create.emit()">
+  <ui-icon name="plus" [size]="14" />
+  New
+</button>
+@if (hasActiveFilters()) {
+  <button type="button" uiButton variant="ghost" size="sm" (click)="resetFilters.emit()">
+    <ui-icon name="close" [size]="14" />
+    Reset
+  </button>
+}

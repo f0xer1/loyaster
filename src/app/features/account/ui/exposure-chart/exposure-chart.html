@@ -1,0 +1,22 @@
+@if (!slices()) {
+  <ui-skeleton>
+    <div class="grid gap-3">
+      @for (bar of [1, 2, 3, 4]; track bar) {
+        <div class="ghost h-4.5"></div>
+      }
+    </div>
+  </ui-skeleton>
+} @else if (bars().length) {
+  <ul role="img" [attr.aria-label]="description()" class="grid gap-3">
+    @for (bar of bars(); track bar.lob) {
+      <li aria-hidden="true" class="grid grid-cols-[minmax(0,1fr)_9.5rem] items-center gap-3">
+        <ui-bar [value]="bar.share" [thin]="true" label="" />
+        <span class="truncate text-xs">
+          {{ bar.lob }}: <b>{{ bar.text }}</b>
+        </span>
+      </li>
+    }
+  </ul>
+} @else {
+  <p class="text-fg-muted">No policies yet.</p>
+}

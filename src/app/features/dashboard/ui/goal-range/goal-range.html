@@ -1,0 +1,32 @@
+<p class="mb-9 text-2xs tracking-wide text-fg-secondary uppercase">{{ goal().label }}</p>
+<div role="img" [attr.aria-label]="description()" class="relative mb-7">
+  <span
+    aria-hidden="true"
+    class="absolute bottom-full mb-1 -translate-x-1/2 text-2xs whitespace-nowrap text-fg-muted"
+    [style.left.%]="targetAt()"
+  >
+    TG: {{ targetText() }}
+    <span class="block text-center leading-none text-primary">▼</span>
+  </span>
+  <div aria-hidden="true" class="flex h-4 overflow-hidden rounded-full">
+    @for (band of bands(); track $index) {
+      <span [class]="band.cls" [style.flex-grow]="band.width"></span>
+    }
+  </div>
+  <b
+    aria-hidden="true"
+    class="absolute top-0 -translate-x-1/2 text-2xs leading-4 text-on-status"
+    [style.left.%]="valueAt()"
+  >
+    {{ valueText() }}
+  </b>
+  <span
+    aria-hidden="true"
+    class="absolute top-full mt-0.5 -translate-x-1/2 text-2xs font-semibold whitespace-nowrap uppercase"
+    [class]="verdict().cls"
+    [style.left.%]="valueAt()"
+  >
+    <span class="block text-center leading-none">▲</span>
+    {{ verdict().short }}
+  </span>
+</div>

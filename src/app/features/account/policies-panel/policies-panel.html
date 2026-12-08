@@ -1,0 +1,31 @@
+<div class="flex flex-wrap items-center gap-2">
+  <ui-search-field
+    label="Search policies"
+    [value]="term.value()"
+    (valueChange)="typed$.next($event)"
+  />
+  <ui-choice-menu
+    label="Filter"
+    [multiple]="true"
+    [groups]="filterGroups()"
+    [selected]="filters.value()"
+    (selectedChange)="filters.set($event)"
+  />
+  <ui-choice-menu
+    label="Group"
+    icon="layers"
+    [groups]="groupings"
+    [selected]="[groupBy.value()]"
+    (selectedChange)="setGroupBy($event)"
+  />
+</div>
+<app-policies-table
+  [state]="state()"
+  [groups]="groups()"
+  [totals]="totals()"
+  [canEdit]="canEdit()"
+  [highlightId]="highlightId()"
+  (add)="add.emit()"
+  (edit)="edit.emit($event)"
+  (retry)="retry.emit()"
+/>

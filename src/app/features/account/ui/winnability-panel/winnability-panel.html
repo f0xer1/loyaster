@@ -1,0 +1,53 @@
+@let current = state();
+@switch (current.status) {
+  @case ('error') {
+    <ui-error-state [error]="current.error" />
+  }
+  @default {
+    @if (report(); as data) {
+      <div class="grid gap-4 lg:grid-cols-3">
+        <ui-card tone="raised" heading="Overall Score" [level]="3">
+          <p class="flex flex-wrap items-center gap-3 text-2xl font-bold">
+            {{ data.score }}%
+            <ui-winnability-badge [level]="level()" class="text-sm font-normal" />
+          </p>
+        </ui-card>
+        <ui-card tone="raised" heading="Historical trend" [level]="3">
+          <app-trend-chart [points]="data.history" label="Winnability trend" />
+        </ui-card>
+        <ui-card tone="raised" heading="Position" [level]="3">
+          <ul class="grid gap-2">
+            @for (bar of position(); track bar.label) {
+              <li class="grid grid-cols-[minmax(0,1fr)_9rem] items-center gap-3">
+                <ui-bar
+                  [value]="bar.value"
+                  [thin]="true"
+                  [label]="bar.label + ': ' + bar.value + '%'"
+                />
+                <span class="text-xs" [class.text-fg-muted]="!bar.own">
+                  {{ bar.label }}: <b>{{ bar.value }}%</b>
+                </span>
+              </li>
+            }
+          </ul>
+        </ui-card>
+      </div>
+      <div class="mt-4 grid gap-4 lg:grid-cols-2">
+        <app-factor-list heading="Increasing Winnability" [factors]="increasing()" tone="success" />
+        <app-factor-list heading="Decreasing Winnability" [factors]="decreasing()" tone="warning" />
+      </div>
+    } @else {
+      <ui-skeleton>
+        <div class="grid gap-4 lg:grid-cols-3">
+          <div class="ghost h-38 rounded-lg"></div>
+          <div class="ghost h-38 rounded-lg"></div>
+          <div class="ghost h-38 rounded-lg"></div>
+        </div>
+        <div class="mt-4 grid gap-4 lg:grid-cols-2">
+          <div class="ghost h-72 rounded-lg"></div>
+          <div class="ghost h-72 rounded-lg"></div>
+        </div>
+      </ui-skeleton>
+    }
+  }
+}

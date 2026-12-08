@@ -1,6 +1,6 @@
 import { type Account } from '@shared/models/account';
 import { formatFileSize } from '@shared/utils/format';
-import { type DetailsSection } from './ui/details-nav';
+import { type DetailsSection } from './ui/details-nav/details-nav';
 
 const DECISION_SUPPORT = [
   { id: 'winnability', label: 'Winnability' },

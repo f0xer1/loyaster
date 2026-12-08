@@ -1,0 +1,27 @@
+<app-navigation-progress />
+<a
+  href="#main"
+  class="sr-only rounded-sm bg-primary-solid px-3 py-2 text-on-primary focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50"
+  (click)="skipToMain($event)"
+>
+  Skip to main content
+</a>
+<!-- Below CDK overlays (z-index 1000), so menus and dialogs still cover it. -->
+<header
+  appStickyHeader
+  class="z-30 bg-bg sticky-header:sticky sticky-header:top-0 sticky-header:border-b sticky-header:border-line"
+>
+  <app-top-bar />
+  <div class="mx-auto max-w-page px-4 sm:px-6 lg:px-8">
+    <app-main-nav [items]="navItems" class="block py-3" />
+  </div>
+</header>
+<div class="mx-auto max-w-page px-4 sm:px-6 lg:px-8">
+  <main #main id="main" tabindex="-1" class="relative pt-4 pb-12 focus:outline-none">
+    <router-outlet />
+    @if (pendingPage()) {
+      <app-page-skeleton />
+    }
+  </main>
+</div>
+<app-toast-outlet />

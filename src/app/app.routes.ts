@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import { type ActivatedRouteSnapshot, RedirectCommand, Router, type Routes } from '@angular/router';
 import { toSection } from '@core/navigation/section-link';
-import { NotFoundPage } from './shell/not-found-page';
+import { NotFoundPage } from './shell/not-found-page/not-found-page';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'dashboard' },

@@ -248,4 +248,6 @@ e2e/               Playwright scenarios
 docs/adr/          architecture decision records
 ```
 
+Each component has its own folder with `name.ts`, `name.html` and `name.spec.ts` ([ADR 0010](docs/adr/0010-feature-folder-structure.md)).
+
 Module boundaries are enforced by ESLint: see [ADR 0009](docs/adr/0009-module-boundaries.md). All decisions are listed in [docs/adr](docs/adr/README.md).

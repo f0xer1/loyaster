@@ -1,0 +1,6 @@
+<p class="mb-1 text-2xs tracking-wide text-fg-secondary uppercase">{{ goal().label }}</p>
+<div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+  <ui-bar [value]="percent()" [label]="description()">{{ goal().value | money }}</ui-bar>
+  <b aria-hidden="true">{{ goal().target[1] | money }}</b>
+</div>
+<p aria-hidden="true" class="mt-1 text-center text-xs text-fg-muted">{{ percent() }}%</p>

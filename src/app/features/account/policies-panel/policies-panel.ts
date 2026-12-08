@@ -6,7 +6,7 @@ import { debounceTime, map, Subject } from 'rxjs';
 import { dataOf, type LoadState } from '@shared/models/load-state';
 import { ChoiceMenu, SearchField } from '@shared/ui';
 import { computeTotals, type PolicyRow } from '../data-access/policy-math';
-import { PoliciesTable } from '../ui/policies-table';
+import { PoliciesTable } from '../ui/policies-table/policies-table';
 import {
   filterPolicies,
   groupPolicies,
@@ -22,39 +22,7 @@ import {
   selector: 'app-policies-panel',
   imports: [ChoiceMenu, SearchField, PoliciesTable],
   host: { class: 'grid grid-cols-[minmax(0,1fr)] gap-4' },
-  template: `
-    <div class="flex flex-wrap items-center gap-2">
-      <ui-search-field
-        label="Search policies"
-        [value]="term.value()"
-        (valueChange)="typed$.next($event)"
-      />
-      <ui-choice-menu
-        label="Filter"
-        [multiple]="true"
-        [groups]="filterGroups()"
-        [selected]="filters.value()"
-        (selectedChange)="filters.set($event)"
-      />
-      <ui-choice-menu
-        label="Group"
-        icon="layers"
-        [groups]="groupings"
-        [selected]="[groupBy.value()]"
-        (selectedChange)="setGroupBy($event)"
-      />
-    </div>
-    <app-policies-table
-      [state]="state()"
-      [groups]="groups()"
-      [totals]="totals()"
-      [canEdit]="canEdit()"
-      [highlightId]="highlightId()"
-      (add)="add.emit()"
-      (edit)="edit.emit($event)"
-      (retry)="retry.emit()"
-    />
-  `,
+  templateUrl: './policies-panel.html',
 })
 export class PoliciesPanel {
   readonly state = input.required<LoadState<readonly PolicyRow[]>>();
