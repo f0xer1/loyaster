@@ -29,7 +29,6 @@ describe('AccountDetailStore replies', () => {
     backend = TestBed.inject(HttpTestingController);
 
     store.setAccount(103);
-    // The block pipelines subscribe lazily, through the signals that read them.
     store.messages();
     store.winnability();
     store.recommendations();

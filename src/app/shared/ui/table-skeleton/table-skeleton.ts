@@ -1,7 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { Skeleton } from '../skeleton/skeleton';
 
-/** Same row heights as the data tables (header 2 rem, rows 3 rem), so loading does not shift. */
 @Component({
   selector: 'ui-table-skeleton',
   host: { class: 'block' },

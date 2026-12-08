@@ -47,7 +47,6 @@ export const DEFAULT_ACCOUNTS_QUERY: AccountsQuery = {
   size: PAGE_SIZES[0],
 };
 
-/** Hand-edited or stale URLs fall back to defaults instead of breaking the page. */
 export function parseAccountsQuery(params: ParamMap): AccountsQuery {
   const sort = params.get('sort');
   const page = Number(params.get('page'));
@@ -63,7 +62,6 @@ export function parseAccountsQuery(params: ParamMap): AccountsQuery {
   };
 }
 
-/** Read separately: grouping the loaded page never refetches or resets it. */
 export function parseAccountsGroup(params: ParamMap): AccountGroupKey | null {
   const group = params.get('group');
   return ACCOUNT_GROUP_KEYS.find((key) => key === group) ?? null;
@@ -71,7 +69,6 @@ export function parseAccountsGroup(params: ParamMap): AccountGroupKey | null {
 
 export type AccountsQueryParams = Record<keyof AccountsQuery, string | null>;
 
-/** Defaults become null so 'merge' removes them and the URL stays clean. */
 export function toQueryParams(query: AccountsQuery): AccountsQueryParams {
   const d = DEFAULT_ACCOUNTS_QUERY;
   return {

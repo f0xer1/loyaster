@@ -1,7 +1,6 @@
 import { type WinnabilityLevel } from '@shared/models/account';
 import { type Tone } from '@shared/models/tone';
 
-/** Loss ratio bands: under 35 % is good, over 60 % is bad. */
 export const LOSS_RATIO_THRESHOLDS = { warning: 35, danger: 60 } as const;
 
 export function lossRatioTone(lossRatio: number | null): Tone | null {

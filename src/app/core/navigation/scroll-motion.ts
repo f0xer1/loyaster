@@ -7,7 +7,6 @@ import { pathOf } from './url-path';
 
 export const SMOOTH_SCROLL_ATTR = 'data-smooth-scroll';
 
-/** The router scrolls without a `behavior`, so the root's `scroll-behavior` (set here) decides. */
 @Injectable({ providedIn: 'root' })
 export class ScrollMotion {
   readonly #router = inject(Router);
@@ -26,7 +25,6 @@ export class ScrollMotion {
         takeUntilDestroyed(),
       )
       .subscribe((event) => {
-        // A skipped navigation is a click on the link to the URL already shown.
         const path =
           event instanceof NavigationEnd
             ? pathOf(this.#router.parseUrl(event.urlAfterRedirects))

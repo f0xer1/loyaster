@@ -9,10 +9,6 @@ export interface QueryState<T> {
   set(value: T, options?: { replaceUrl?: boolean }): void;
 }
 
-/**
- * One query param as a signal. Writing only navigates and reading only follows
- * the URL, so the URL stays the single source of truth. Call in an injection context.
- */
 export function queryState<T>(name: string, codec: QueryCodec<T>): QueryState<T> {
   const router = inject(Router);
   const value = toSignal(
@@ -30,7 +26,6 @@ export function queryState<T>(name: string, codec: QueryCodec<T>): QueryState<T>
         queryParams: { [name]: codec.format(next) },
         queryParamsHandling: 'merge',
         replaceUrl: options.replaceUrl ?? false,
-        // Same page: keep the scroll position while the list changes.
         scroll: 'manual',
       });
     },

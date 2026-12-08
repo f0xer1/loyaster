@@ -37,7 +37,6 @@ export function formatDate(value: string | null, empty = '—'): string {
 
 const FILE_SIZE = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
 
-/** Binary units, as file managers show them. */
 export function formatFileSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   const kb = bytes / 1024;

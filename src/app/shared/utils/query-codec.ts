@@ -1,8 +1,5 @@
-/** How one query param maps to a typed value; pure, so UI and tests can use it. */
 export interface QueryCodec<T> {
-  /** Hand-edited or stale values fall back to defaults instead of breaking the page. */
   parse(raw: string | null | undefined): T;
-  /** null removes the param, so defaults keep the URL clean. */
   format(value: T): string | null;
 }
 

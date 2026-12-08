@@ -1,7 +1,6 @@
 import { type Policy } from '@shared/models/policy';
 import { computeExposure, computeTotals } from './policy-math';
 
-// The five Maritime Logistics policies from mock-api/seed.json.
 const MARITIME: Policy[] = [
   {
     id: 5001,

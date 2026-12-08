@@ -14,8 +14,6 @@ import {
   policyFilters,
 } from '@features/account/utils/policy-view';
 
-// TOTAL sums the rows shown; cards and exposure keep using every policy.
-// Search, filters and grouping live in the URL, like the dashboard tables.
 @Component({
   selector: 'app-policies-panel',
   imports: [ChoiceMenu, SearchField, PoliciesTable],

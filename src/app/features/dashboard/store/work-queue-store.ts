@@ -10,7 +10,6 @@ import { WorkQueueApi } from '../services/work-queue-api';
 export interface QueueTabView {
   readonly id: WorkQueueTab;
   readonly label: string;
-  /** Null until loaded, so the tabs do not show a misleading (0). */
   readonly count: number | null;
 }
 
@@ -20,7 +19,6 @@ export function parseTab(raw: string | null): WorkQueueTab {
   return WORK_QUEUE_TABS.find((tab) => tab.id === raw)?.id ?? DEFAULT_TAB;
 }
 
-/** One request for all items (23 rows); tabs and counters are derived on the client. */
 @Injectable()
 export class WorkQueueStore {
   readonly #api = inject(WorkQueueApi);

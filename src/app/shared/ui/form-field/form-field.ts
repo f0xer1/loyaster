@@ -1,6 +1,5 @@
 import { Component, input } from '@angular/core';
 
-/** Give the projected control `id` = fieldId and `aria-describedby` = fieldId + '-message'. */
 @Component({
   selector: 'ui-form-field',
   host: { class: 'grid content-start gap-1.5' },

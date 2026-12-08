@@ -6,7 +6,6 @@ import { WorkQueueStore } from './store/work-queue-store';
 export default [
   {
     path: '',
-    // Route-scoped stores: leaving the dashboard drops their state.
     providers: [AccountsStore, WorkQueueStore],
     component: DashboardPage,
   },

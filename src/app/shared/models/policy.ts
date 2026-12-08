@@ -14,7 +14,6 @@ export const LINES_OF_BUSINESS: readonly string[] = [
 ];
 
 export interface Policy {
-  /** Negative while an optimistic row waits for the server. */
   readonly id: number;
   readonly accountId: number;
   readonly policyNo: string;
@@ -27,7 +26,6 @@ export interface Policy {
   readonly renewalToTech: number;
   readonly renewalTech: number;
   readonly premium: number;
-  /** Percent, 0..100; null without loss history. */
   readonly lossRatio: number | null;
 }
 

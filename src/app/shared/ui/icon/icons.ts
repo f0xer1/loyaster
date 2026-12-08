@@ -1,5 +1,3 @@
-// Generated from lucide-static 1.89.0 (ISC licence, https://lucide.dev); used icons only.
-
 export type IconShape =
   | { readonly tag: 'path'; readonly d: string }
   | {

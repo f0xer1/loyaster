@@ -4,19 +4,6 @@ const { defineConfig } = require('eslint/config');
 const tseslint = require('typescript-eslint');
 const angular = require('angular-eslint');
 
-/**
- * Module boundaries (see docs/adr/0009-module-boundaries.md).
- *
- *   core      -> shared (models, utils)
- *   shared    -> shared
- *   shell     -> core, shared
- *   features  -> core, shared, own feature only
- *   components -> never services, store, resolvers, HttpClient or core
- *
- * Type-only imports from services and store are allowed in components (input types).
- * ESLint applies only the last matching config object for a rule, so every zone
- * lists its complete set of restrictions.
- */
 const FEATURES = ['dashboard', 'account'];
 
 const deepRelative = {
@@ -98,7 +85,6 @@ module.exports = defineConfig([
         { accessibility: 'no-public', overrides: { constructors: 'off' } },
       ],
       '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
-      // Angular's Validators.required and friends are static methods passed by reference.
       '@typescript-eslint/unbound-method': ['error', { ignoreStatic: true }],
       '@typescript-eslint/no-extraneous-class': ['error', { allowWithDecorator: true }],
       '@typescript-eslint/consistent-type-imports': ['error', { fixStyle: 'inline-type-imports' }],

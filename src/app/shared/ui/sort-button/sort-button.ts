@@ -2,7 +2,6 @@ import { Component, computed, input, output } from '@angular/core';
 import { Icon } from '../icon/icon';
 import { type SortDirection } from './sort-button.model';
 
-/** The <th> carries aria-sort; the button name states the current sort. */
 @Component({
   selector: 'ui-sort-button',
   imports: [Icon],

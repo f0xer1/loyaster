@@ -14,7 +14,6 @@
     [attr.aria-label]="(me()?.name ?? 'User') + ', demo role'"
     class="mt-2 min-w-56 rounded-lg border border-line bg-surface-raised p-1 shadow-lg shadow-black/40"
   >
-    <!-- A menu may only contain menu items, so the header is visual only; the menu's label carries it. -->
     <div aria-hidden="true" class="px-3 pt-2 pb-2">
       <p class="text-sm font-semibold">{{ me()?.name ?? 'Unknown user' }}</p>
       <p class="text-2xs tracking-wide text-fg-muted uppercase">Demo role</p>

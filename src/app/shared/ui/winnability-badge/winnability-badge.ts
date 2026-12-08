@@ -15,7 +15,6 @@ import { STEPS } from './winnability-badge.constants';
 export class WinnabilityBadge {
   readonly level = input.required<WinnabilityLevel>();
   readonly showLabel = input(true);
-  /** Text label only from 86rem of container width; narrower, dots alone keep every column in view. */
   readonly compact = input(false);
 
   protected readonly steps = STEPS;

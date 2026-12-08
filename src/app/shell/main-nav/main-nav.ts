@@ -30,7 +30,6 @@ export class MainNav {
   );
   readonly #section = computed(() => this.#path().split('/')[1] ?? '');
 
-  /** "true" (not "page") for a page inside the item's section, e.g. an account under Accounts. */
   protected ariaCurrent(link: NavLink): 'page' | 'true' | null {
     if (link.section !== this.#section()) return null;
     return link.path === this.#path() ? 'page' : 'true';

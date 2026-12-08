@@ -2,7 +2,6 @@ import { Directive, ElementRef, inject } from '@angular/core';
 
 const INTERACTIVE = 'a, button, input, select, textarea, label, [role="menu"], [role="menuitem"]';
 
-/** Mouse-only: keyboard users reach the link itself, so the row adds no tab stop. */
 @Directive({
   selector: 'tr[uiRowLink]',
   host: { class: 'cursor-pointer', '(click)': 'open($event)' },
@@ -15,7 +14,6 @@ export class RowLink {
     if (target?.closest(INTERACTIVE)) return;
     if (window.getSelection()?.toString()) return;
 
-    // Re-dispatch so RouterLink sees the modifier keys (Ctrl or Cmd opens a new tab).
     this.#row.nativeElement.querySelector('a[href]')?.dispatchEvent(
       new MouseEvent('click', {
         bubbles: true,

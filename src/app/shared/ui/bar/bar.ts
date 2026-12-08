@@ -8,7 +8,6 @@ import { FILL } from './bar.constants';
   templateUrl: './bar.html',
 })
 export class Bar {
-  /** 0..100 */
   readonly value = input.required<number>();
   readonly label = input.required<string>();
   readonly tone = input<Tone>('info');

@@ -31,7 +31,6 @@ export class AccountDetailStore {
     this.#api.recommendations(id),
   );
 
-  // Server data with optimistic "applied" flags on top.
   readonly recommendations = computed<LoadState<readonly Recommendation[]>>(() => {
     const state = this.#recommendations();
     if (state.status !== 'success') return state;
@@ -70,7 +69,6 @@ export class AccountDetailStore {
     if (this.#reply()?.status !== 'sending') this.#reply.set(null);
   }
 
-  // Not optimistic: the form keeps the text until the server answers.
   sendReply(message: Message, body: string): void {
     this.#reply.set({ messageId: message.id, status: 'sending' });
     this.#api.reply(message.id, body).subscribe({
@@ -102,7 +100,6 @@ export class AccountDetailStore {
     });
   }
 
-  // switchMap drops the answer for the previous account.
   #perAccount<T>(load: (accountId: number) => Observable<T>) {
     const loading: LoadState<T> = { status: 'loading' };
     return toSignal(

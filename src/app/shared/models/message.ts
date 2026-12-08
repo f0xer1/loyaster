@@ -4,7 +4,6 @@ export type MessageState = 'new' | 'responded' | 'read';
 
 export interface Attachment {
   readonly name: string;
-  /** Bytes. */
   readonly size: number;
 }
 

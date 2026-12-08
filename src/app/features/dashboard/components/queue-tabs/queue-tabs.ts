@@ -2,7 +2,6 @@ import { Component, type ElementRef, input, output, viewChildren } from '@angula
 import { type WorkQueueTab } from '@shared/models/work-item';
 import { type QueueTabView } from '@features/dashboard/store/work-queue-store';
 
-/** WAI-ARIA tabs: roving tabindex, automatic activation on arrows/Home/End. */
 @Component({
   selector: 'app-queue-tabs',
   host: {

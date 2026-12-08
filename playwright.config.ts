@@ -2,10 +2,6 @@ import { defineConfig, devices } from '@playwright/test';
 
 const CI = Boolean(process.env['CI']);
 
-/**
- * One happy-path scenario against the real app and the mock API. The API keeps its data
- * in memory, so every CI run starts from the clean seed.
- */
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: false,
@@ -28,7 +24,6 @@ export default defineConfig({
       command: 'npm run start:api',
       url: 'http://localhost:3001/api/me',
       reuseExistingServer: !CI,
-      // /api/me answers 401 without a token; Playwright counts 401 as "up".
       timeout: 30_000,
     },
     {

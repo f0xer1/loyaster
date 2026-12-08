@@ -9,7 +9,6 @@ import { AccountApi } from '../services/account-api';
 import { AccountDetailStore } from '../store/account-detail-store';
 import { PoliciesStore } from '../store/policies-store';
 
-// Other blocks start loading in parallel; the page shows their skeletons until they arrive.
 export const accountResolver: ResolveFn<Account> = (route) => {
   const router = inject(Router);
   const toasts = inject(ToastService);
@@ -45,7 +44,6 @@ export const accountResolver: ResolveFn<Account> = (route) => {
     );
 };
 
-// Same cached request as the resolver: no second HTTP call.
 export const accountTitleResolver: ResolveFn<string> = (route) =>
   inject(AccountApi)
     .detail(Number(route.paramMap.get('id')))

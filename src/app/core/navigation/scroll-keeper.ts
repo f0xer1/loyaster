@@ -16,7 +16,6 @@ import {
   timer,
 } from 'rxjs';
 
-/** Long enough for a slow mock API; the user's first input ends it earlier. */
 const HOLD_MS = 5000;
 const USER_INPUT = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
 
@@ -24,7 +23,6 @@ export function anchorOffset(root: HTMLElement): number {
   return Number.parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
 }
 
-/** The router scrolls once after render; late data then moves the target, so re-apply it on resize until user input. */
 @Injectable({ providedIn: 'root' })
 export class ScrollKeeper {
   readonly #document = inject(DOCUMENT);
@@ -70,7 +68,6 @@ export class ScrollKeeper {
             this.#scrollToSection(section, false);
           };
     }
-    // The same page is already loaded, and re-applying would cut ScrollMotion's animation.
     if (event.scrollBehavior === 'manual' || this.#motion.samePage) return null;
     const { position, anchor } = event;
     if (position) {
@@ -83,11 +80,9 @@ export class ScrollKeeper {
         this.#scrollToAnchor(anchor);
       };
     }
-    // Scrolled to the top: content growing below does not move it.
     return null;
   }
 
-  // No behavior: the root's scroll-behavior makes it smooth on the same page only.
   #scrollToSection(id: string, focus = true): void {
     const target = this.#document.getElementById(id);
     if (!target) {
@@ -98,7 +93,6 @@ export class ScrollKeeper {
     if (focus) target.focus({ preventScroll: true });
   }
 
-  /** Like ViewportScroller.scrollToAnchor, without moving focus again. */
   #scrollToAnchor(anchor: string): void {
     const target = this.#document.getElementById(anchor);
     if (!target) return;
@@ -109,7 +103,6 @@ export class ScrollKeeper {
 
   #resizes(): Observable<void> {
     return new Observable<void>((subscriber) => {
-      // The observer also reports the size it starts with: only a change counts.
       let height = this.#document.body.offsetHeight;
       const observer = new ResizeObserver(() => {
         const next = this.#document.body.offsetHeight;

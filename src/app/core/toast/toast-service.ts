@@ -44,7 +44,6 @@ export class ToastService {
     this.#toasts.update((toasts) => toasts.filter((toast) => toast.id !== id));
   }
 
-  /** Toasts must not disappear while the user is reading or focusing one (WCAG 2.2.1). */
   pause(paused: boolean): void {
     this.#paused = paused;
   }

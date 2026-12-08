@@ -1,7 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { SIZES } from './avatar.constants';
 
-/** Decorative: the name is always printed next to it. */
 @Component({
   selector: 'ui-avatar',
   host: {

@@ -8,7 +8,6 @@ const UNKNOWN_ERROR: ApiError = {
   message: 'Something went wrong. Please try again.',
 };
 
-/** Use inside switchMap: errors are caught per request, so the outer stream keeps running. */
 export function toLoadState<T>(): OperatorFunction<T, LoadState<T>> {
   return (source: Observable<T>) =>
     source.pipe(
@@ -23,7 +22,6 @@ export function toLoadState<T>(): OperatorFunction<T, LoadState<T>> {
     );
 }
 
-/** Apply after switchMap: keeps the last data on screen instead of flashing a skeleton. */
 export function keepPrevious<T>(): OperatorFunction<LoadState<T>, LoadState<T>> {
   return scan((last: LoadState<T> | undefined, next: LoadState<T>): LoadState<T> => {
     if (next.status === 'success') return next;

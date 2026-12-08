@@ -40,7 +40,6 @@ export function groupAccounts(
   return keys
     .map((key) => ({
       id: `${group}-${key}`,
-      // "High" alone does not say what is high.
       label: group === 'appetite' ? `${key} appetite` : key,
       rows: rows.filter((row) => row[group] === key),
     }))

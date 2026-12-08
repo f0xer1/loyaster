@@ -36,7 +36,6 @@ export class AccountsStore {
 
   readonly state = toSignal(
     merge(this.#query$, this.#reload$.pipe(map(() => this.query()))).pipe(
-      // A new query cancels the request still in flight: the last query wins.
       switchMap((query) => this.#api.list(query).pipe(toLoadState())),
       keepPrevious(),
     ),
@@ -54,7 +53,6 @@ export class AccountsStore {
     () => this.query().status.length + this.query().appetite.length,
   );
   constructor() {
-    // A page past the end moves to the last page instead of showing "No accounts match".
     effect(() => {
       const page = dataOf(this.state());
       if (page && !page.items.length && page.total > 0 && this.query().page > 1) {
@@ -71,13 +69,11 @@ export class AccountsStore {
     return `${from}–${Math.min(page * size, total)} of ${total}`;
   });
 
-  /** Search typing replaces the history entry; other changes add one, so Back undoes them. */
   patchQuery(patch: Partial<AccountsQuery>, options: { replaceUrl?: boolean } = {}): void {
     void this.#router.navigate([], {
       queryParams: toQueryParams(applyPatch(this.query(), patch)),
       queryParamsHandling: 'merge',
       replaceUrl: options.replaceUrl ?? false,
-      // Same page: keep the scroll position while the table changes.
       scroll: 'manual',
     });
   }

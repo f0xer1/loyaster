@@ -11,12 +11,10 @@ export class SessionStore {
   readonly #baseUrl = inject(API_BASE_URL);
 
   readonly me$ = this.#http.get<Me>(`${this.#baseUrl}/me`).pipe(
-    // The error interceptor already showed a toast; fall back to the neutral greeting.
     catchError(() => of(null)),
     shareReplay({ bufferSize: 1, refCount: false }),
   );
 
-  // undefined while loading, null when the request failed.
   readonly me = toSignal(this.me$);
   readonly loading = computed(() => this.me() === undefined);
 

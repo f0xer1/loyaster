@@ -3,7 +3,6 @@ import { DestroyRef, Directive, ElementRef, afterNextRender, inject } from '@ang
 
 const HEIGHT_VAR = '--app-header-height';
 
-/** Feeds the root's `scroll-padding-top`, so anchors and focused elements stop below the header. */
 @Directive({ selector: '[appStickyHeader]' })
 export class StickyHeader {
   constructor() {

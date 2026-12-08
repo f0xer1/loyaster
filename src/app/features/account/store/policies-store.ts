@@ -9,7 +9,6 @@ import { AccountApi } from '../services/account-api';
 import { PoliciesApi } from '../services/policies-api';
 import { computeExposure, type PolicyRow, toRow } from '../utils/policy-math';
 
-// Rows, exposure and cards are derived, so optimistic changes and rollbacks propagate.
 @Injectable()
 export class PoliciesStore {
   readonly #api = inject(PoliciesApi);
@@ -51,7 +50,6 @@ export class PoliciesStore {
   constructor() {
     this.#load$
       .pipe(
-        // Opening another account cancels the request for the previous one.
         switchMap((accountId) => this.#api.list(accountId).pipe(toLoadState())),
         takeUntilDestroyed(inject(DestroyRef)),
       )
@@ -73,7 +71,6 @@ export class PoliciesStore {
     return this.#policies().find((policy) => policy.id === id);
   }
 
-  // Optimistic: on failure only this change is undone; rethrows so the form stays open.
   save(draft: PolicyDraft, id?: number): Observable<Policy> {
     return defer(() => {
       const original = id === undefined ? undefined : this.policy(id);

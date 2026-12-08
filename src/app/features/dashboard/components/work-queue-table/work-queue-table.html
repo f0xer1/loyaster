@@ -6,7 +6,6 @@
   @default {
     @if (rows(); as items) {
       @if (items.length) {
-        <!-- xl: the list fills the card and scrolls; contain-size stops it making the row taller. -->
         <div
           class="max-h-96 overflow-auto xl:max-h-none xl:flex-1 xl:contain-size"
           [attr.aria-busy]="current.status === 'loading'"

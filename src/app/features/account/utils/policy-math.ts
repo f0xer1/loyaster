@@ -1,7 +1,6 @@
 import { type Policy } from '@shared/models/policy';
 
 export interface PolicyRow extends Policy {
-  // null for new business (no expiring premium).
   readonly rateChange: number | null;
   readonly pending: boolean;
 }
@@ -33,7 +32,6 @@ export function toRow(policy: Policy, pending: boolean): PolicyRow {
 const sum = (policies: readonly Policy[], pick: (policy: Policy) => number): number =>
   policies.reduce((total, policy) => total + pick(policy), 0);
 
-// Rate change: renewals only. Loss ratio: renewal-premium-weighted over policies with loss history.
 export function computeTotals(policies: readonly Policy[]): PoliciesTotals {
   const renewals = policies.filter((policy) => policy.expiringPremium > 0);
   const withLosses = policies.filter((policy) => policy.lossRatio !== null);

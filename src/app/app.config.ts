@@ -12,11 +12,9 @@ export const appConfig: ApplicationConfig = {
     provideRouter(
       routes,
       withComponentInputBinding(),
-      // Same-page state navigations (filters, sort, paging, tabs, dialog) opt out with `scroll: 'manual'`.
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }),
     ),
     provideAppNavigation(),
-    // Order matters: auth runs first on the way out, errors are mapped on the way back.
     provideHttpClient(withInterceptors([authInterceptor, errorInterceptor])),
   ],
 };

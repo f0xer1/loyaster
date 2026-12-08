@@ -29,7 +29,6 @@ export interface AccountRow {
   readonly renewalDate: IsoDate;
   readonly premium: number;
   readonly ratedPremium: number;
-  /** Percent, 0..100. */
   readonly lossRatio: number;
   readonly appetite: Appetite;
   readonly status: AccountStatus;
@@ -53,7 +52,6 @@ export interface RiskItem {
   readonly level: 'Low' | 'Medium' | 'High';
 }
 
-/** `size` is in bytes. */
 export interface AccountDocument {
   readonly name: string;
   readonly size: number;

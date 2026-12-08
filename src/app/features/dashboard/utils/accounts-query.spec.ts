@@ -10,7 +10,6 @@ import {
 
 const parse = (params: Params): AccountsQuery => parseAccountsQuery(convertToParamMap(params));
 
-/** Same as the router does with queryParamsHandling 'merge': null removes the key. */
 const withoutNulls = (params: Record<string, string | null>): Params =>
   Object.fromEntries(Object.entries(params).filter(([, value]) => value !== null));
 

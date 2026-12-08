@@ -20,7 +20,6 @@ import { type AccountsFilterValue } from './accounts-filter.model';
 import { POSITIONS } from './accounts-filter.constants';
 import { toggle } from './accounts-filter.utils';
 
-/** Choices are a draft until Apply, so the table does not reload on every checkbox. */
 @Component({
   selector: 'app-accounts-filter',
   imports: [CdkOverlayOrigin, CdkConnectedOverlay, A11yModule, Button, Icon],
@@ -67,7 +66,6 @@ export class AccountsFilter {
     this.close();
   }
 
-  /** Returns focus to the Filter button, as after closing any popup. */
   protected close(): void {
     if (!this.open()) return;
     this.open.set(false);

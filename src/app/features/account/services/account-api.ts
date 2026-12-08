@@ -12,7 +12,6 @@ export class AccountApi {
   readonly #baseUrl = inject(API_BASE_URL);
   readonly #details = new Map<number, Observable<Account>>();
 
-  // Shared by resolver, title and page; failures are not cached. Resolver reports errors itself.
   detail(id: number): Observable<Account> {
     let detail$ = this.#details.get(id);
     if (!detail$) {
@@ -29,7 +28,6 @@ export class AccountApi {
     return detail$;
   }
 
-  // After a policy change, so the next visit shows fresh premium figures.
   invalidate(id: number): void {
     this.#details.delete(id);
   }

@@ -1,9 +1,5 @@
 import { Component, computed, input } from '@angular/core';
 
-/**
- * Screen readers hear "Loading…" once, not the shapes. Project `ghost` shapes sized like the
- * loaded content to avoid layout shift; without content it draws plain rows.
- */
 @Component({
   selector: 'ui-skeleton',
   host: { 'aria-busy': 'true', class: 'block' },

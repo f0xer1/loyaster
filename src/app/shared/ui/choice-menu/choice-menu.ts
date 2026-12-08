@@ -28,7 +28,6 @@ export class ChoiceMenu {
       .join(', ');
   });
 
-  /** The visible count and choice are hidden from screen readers; the label says it all. */
   protected readonly triggerLabel = computed(() => {
     if (this.multiple()) {
       const count = this.selected().length;

@@ -59,7 +59,6 @@ describe('PoliciesStore', () => {
     let failed = false;
     store.save(DRAFT).subscribe({ error: () => (failed = true) });
 
-    // Before the server answers: the row is there, marked pending, and totals include it.
     expect(store.rows().map((row) => [row.policyNo, row.pending])).toEqual([
       ['17030212', false],
       ['FAIL-0001', true],

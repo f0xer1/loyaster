@@ -73,7 +73,6 @@ export class AccountPage {
 
   protected readonly sections = computed(() => detailsSections(this.account()));
 
-  // Communication is presentational; its search, filters and grouping live in the URL.
   protected readonly policyTerm = queryState('policyQ', textParam);
   protected readonly policyFilters = queryState('policyFilter', POLICY_FILTER_PARAM);
   protected readonly policyGroupBy = queryState('policyGroup', POLICY_GROUP_PARAM);
@@ -90,10 +89,8 @@ export class AccountPage {
     ];
   });
 
-  // Child route, so the dialog has a URL and survives a reload.
   protected openPolicyForm(policyId?: number): void {
     const path = policyId === undefined ? ['policies', 'new'] : ['policies', policyId, 'edit'];
-    // Dialog opens over the page, so keep its scroll position and panel query.
     void this.#router.navigate(path, {
       relativeTo: this.#route,
       queryParamsHandling: 'preserve',
@@ -123,7 +120,6 @@ export class AccountPage {
     });
   }
 
-  // Router's anchor scroller: stops below the sticky header and moves focus.
   protected scrollTo(id: string): void {
     this.#scroller.scrollToAnchor(id, { behavior: scrollBehavior() });
   }

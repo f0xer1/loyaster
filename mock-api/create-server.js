@@ -10,7 +10,6 @@ function createServer(seed, { delayMs = DEFAULT_DELAY_MS } = {}) {
   const db = router.db;
   const api = jsonServer.create();
 
-  // No jsonServer.defaults(): it serves a static folder and enables CORS, neither wanted here.
   api.use(noStore);
   api.use(jsonServer.bodyParser);
   api.use(latency(delayMs));
@@ -21,7 +20,6 @@ function createServer(seed, { delayMs = DEFAULT_DELAY_MS } = {}) {
     res.json({ ...db.get('me').value(), role: req.role, openTasks });
   });
 
-  // The assignment PDF's line break also reads as "checkunique", so both paths are served.
   api.get(['/policies/check-unique', '/policies/checkunique'], (req, res) => {
     const policyNo = normalizePolicyNo(req.query.policyNo);
     const excludeId = Number(req.query.excludeId);

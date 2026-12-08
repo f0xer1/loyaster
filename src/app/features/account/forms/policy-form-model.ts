@@ -56,7 +56,6 @@ export const expirationAfterEffective: ValidatorFn = (
   group: AbstractControl,
 ): ValidationErrors | null => {
   const { effective, expiration } = (group as PolicyForm).getRawValue();
-  // ISO dates compare correctly as strings.
   return effective && expiration && expiration <= effective
     ? { expirationAfterEffective: true }
     : null;
@@ -127,7 +126,6 @@ export function toDraft(form: PolicyForm, accountId: number): PolicyDraft {
   };
 }
 
-// Group errors are shown on the date fields.
 export function errorMessage(form: PolicyForm, name: keyof PolicyFormControls): string | null {
   const control = form.controls[name];
   const errors = control.errors;

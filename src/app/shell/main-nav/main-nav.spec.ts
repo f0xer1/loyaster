@@ -19,7 +19,6 @@ describe('MainNav', () => {
 
   beforeEach(async () => {
     TestBed.configureTestingModule({ providers: [provideRouter(testRoutes)] });
-    // The app starts it in an initializer (provideAppNavigation), before any navigation.
     TestBed.inject(QueryMemory);
     harness = await RouterTestingHarness.create();
   });

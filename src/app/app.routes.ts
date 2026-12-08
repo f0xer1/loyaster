@@ -14,7 +14,6 @@ export const routes: Routes = [
     path: 'accounts',
     pathMatch: 'full',
     children: [],
-    // A guard, not redirectTo: only a RedirectCommand carries the scroll target.
     canActivate: [
       ({ queryParams }: ActivatedRouteSnapshot) =>
         new RedirectCommand(

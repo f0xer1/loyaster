@@ -28,7 +28,6 @@ describe('AccountApi', () => {
     backend.expectOne('/api/accounts/103').flush({ id: 103, name: 'Maritime' });
     expect(names).toEqual(['Maritime', 'Maritime']);
 
-    // A late subscriber gets the cached value without a request.
     api.detail(103).subscribe((account) => names.push(account.name));
     backend.expectNone('/api/accounts/103');
     expect(names).toHaveLength(3);

@@ -4,7 +4,6 @@ import { formatPercent } from '@shared/utils/format';
 import { type ExposureSlice } from '@features/account/utils/policy-math';
 import { SHOWN } from './exposure-chart.constants';
 
-// One image with the full description for screen readers.
 @Component({
   selector: 'app-exposure-chart',
   imports: [Bar, Skeleton],

@@ -30,7 +30,6 @@ export const POLICY_GROUP_KEYS = ['none', 'status', 'line'] as const satisfies P
 export const POLICY_FILTER_PARAM = listParam(isPolicyFilter);
 export const POLICY_GROUP_PARAM = choiceParam(POLICY_GROUP_KEYS, 'none');
 
-/** Lines depend on the loaded policies, so any non-empty line is kept. */
 export function isPolicyFilter(value: string): value is string {
   if (value.startsWith(STATUS)) {
     return POLICY_STATUSES.some((status) => STATUS + status === value);

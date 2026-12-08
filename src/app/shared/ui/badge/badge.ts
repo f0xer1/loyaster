@@ -2,7 +2,6 @@ import { Component, computed, input } from '@angular/core';
 import { type BadgeTone } from './badge.model';
 import { TONES } from './badge.constants';
 
-/** Colour is never the only carrier: the text says the same. */
 @Component({
   selector: 'ui-badge',
   host: { '[class]': 'classes()' },

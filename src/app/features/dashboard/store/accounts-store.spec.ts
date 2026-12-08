@@ -22,7 +22,6 @@ describe('AccountsStore', () => {
     backend = TestBed.inject(HttpTestingController);
     await router.navigateByUrl('/dashboard');
     store = TestBed.inject(AccountsStore);
-    // toSignal subscribes lazily on first read.
     store.state();
   });
 

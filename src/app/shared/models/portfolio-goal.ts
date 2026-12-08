@@ -4,7 +4,6 @@ interface GoalBase {
   readonly id: string;
   readonly label: string;
   readonly value: number;
-  /** [from, to]; equal values for a single target. */
   readonly target: readonly [number, number];
 }
 

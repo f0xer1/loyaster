@@ -24,7 +24,6 @@ export class MessageCard {
   protected readonly badge = computed(() => STATE_BADGE[this.message().state]);
   private readonly replyButton = viewChild<ElementRef<HTMLButtonElement>>('replyButton');
 
-  // Return focus to the Reply button that opened the form.
   protected cancel(): void {
     this.replyCancel.emit();
     this.replyButton()?.nativeElement.focus();

@@ -32,7 +32,6 @@ import { uniquePolicyNoValidator } from '@features/account/forms/unique-policy-n
 import { type FieldName } from './policy-form-dialog.model';
 import { MONEY_FIELDS } from './policy-form-dialog.constants';
 
-// Routed so the dialog state is in the URL; closing the dialog navigates back.
 @Component({
   selector: 'app-policy-form-dialog',
   imports: [ReactiveFormsModule, Button, FormField, Icon, IconButton, InputDirective],
@@ -53,7 +52,6 @@ export class PolicyFormDialog {
   #policy?: Policy;
 
   protected readonly form = createPolicyForm(inject(NonNullableFormBuilder));
-  // Reactive forms are not signals: this re-renders on status changes (async checks).
   protected readonly status = toSignal(this.form.statusChanges, {
     initialValue: this.form.status,
   });
@@ -77,7 +75,6 @@ export class PolicyFormDialog {
       ),
     );
 
-    // Wait for policies: a reload of the edit URL starts empty.
     effect(() => {
       const state = this.#store.state();
       if (this.#ref || state.status === 'loading') return;
@@ -122,7 +119,6 @@ export class PolicyFormDialog {
 
   #showSaveError(error: ApiError | undefined): void {
     if (error?.code === 'POLICY_NO_TAKEN') {
-      // Someone took the number between the check and the save.
       this.form.controls.policyNo.setErrors({ notUnique: true });
       this.saveError.set('This policy number was taken in the meantime. Choose another one.');
       this.#focusFirstInvalid();
@@ -153,7 +149,6 @@ export class PolicyFormDialog {
     this.#ref = this.#dialog.open(this.formTemplate(), {
       ariaLabelledBy: 'policy-form-title',
       ariaModal: true,
-      // The first field, not the close button that comes first in the DOM.
       autoFocus: '#pf-lob',
       restoreFocus: true,
       backdropClass: 'app-dialog-backdrop',
@@ -179,7 +174,6 @@ export class PolicyFormDialog {
   }
 
   #focusFirstInvalid(): void {
-    // After errors render, so the field is announced with its message.
     setTimeout(() => {
       this.formElement()
         ?.nativeElement.querySelector<HTMLElement>('[aria-invalid="true"]')
