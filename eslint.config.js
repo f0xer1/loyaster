@@ -54,6 +54,22 @@ module.exports = defineConfig([
     ignores: ['dist/**', '.angular/**', 'coverage/**', 'node_modules/**'],
   },
   {
+    files: ['mock-api/**/*.js', 'api/**/*.js'],
+    extends: [eslint.configs.recommended],
+    languageOptions: {
+      sourceType: 'commonjs',
+      globals: {
+        require: 'readonly',
+        module: 'writable',
+        process: 'readonly',
+        console: 'readonly',
+        setTimeout: 'readonly',
+        structuredClone: 'readonly',
+        __dirname: 'readonly',
+      },
+    },
+  },
+  {
     files: ['src/**/*.ts'],
     extends: [
       eslint.configs.recommended,

@@ -1,0 +1,4636 @@
+{
+  "me": {
+    "id": 1,
+    "name": "Arthur Reed",
+    "firstName": "Arthur",
+    "initials": "AR"
+  },
+  "accounts": [
+    {
+      "id": 101,
+      "name": "NAMEX Tech Solutions",
+      "segment": "Large Enterprise",
+      "line": "D&O Liability",
+      "broker": "Willis Towers",
+      "underwriter": "Kate Johnson",
+      "renewalDate": "2025-04-16",
+      "premium": 2300000,
+      "ratedPremium": 2800000,
+      "lossRatio": 32,
+      "appetite": "High",
+      "status": "Active",
+      "triage": 180,
+      "winnabilityScore": 84,
+      "winnability": "Very Strong",
+      "existingAccountNo": "49797",
+      "address": ["100 Market Street, Suite 100", "Boston, MA 02110"],
+      "lifecycleStep": "Review",
+      "lossRatioTarget": 42,
+      "premiumGrowth": {
+        "yoy": 3.0,
+        "actual": 2300000,
+        "target": 2760000.0
+      },
+      "attention": [],
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": false
+        },
+        {
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "label": "Financial Verification",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "name": "Alliance Healthcare Systems",
+      "segment": "Mid-Market",
+      "line": "Medical Malpractice",
+      "broker": "Aon Risk",
+      "underwriter": "Kate Johnson",
+      "renewalDate": "2025-06-30",
+      "premium": 1700000,
+      "ratedPremium": 1900000,
+      "lossRatio": 38,
+      "appetite": "Medium",
+      "status": "Under review",
+      "triage": 165,
+      "winnabilityScore": 71,
+      "winnability": "Strong",
+      "existingAccountNo": "49894",
+      "address": ["137 Market Street, Suite 110", "Chicago, IL 60601"],
+      "lifecycleStep": "Quote",
+      "lossRatioTarget": 42,
+      "premiumGrowth": {
+        "yoy": 5.7,
+        "actual": 1700000,
+        "target": 2040000.0
+      },
+      "attention": [
+        {
+          "title": "Renewal Submission Due",
+          "detail": "Due in 30 days",
+          "action": "Review details"
+        }
+      ],
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "label": "Financial Verification",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "name": "Maritime Logistics Corp",
+      "segment": "Shipping/Logistics",
+      "line": "Marine Cargo",
+      "broker": "Marsh McLennan",
+      "underwriter": "Kate Johnson",
+      "renewalDate": "2025-09-05",
+      "premium": 875000,
+      "ratedPremium": 920000,
+      "lossRatio": 25,
+      "appetite": "High",
+      "status": "Active",
+      "triage": 182,
+      "winnabilityScore": 82,
+      "winnability": "Very Strong",
+      "existingAccountNo": "54383",
+      "address": ["425 Harbor Boulevard, Suite 300", "Seattle, WA 98104"],
+      "lifecycleStep": "Issue",
+      "lossRatioTarget": 42,
+      "premiumGrowth": {
+        "yoy": 12.4,
+        "actual": 123000000,
+        "target": 150000000
+      },
+      "attention": [
+        {
+          "title": "Marine Survey Required",
+          "detail": "Scheduled for 06/12/2025",
+          "action": "Review details"
+        },
+        {
+          "title": "Loss Control Complete",
+          "detail": "Last inspection: 02/15/2025",
+          "action": "View report"
+        },
+        {
+          "title": "Claims Review Required",
+          "detail": "3 open claims // $245,000 TTL",
+          "action": "View claims"
+        }
+      ],
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "label": "Financial Verification",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "name": "GreenField Energy Ltd",
+      "segment": "Energy Sector",
+      "line": "Environmental Liability",
+      "broker": "Aon Risk",
+      "underwriter": "Kate Johnson",
+      "renewalDate": "2025-07-22",
+      "premium": 1200000,
+      "ratedPremium": 1400000,
+      "lossRatio": 67,
+      "appetite": "Cautious",
+      "status": "Under review",
+      "triage": 158,
+      "winnabilityScore": 52,
+      "winnability": "Medium",
+      "existingAccountNo": "50088",
+      "address": ["211 Market Street, Suite 130", "Denver, CO 80202"],
+      "lifecycleStep": "Issue",
+      "lossRatioTarget": 42,
+      "premiumGrowth": {
+        "yoy": 11.1,
+        "actual": 1200000,
+        "target": 1440000.0
+      },
+      "attention": [
+        {
+          "title": "Renewal Submission Due",
+          "detail": "Due in 30 days",
+          "action": "Review details"
+        }
+      ],
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "label": "Required Documentation",
+          "done": false
+        },
+        {
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "label": "Financial Verification",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "name": "NorthStar Financial Group",
+      "segment": "Financial Services",
+      "line": "D&O Liability",
+      "broker": "Marsh McLennan",
+      "underwriter": "Kate Johnson",
+      "renewalDate": "2025-01-01",
+      "premium": 420000,
+      "ratedPremium": 445000.0,
+      "lossRatio": 18,
+      "appetite": "High",
+      "status": "Under review",
+      "triage": 120,
+      "winnabilityScore": 88,
+      "winnability": "Very Strong",
+      "existingAccountNo": "50185",
+      "address": ["248 Market Street, Suite 140", "Boston, MA 02110"],
+      "lifecycleStep": "Renew",
+      "lossRatioTarget": 42,
+      "premiumGrowth": {
+        "yoy": 13.8,
+        "actual": 420000,
+        "target": 504000.0
+      },
+      "attention": [],
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": false
+        },
+        {
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "label": "Financial Verification",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "name": "QuantumTech Industries",
+      "segment": "Technology",
+      "line": "Product Liability",
+      "broker": "Aon Risk",
+      "underwriter": "Arthur Reed",
+      "renewalDate": "2025-06-08",
+      "premium": 1350000,
+      "ratedPremium": 1485000.0,
+      "lossRatio": 29,
+      "appetite": "High",
+      "status": "Active",
+      "triage": 133,
+      "winnabilityScore": 39,
+      "winnability": "Weak",
+      "existingAccountNo": "50282",
+      "address": ["285 Market Street, Suite 150", "Chicago, IL 60601"],
+      "lifecycleStep": "Review",
+      "lossRatioTarget": 42,
+      "premiumGrowth": {
+        "yoy": 16.5,
+        "actual": 1350000,
+        "target": 1620000.0
+      },
+      "attention": [
+        {
+          "title": "Renewal Submission Due",
+          "detail": "Due in 30 days",
+          "action": "Review details"
+        }
+      ],
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "label": "Financial Verification",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "name": "Harborview Shipping Co",
+      "segment": "Shipping/Logistics",
+      "line": "Marine Cargo",
+      "broker": "Willis Towers",
+      "underwriter": "Dana Whitfield",
+      "renewalDate": "2025-11-15",
+      "premium": 760000,
+      "ratedPremium": 866000.0,
+      "lossRatio": 34,
+      "appetite": "High",
+      "status": "Active",
+      "triage": 146,
+      "winnabilityScore": 61,
+      "winnability": "Medium",
+      "existingAccountNo": "50379",
+      "address": ["322 Market Street, Suite 160", "Houston, TX 77002"],
+      "lifecycleStep": "Quote",
+      "lossRatioTarget": 42,
+      "premiumGrowth": {
+        "yoy": 5.2,
+        "actual": 760000,
+        "target": 912000.0
+      },
+      "attention": [],
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "label": "Regulatory approval",
+          "done": false
+        },
+        {
+          "label": "Financial Verification",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "name": "Summit Ridge Construction",
+      "segment": "Construction",
+      "line": "General Liability",
+      "broker": "Gallagher",
+      "underwriter": "Kate Johnson",
+      "renewalDate": "2025-04-22",
+      "premium": 270000,
+      "ratedPremium": 319000.0,
+      "lossRatio": 41,
+      "appetite": "Medium",
+      "status": "Under review",
+      "triage": 159,
+      "winnabilityScore": 47,
+      "winnability": "Medium",
+      "existingAccountNo": "50476",
+      "address": ["359 Market Street, Suite 170", "Denver, CO 80202"],
+      "lifecycleStep": "Bind",
+      "lossRatioTarget": 42,
+      "premiumGrowth": {
+        "yoy": 7.9,
+        "actual": 270000,
+        "target": 324000.0
+      },
+      "attention": [
+        {
+          "title": "Renewal Submission Due",
+          "detail": "Due in 30 days",
+          "action": "Review details"
+        }
+      ],
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "label": "Required Documentation",
+          "done": false
+        },
+        {
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "label": "Financial Verification",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "name": "BlueLake Hospitality",
+      "segment": "Hospitality",
+      "line": "Property",
+      "broker": "Lockton",
+      "underwriter": "Arthur Reed",
+      "renewalDate": "2025-09-02",
+      "premium": 650000,
+      "ratedPremium": 689000.0,
+      "lossRatio": 47,
+      "appetite": "Medium",
+      "status": "Active",
+      "triage": 172,
+      "winnabilityScore": 73,
+      "winnability": "Strong",
+      "existingAccountNo": "50573",
+      "address": ["396 Market Street, Suite 180", "Boston, MA 02110"],
+      "lifecycleStep": "Issue",
+      "lossRatioTarget": 42,
+      "premiumGrowth": {
+        "yoy": 10.6,
+        "actual": 650000,
+        "target": 780000.0
+      },
+      "attention": [],
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": false
+        },
+        {
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "label": "Financial Verification",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "name": "Ironclad Manufacturing",
+      "segment": "Manufacturing",
+      "line": "Workers Comp",
+      "broker": "Marsh McLennan",
+      "underwriter": "Dana Whitfield",
+      "renewalDate": "2025-02-09",
+      "premium": 310000,
+      "ratedPremium": 341000.0,
+      "lossRatio": 52,
+      "appetite": "Medium",
+      "status": "Active",
+      "triage": 185,
+      "winnabilityScore": 58,
+      "winnability": "Medium",
+      "existingAccountNo": "50670",
+      "address": ["433 Market Street, Suite 190", "Chicago, IL 60601"],
+      "lifecycleStep": "Renew",
+      "lossRatioTarget": 42,
+      "premiumGrowth": {
+        "yoy": 13.3,
+        "actual": 310000,
+        "target": 372000.0
+      },
+      "attention": [
+        {
+          "title": "Renewal Submission Due",
+          "detail": "Due in 30 days",
+          "action": "Review details"
+        }
+      ],
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "label": "Financial Verification",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "name": "Cedar Point Logistics",
+      "segment": "Shipping/Logistics",
+      "line": "Marine Cargo",
+      "broker": "Aon Risk",
+      "underwriter": "Kate Johnson",
+      "renewalDate": "2025-07-16",
+      "premium": 540000,
+      "ratedPremium": 616000.0,
+      "lossRatio": 58,
+      "appetite": "Medium",
+      "status": "Under review",
+      "triage": 123,
+      "winnabilityScore": 54,
+      "winnability": "Medium",
+      "existingAccountNo": "50767",
+      "address": ["470 Market Street, Suite 200", "Houston, TX 77002"],
+      "lifecycleStep": "Review",
+      "lossRatioTarget": 42,
+      "premiumGrowth": {
+        "yoy": 16.0,
+        "actual": 540000,
+        "target": 648000.0
+      },
+      "attention": [],
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "label": "Regulatory approval",
+          "done": false
+        },
+        {
+          "label": "Financial Verification",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "name": "Vertex Biolabs",
+      "segment": "Life Sciences",
+      "line": "Professional Liability",
+      "broker": "Willis Towers",
+      "underwriter": "Arthur Reed",
+      "renewalDate": "2025-12-23",
+      "premium": 1120000,
+      "ratedPremium": 1322000.0,
+      "lossRatio": 63,
+      "appetite": "Cautious",
+      "status": "Active",
+      "triage": 136,
+      "winnabilityScore": 69,
+      "winnability": "Strong",
+      "existingAccountNo": "50864",
+      "address": ["507 Market Street, Suite 210", "Denver, CO 80202"],
+      "lifecycleStep": "Quote",
+      "lossRatioTarget": 42,
+      "premiumGrowth": {
+        "yoy": 4.7,
+        "actual": 1120000,
+        "target": 1344000.0
+      },
+      "attention": [
+        {
+          "title": "Renewal Submission Due",
+          "detail": "Due in 30 days",
+          "action": "Review details"
+        }
+      ],
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "label": "Required Documentation",
+          "done": false
+        },
+        {
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "label": "Financial Verification",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "name": "Pioneer Agri Holdings",
+      "segment": "Agriculture",
+      "line": "Property",
+      "broker": "Gallagher",
+      "underwriter": "Dana Whitfield",
+      "renewalDate": "2025-05-03",
+      "premium": 980000,
+      "ratedPremium": 1039000.0,
+      "lossRatio": 71,
+      "appetite": "Cautious",
+      "status": "Active",
+      "triage": 149,
+      "winnabilityScore": 66,
+      "winnability": "Strong",
+      "existingAccountNo": "50961",
+      "address": ["544 Market Street, Suite 220", "Boston, MA 02110"],
+      "lifecycleStep": "Bind",
+      "lossRatioTarget": 42,
+      "premiumGrowth": {
+        "yoy": 7.4,
+        "actual": 980000,
+        "target": 1176000.0
+      },
+      "attention": [],
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": false
+        },
+        {
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "label": "Financial Verification",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "name": "Redwood Property Trust",
+      "segment": "Real Estate",
+      "line": "Property",
+      "broker": "Lockton",
+      "underwriter": "Kate Johnson",
+      "renewalDate": "2025-10-10",
+      "premium": 2100000,
+      "ratedPremium": 2310000.0,
+      "lossRatio": 24,
+      "appetite": "High",
+      "status": "Under review",
+      "triage": 162,
+      "winnabilityScore": 76,
+      "winnability": "Strong",
+      "existingAccountNo": "51058",
+      "address": ["581 Market Street, Suite 230", "Chicago, IL 60601"],
+      "lifecycleStep": "Issue",
+      "lossRatioTarget": 42,
+      "premiumGrowth": {
+        "yoy": 10.1,
+        "actual": 2100000,
+        "target": 2520000.0
+      },
+      "attention": [
+        {
+          "title": "Renewal Submission Due",
+          "detail": "Due in 30 days",
+          "action": "Review details"
+        }
+      ],
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "label": "Financial Verification",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "name": "Atlas Freight Lines",
+      "segment": "Transportation",
+      "line": "Commercial Auto",
+      "broker": "Marsh McLennan",
+      "underwriter": "Arthur Reed",
+      "renewalDate": "2025-03-17",
+      "premium": 1850000,
+      "ratedPremium": 2109000.0,
+      "lossRatio": 36,
+      "appetite": "Medium",
+      "status": "Active",
+      "triage": 175,
+      "winnabilityScore": 81,
+      "winnability": "Very Strong",
+      "existingAccountNo": "51155",
+      "address": ["618 Market Street, Suite 240", "Houston, TX 77002"],
+      "lifecycleStep": "Renew",
+      "lossRatioTarget": 42,
+      "premiumGrowth": {
+        "yoy": 12.8,
+        "actual": 1850000,
+        "target": 2220000.0
+      },
+      "attention": [],
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "label": "Regulatory approval",
+          "done": false
+        },
+        {
+          "label": "Financial Verification",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": 116,
+      "name": "Crescent Retail Group",
+      "segment": "Retail",
+      "line": "General Liability",
+      "broker": "Aon Risk",
+      "underwriter": "Dana Whitfield",
+      "renewalDate": "2025-08-24",
+      "premium": 420000,
+      "ratedPremium": 496000.0,
+      "lossRatio": 18,
+      "appetite": "High",
+      "status": "Active",
+      "triage": 188,
+      "winnabilityScore": 88,
+      "winnability": "Very Strong",
+      "existingAccountNo": "51252",
+      "address": ["655 Market Street, Suite 250", "Denver, CO 80202"],
+      "lifecycleStep": "Review",
+      "lossRatioTarget": 42,
+      "premiumGrowth": {
+        "yoy": 15.5,
+        "actual": 420000,
+        "target": 504000.0
+      },
+      "attention": [
+        {
+          "title": "Renewal Submission Due",
+          "detail": "Due in 30 days",
+          "action": "Review details"
+        }
+      ],
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "label": "Required Documentation",
+          "done": false
+        },
+        {
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "label": "Financial Verification",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "name": "Helix Data Systems",
+      "segment": "Technology",
+      "line": "Cyber Liability",
+      "broker": "Willis Towers",
+      "underwriter": "Kate Johnson",
+      "renewalDate": "2025-01-04",
+      "premium": 1350000,
+      "ratedPremium": 1431000.0,
+      "lossRatio": 29,
+      "appetite": "High",
+      "status": "Under review",
+      "triage": 126,
+      "winnabilityScore": 39,
+      "winnability": "Weak",
+      "existingAccountNo": "51349",
+      "address": ["692 Market Street, Suite 260", "Boston, MA 02110"],
+      "lifecycleStep": "Quote",
+      "lossRatioTarget": 42,
+      "premiumGrowth": {
+        "yoy": 4.2,
+        "actual": 1350000,
+        "target": 1620000.0
+      },
+      "attention": [],
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": false
+        },
+        {
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "label": "Financial Verification",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": 118,
+      "name": "Stonebridge Builders",
+      "segment": "Construction",
+      "line": "Workers Comp",
+      "broker": "Gallagher",
+      "underwriter": "Arthur Reed",
+      "renewalDate": "2025-06-11",
+      "premium": 760000,
+      "ratedPremium": 836000.0,
+      "lossRatio": 34,
+      "appetite": "High",
+      "status": "Active",
+      "triage": 139,
+      "winnabilityScore": 61,
+      "winnability": "Medium",
+      "existingAccountNo": "51446",
+      "address": ["729 Market Street, Suite 270", "Chicago, IL 60601"],
+      "lifecycleStep": "Bind",
+      "lossRatioTarget": 42,
+      "premiumGrowth": {
+        "yoy": 6.9,
+        "actual": 760000,
+        "target": 912000.0
+      },
+      "attention": [
+        {
+          "title": "Renewal Submission Due",
+          "detail": "Due in 30 days",
+          "action": "Review details"
+        }
+      ],
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "label": "Financial Verification",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": 119,
+      "name": "Coastal Fisheries Inc",
+      "segment": "Marine",
+      "line": "Marine Hull",
+      "broker": "Lockton",
+      "underwriter": "Dana Whitfield",
+      "renewalDate": "2025-11-18",
+      "premium": 270000,
+      "ratedPremium": 308000.0,
+      "lossRatio": 41,
+      "appetite": "Medium",
+      "status": "Active",
+      "triage": 152,
+      "winnabilityScore": 47,
+      "winnability": "Medium",
+      "existingAccountNo": "51543",
+      "address": ["766 Market Street, Suite 280", "Houston, TX 77002"],
+      "lifecycleStep": "Issue",
+      "lossRatioTarget": 42,
+      "premiumGrowth": {
+        "yoy": 9.6,
+        "actual": 270000,
+        "target": 324000.0
+      },
+      "attention": [],
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "label": "Regulatory approval",
+          "done": false
+        },
+        {
+          "label": "Financial Verification",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "name": "Meridian Aviation Services",
+      "segment": "Aviation",
+      "line": "Aviation Liability",
+      "broker": "Marsh McLennan",
+      "underwriter": "Kate Johnson",
+      "renewalDate": "2025-04-25",
+      "premium": 650000,
+      "ratedPremium": 767000.0,
+      "lossRatio": 47,
+      "appetite": "Medium",
+      "status": "Under review",
+      "triage": 165,
+      "winnabilityScore": 73,
+      "winnability": "Strong",
+      "existingAccountNo": "51640",
+      "address": ["803 Market Street, Suite 290", "Denver, CO 80202"],
+      "lifecycleStep": "Renew",
+      "lossRatioTarget": 42,
+      "premiumGrowth": {
+        "yoy": 12.3,
+        "actual": 650000,
+        "target": 780000.0
+      },
+      "attention": [
+        {
+          "title": "Renewal Submission Due",
+          "detail": "Due in 30 days",
+          "action": "Review details"
+        }
+      ],
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "label": "Required Documentation",
+          "done": false
+        },
+        {
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "label": "Financial Verification",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "name": "Evergreen Timber Co",
+      "segment": "Forestry",
+      "line": "Property",
+      "broker": "Aon Risk",
+      "underwriter": "Arthur Reed",
+      "renewalDate": "2025-09-05",
+      "premium": 310000,
+      "ratedPremium": 329000.0,
+      "lossRatio": 52,
+      "appetite": "Medium",
+      "status": "Active",
+      "triage": 178,
+      "winnabilityScore": 58,
+      "winnability": "Medium",
+      "existingAccountNo": "51737",
+      "address": ["840 Market Street, Suite 300", "Boston, MA 02110"],
+      "lifecycleStep": "Review",
+      "lossRatioTarget": 42,
+      "premiumGrowth": {
+        "yoy": 15.0,
+        "actual": 310000,
+        "target": 372000.0
+      },
+      "attention": [],
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": false
+        },
+        {
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "label": "Financial Verification",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "name": "Lumen Media Partners",
+      "segment": "Media",
+      "line": "Media Liability",
+      "broker": "Willis Towers",
+      "underwriter": "Dana Whitfield",
+      "renewalDate": "2025-02-12",
+      "premium": 540000,
+      "ratedPremium": 594000.0,
+      "lossRatio": 58,
+      "appetite": "Medium",
+      "status": "Active",
+      "triage": 191,
+      "winnabilityScore": 54,
+      "winnability": "Medium",
+      "existingAccountNo": "51834",
+      "address": ["877 Market Street, Suite 310", "Chicago, IL 60601"],
+      "lifecycleStep": "Quote",
+      "lossRatioTarget": 42,
+      "premiumGrowth": {
+        "yoy": 3.7,
+        "actual": 540000,
+        "target": 648000.0
+      },
+      "attention": [
+        {
+          "title": "Renewal Submission Due",
+          "detail": "Due in 30 days",
+          "action": "Review details"
+        }
+      ],
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "label": "Financial Verification",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "name": "Granite State Utilities",
+      "segment": "Utilities",
+      "line": "Environmental Liability",
+      "broker": "Gallagher",
+      "underwriter": "Kate Johnson",
+      "renewalDate": "2025-07-19",
+      "premium": 1120000,
+      "ratedPremium": 1277000.0,
+      "lossRatio": 63,
+      "appetite": "Cautious",
+      "status": "Under review",
+      "triage": 129,
+      "winnabilityScore": 69,
+      "winnability": "Strong",
+      "existingAccountNo": "51931",
+      "address": ["914 Market Street, Suite 320", "Houston, TX 77002"],
+      "lifecycleStep": "Bind",
+      "lossRatioTarget": 42,
+      "premiumGrowth": {
+        "yoy": 6.4,
+        "actual": 1120000,
+        "target": 1344000.0
+      },
+      "attention": [],
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "label": "Regulatory approval",
+          "done": false
+        },
+        {
+          "label": "Financial Verification",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": 124,
+      "name": "Silverline Transit",
+      "segment": "Transportation",
+      "line": "Commercial Auto",
+      "broker": "Lockton",
+      "underwriter": "Arthur Reed",
+      "renewalDate": "2025-12-26",
+      "premium": 980000,
+      "ratedPremium": 1156000.0,
+      "lossRatio": 71,
+      "appetite": "Cautious",
+      "status": "Active",
+      "triage": 142,
+      "winnabilityScore": 66,
+      "winnability": "Strong",
+      "existingAccountNo": "52028",
+      "address": ["951 Market Street, Suite 330", "Denver, CO 80202"],
+      "lifecycleStep": "Issue",
+      "lossRatioTarget": 42,
+      "premiumGrowth": {
+        "yoy": 9.1,
+        "actual": 980000,
+        "target": 1176000.0
+      },
+      "attention": [
+        {
+          "title": "Renewal Submission Due",
+          "detail": "Due in 30 days",
+          "action": "Review details"
+        }
+      ],
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "label": "Required Documentation",
+          "done": false
+        },
+        {
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "label": "Financial Verification",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": 125,
+      "name": "Orchard Valley Foods",
+      "segment": "Food & Beverage",
+      "line": "Product Liability",
+      "broker": "Marsh McLennan",
+      "underwriter": "Dana Whitfield",
+      "renewalDate": "2025-05-06",
+      "premium": 2100000,
+      "ratedPremium": 2226000.0,
+      "lossRatio": 24,
+      "appetite": "High",
+      "status": "Active",
+      "triage": 155,
+      "winnabilityScore": 76,
+      "winnability": "Strong",
+      "existingAccountNo": "52125",
+      "address": ["988 Market Street, Suite 340", "Boston, MA 02110"],
+      "lifecycleStep": "Renew",
+      "lossRatioTarget": 42,
+      "premiumGrowth": {
+        "yoy": 11.8,
+        "actual": 2100000,
+        "target": 2520000.0
+      },
+      "attention": [],
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": false
+        },
+        {
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "label": "Financial Verification",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": 126,
+      "name": "Polar Cold Storage",
+      "segment": "Warehousing",
+      "line": "Property",
+      "broker": "Aon Risk",
+      "underwriter": "Kate Johnson",
+      "renewalDate": "2025-10-13",
+      "premium": 1850000,
+      "ratedPremium": 2035000.0,
+      "lossRatio": 36,
+      "appetite": "Medium",
+      "status": "Under review",
+      "triage": 168,
+      "winnabilityScore": 81,
+      "winnability": "Very Strong",
+      "existingAccountNo": "52222",
+      "address": ["1025 Market Street, Suite 350", "Chicago, IL 60601"],
+      "lifecycleStep": "Review",
+      "lossRatioTarget": 42,
+      "premiumGrowth": {
+        "yoy": 14.5,
+        "actual": 1850000,
+        "target": 2220000.0
+      },
+      "attention": [
+        {
+          "title": "Renewal Submission Due",
+          "detail": "Due in 30 days",
+          "action": "Review details"
+        }
+      ],
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "label": "Financial Verification",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": 5001,
+      "accountId": 103,
+      "policyNo": "17030212",
+      "lob": "Marine Cargo",
+      "status": "Active",
+      "effective": "2026-06-30",
+      "expiration": "2027-06-30",
+      "expiringTech": 587500,
+      "expiringPremium": 605000,
+      "renewalToTech": 610000,
+      "renewalTech": 620000,
+      "premium": 625000,
+      "lossRatio": 22
+    },
+    {
+      "id": 5002,
+      "accountId": 103,
+      "policyNo": "4631092",
+      "lob": "General Liability",
+      "status": "Active",
+      "effective": "2026-06-30",
+      "expiration": "2027-06-30",
+      "expiringTech": 160000,
+      "expiringPremium": 165000,
+      "renewalToTech": 170000,
+      "renewalTech": 172500,
+      "premium": 175000,
+      "lossRatio": 55
+    },
+    {
+      "id": 5003,
+      "accountId": 103,
+      "policyNo": "9182371",
+      "lob": "Workers Comp",
+      "status": "Pending",
+      "effective": null,
+      "expiration": null,
+      "expiringTech": 0,
+      "expiringPremium": 0,
+      "renewalToTech": 73500,
+      "renewalTech": 75000,
+      "premium": 75000,
+      "lossRatio": null
+    },
+    {
+      "id": 5004,
+      "accountId": 103,
+      "policyNo": "7745120",
+      "lob": "Property",
+      "status": "Pending",
+      "effective": null,
+      "expiration": null,
+      "expiringTech": 0,
+      "expiringPremium": 0,
+      "renewalToTech": 63500,
+      "renewalTech": 64000,
+      "premium": 64829.83,
+      "lossRatio": null
+    },
+    {
+      "id": 5005,
+      "accountId": 103,
+      "policyNo": "5274936",
+      "lob": "Umbrella",
+      "status": "Active",
+      "effective": "2026-03-13",
+      "expiration": "2027-03-13",
+      "expiringTech": 245000,
+      "expiringPremium": 250000,
+      "renewalToTech": 267500,
+      "renewalTech": 270000,
+      "premium": 275000,
+      "lossRatio": 78
+    },
+    {
+      "id": 5006,
+      "accountId": 101,
+      "policyNo": "4659386",
+      "lob": "D&O Liability",
+      "status": "Active",
+      "effective": "2026-01-01",
+      "expiration": "2027-01-01",
+      "expiringTech": 1516200.0,
+      "expiringPremium": 1563100.0,
+      "renewalToTech": 1569800.0,
+      "renewalTech": 1593900.0,
+      "premium": 1610000.0,
+      "lossRatio": 32
+    },
+    {
+      "id": 5007,
+      "accountId": 101,
+      "policyNo": "4660117",
+      "lob": "General Liability",
+      "status": "Active",
+      "effective": "2026-04-01",
+      "expiration": "2027-04-01",
+      "expiringTech": 637400.0,
+      "expiringPremium": 657100.0,
+      "renewalToTech": 672800.0,
+      "renewalTech": 683100.0,
+      "premium": 690000.0,
+      "lossRatio": 44
+    },
+    {
+      "id": 5008,
+      "accountId": 102,
+      "policyNo": "4660848",
+      "lob": "Medical Malpractice",
+      "status": "Active",
+      "effective": "2026-02-06",
+      "expiration": "2027-02-06",
+      "expiringTech": 1099300.0,
+      "expiringPremium": 1133300.0,
+      "renewalToTech": 1160200.0,
+      "renewalTech": 1178100.0,
+      "premium": 1190000.0,
+      "lossRatio": 38
+    },
+    {
+      "id": 5009,
+      "accountId": 102,
+      "policyNo": "4661579",
+      "lob": "General Liability",
+      "status": "Active",
+      "effective": "2026-05-06",
+      "expiration": "2027-05-06",
+      "expiringTech": 462300.0,
+      "expiringPremium": 476600.0,
+      "renewalToTech": 497200.0,
+      "renewalTech": 504900.0,
+      "premium": 510000.0,
+      "lossRatio": 50
+    },
+    {
+      "id": 5010,
+      "accountId": 104,
+      "policyNo": "4662310",
+      "lob": "Environmental Liability",
+      "status": "Active",
+      "effective": "2026-04-16",
+      "expiration": "2027-04-16",
+      "expiringTech": 747500.0,
+      "expiringPremium": 770600.0,
+      "renewalToTech": 819000.0,
+      "renewalTech": 831600.0,
+      "premium": 840000.0,
+      "lossRatio": 67
+    },
+    {
+      "id": 5011,
+      "accountId": 104,
+      "policyNo": "4663041",
+      "lob": "General Liability",
+      "status": "Active",
+      "effective": "2026-07-16",
+      "expiration": "2027-07-16",
+      "expiringTech": 339000.0,
+      "expiringPremium": 349500.0,
+      "renewalToTech": 351000.0,
+      "renewalTech": 356400.0,
+      "premium": 360000.0,
+      "lossRatio": 79
+    },
+    {
+      "id": 5012,
+      "accountId": 105,
+      "policyNo": "4663772",
+      "lob": "D&O Liability",
+      "status": "Active",
+      "effective": "2026-05-21",
+      "expiration": "2027-05-21",
+      "expiringTech": 276800.0,
+      "expiringPremium": 285400.0,
+      "renewalToTech": 286600.0,
+      "renewalTech": 291100.0,
+      "premium": 294000.0,
+      "lossRatio": 18
+    },
+    {
+      "id": 5013,
+      "accountId": 105,
+      "policyNo": "4664503",
+      "lob": "General Liability",
+      "status": "Active",
+      "effective": "2026-08-21",
+      "expiration": "2027-08-21",
+      "expiringTech": 116400.0,
+      "expiringPremium": 120000.0,
+      "renewalToTech": 122800.0,
+      "renewalTech": 124700.0,
+      "premium": 126000.0,
+      "lossRatio": 30
+    },
+    {
+      "id": 5014,
+      "accountId": 106,
+      "policyNo": "4665234",
+      "lob": "Product Liability",
+      "status": "Active",
+      "effective": "2026-06-26",
+      "expiration": "2027-06-26",
+      "expiringTech": 873000.0,
+      "expiringPremium": 900000.0,
+      "renewalToTech": 921400.0,
+      "renewalTech": 935600.0,
+      "premium": 945000.0,
+      "lossRatio": 29
+    },
+    {
+      "id": 5015,
+      "accountId": 106,
+      "policyNo": "4665965",
+      "lob": "General Liability",
+      "status": "Active",
+      "effective": "2026-09-26",
+      "expiration": "2027-09-26",
+      "expiringTech": 367100.0,
+      "expiringPremium": 378500.0,
+      "renewalToTech": 394900.0,
+      "renewalTech": 401000.0,
+      "premium": 405000.0,
+      "lossRatio": 41
+    },
+    {
+      "id": 5016,
+      "accountId": 107,
+      "policyNo": "4666696",
+      "lob": "Marine Cargo",
+      "status": "Active",
+      "effective": "2026-07-04",
+      "expiration": "2027-07-04",
+      "expiringTech": 482300.0,
+      "expiringPremium": 497200.0,
+      "renewalToTech": 518700.0,
+      "renewalTech": 526700.0,
+      "premium": 532000.0,
+      "lossRatio": 34
+    },
+    {
+      "id": 5017,
+      "accountId": 107,
+      "policyNo": "4667427",
+      "lob": "General Liability",
+      "status": "Active",
+      "effective": "2026-10-04",
+      "expiration": "2027-10-04",
+      "expiringTech": 202900.0,
+      "expiringPremium": 209200.0,
+      "renewalToTech": 222300.0,
+      "renewalTech": 225700.0,
+      "premium": 228000.0,
+      "lossRatio": 46
+    },
+    {
+      "id": 5018,
+      "accountId": 108,
+      "policyNo": "4668158",
+      "lob": "General Liability",
+      "status": "Active",
+      "effective": "2026-08-09",
+      "expiration": "2027-08-09",
+      "expiringTech": 168200.0,
+      "expiringPremium": 173400.0,
+      "renewalToTech": 184300.0,
+      "renewalTech": 187100.0,
+      "premium": 189000.0,
+      "lossRatio": 41
+    },
+    {
+      "id": 5019,
+      "accountId": 108,
+      "policyNo": "4668889",
+      "lob": "Property",
+      "status": "Active",
+      "effective": "2026-11-09",
+      "expiration": "2027-11-09",
+      "expiringTech": 76200.0,
+      "expiringPremium": 78600.0,
+      "renewalToTech": 79000.0,
+      "renewalTech": 80200.0,
+      "premium": 81000.0,
+      "lossRatio": 53
+    },
+    {
+      "id": 5020,
+      "accountId": 109,
+      "policyNo": "4669620",
+      "lob": "Property",
+      "status": "Active",
+      "effective": "2026-09-14",
+      "expiration": "2027-09-14",
+      "expiringTech": 428400.0,
+      "expiringPremium": 441700.0,
+      "renewalToTech": 443600.0,
+      "renewalTech": 450400.0,
+      "premium": 455000.0,
+      "lossRatio": 47
+    },
+    {
+      "id": 5021,
+      "accountId": 109,
+      "policyNo": "4670351",
+      "lob": "General Liability",
+      "status": "Active",
+      "effective": "2026-12-14",
+      "expiration": "2027-12-14",
+      "expiringTech": 180100.0,
+      "expiringPremium": 185700.0,
+      "renewalToTech": 190100.0,
+      "renewalTech": 193000.0,
+      "premium": 195000.0,
+      "lossRatio": 59
+    },
+    {
+      "id": 5022,
+      "accountId": 110,
+      "policyNo": "4671082",
+      "lob": "Workers Comp",
+      "status": "Active",
+      "effective": "2026-10-19",
+      "expiration": "2027-10-19",
+      "expiringTech": 200500.0,
+      "expiringPremium": 206700.0,
+      "renewalToTech": 211600.0,
+      "renewalTech": 214800.0,
+      "premium": 217000.0,
+      "lossRatio": 52
+    },
+    {
+      "id": 5023,
+      "accountId": 110,
+      "policyNo": "4671813",
+      "lob": "General Liability",
+      "status": "Active",
+      "effective": "2026-01-19",
+      "expiration": "2027-01-19",
+      "expiringTech": 84300.0,
+      "expiringPremium": 86900.0,
+      "renewalToTech": 90700.0,
+      "renewalTech": 92100.0,
+      "premium": 93000.0,
+      "lossRatio": 64
+    },
+    {
+      "id": 5024,
+      "accountId": 111,
+      "policyNo": "4672544",
+      "lob": "Marine Cargo",
+      "status": "Active",
+      "effective": "2026-11-24",
+      "expiration": "2027-11-24",
+      "expiringTech": 342700.0,
+      "expiringPremium": 353300.0,
+      "renewalToTech": 368600.0,
+      "renewalTech": 374200.0,
+      "premium": 378000.0,
+      "lossRatio": 58
+    },
+    {
+      "id": 5025,
+      "accountId": 111,
+      "policyNo": "4673275",
+      "lob": "General Liability",
+      "status": "Active",
+      "effective": "2026-02-24",
+      "expiration": "2027-02-24",
+      "expiringTech": 144100.0,
+      "expiringPremium": 148600.0,
+      "renewalToTech": 158000.0,
+      "renewalTech": 160400.0,
+      "premium": 162000.0,
+      "lossRatio": 70
+    },
+    {
+      "id": 5026,
+      "accountId": 112,
+      "policyNo": "4674006",
+      "lob": "Professional Liability",
+      "status": "Active",
+      "effective": "2026-12-02",
+      "expiration": "2027-12-02",
+      "expiringTech": 697700.0,
+      "expiringPremium": 719300.0,
+      "renewalToTech": 764400.0,
+      "renewalTech": 776200.0,
+      "premium": 784000.0,
+      "lossRatio": 63
+    },
+    {
+      "id": 5027,
+      "accountId": 112,
+      "policyNo": "4674737",
+      "lob": "General Liability",
+      "status": "Active",
+      "effective": "2026-03-02",
+      "expiration": "2027-03-02",
+      "expiringTech": 316400.0,
+      "expiringPremium": 326200.0,
+      "renewalToTech": 327600.0,
+      "renewalTech": 332600.0,
+      "premium": 336000.0,
+      "lossRatio": 75
+    },
+    {
+      "id": 5028,
+      "accountId": 113,
+      "policyNo": "4675468",
+      "lob": "Property",
+      "status": "Active",
+      "effective": "2026-01-07",
+      "expiration": "2027-01-07",
+      "expiringTech": 646000.0,
+      "expiringPremium": 666000.0,
+      "renewalToTech": 668800.0,
+      "renewalTech": 679100.0,
+      "premium": 686000.0,
+      "lossRatio": 71
+    },
+    {
+      "id": 5029,
+      "accountId": 113,
+      "policyNo": "4676199",
+      "lob": "General Liability",
+      "status": "Active",
+      "effective": "2026-04-07",
+      "expiration": "2027-04-07",
+      "expiringTech": 271600.0,
+      "expiringPremium": 280000.0,
+      "renewalToTech": 286600.0,
+      "renewalTech": 291100.0,
+      "premium": 294000.0,
+      "lossRatio": 83
+    },
+    {
+      "id": 5030,
+      "accountId": 114,
+      "policyNo": "4676930",
+      "lob": "Property",
+      "status": "Active",
+      "effective": "2026-02-12",
+      "expiration": "2027-02-12",
+      "expiringTech": 1358000.0,
+      "expiringPremium": 1400000.0,
+      "renewalToTech": 1433200.0,
+      "renewalTech": 1455300.0,
+      "premium": 1470000.0,
+      "lossRatio": 24
+    },
+    {
+      "id": 5031,
+      "accountId": 114,
+      "policyNo": "4677661",
+      "lob": "General Liability",
+      "status": "Active",
+      "effective": "2026-05-12",
+      "expiration": "2027-05-12",
+      "expiringTech": 571100.0,
+      "expiringPremium": 588800.0,
+      "renewalToTech": 614200.0,
+      "renewalTech": 623700.0,
+      "premium": 630000.0,
+      "lossRatio": 36
+    },
+    {
+      "id": 5032,
+      "accountId": 115,
+      "policyNo": "4678392",
+      "lob": "Commercial Auto",
+      "status": "Active",
+      "effective": "2026-03-17",
+      "expiration": "2027-03-17",
+      "expiringTech": 1174000.0,
+      "expiringPremium": 1210300.0,
+      "renewalToTech": 1262600.0,
+      "renewalTech": 1282000.0,
+      "premium": 1295000.0,
+      "lossRatio": 36
+    },
+    {
+      "id": 5033,
+      "accountId": 115,
+      "policyNo": "4679123",
+      "lob": "General Liability",
+      "status": "Active",
+      "effective": "2026-06-17",
+      "expiration": "2027-06-17",
+      "expiringTech": 493900.0,
+      "expiringPremium": 509200.0,
+      "renewalToTech": 541100.0,
+      "renewalTech": 549400.0,
+      "premium": 555000.0,
+      "lossRatio": 48
+    },
+    {
+      "id": 5034,
+      "accountId": 116,
+      "policyNo": "4679854",
+      "lob": "General Liability",
+      "status": "Active",
+      "effective": "2026-04-22",
+      "expiration": "2027-04-22",
+      "expiringTech": 261600.0,
+      "expiringPremium": 269700.0,
+      "renewalToTech": 286600.0,
+      "renewalTech": 291100.0,
+      "premium": 294000.0,
+      "lossRatio": 18
+    },
+    {
+      "id": 5035,
+      "accountId": 116,
+      "policyNo": "4680585",
+      "lob": "Property",
+      "status": "Active",
+      "effective": "2026-07-22",
+      "expiration": "2027-07-22",
+      "expiringTech": 118600.0,
+      "expiringPremium": 122300.0,
+      "renewalToTech": 122800.0,
+      "renewalTech": 124700.0,
+      "premium": 126000.0,
+      "lossRatio": 30
+    },
+    {
+      "id": 5036,
+      "accountId": 117,
+      "policyNo": "4681316",
+      "lob": "Cyber Liability",
+      "status": "Active",
+      "effective": "2026-05-27",
+      "expiration": "2027-05-27",
+      "expiringTech": 890000.0,
+      "expiringPremium": 917500.0,
+      "renewalToTech": 921400.0,
+      "renewalTech": 935600.0,
+      "premium": 945000.0,
+      "lossRatio": 29
+    },
+    {
+      "id": 5037,
+      "accountId": 117,
+      "policyNo": "4682047",
+      "lob": "General Liability",
+      "status": "Active",
+      "effective": "2026-08-27",
+      "expiration": "2027-08-27",
+      "expiringTech": 374100.0,
+      "expiringPremium": 385700.0,
+      "renewalToTech": 394900.0,
+      "renewalTech": 401000.0,
+      "premium": 405000.0,
+      "lossRatio": 41
+    },
+    {
+      "id": 5038,
+      "accountId": 118,
+      "policyNo": "4682778",
+      "lob": "Workers Comp",
+      "status": "Active",
+      "effective": "2026-06-05",
+      "expiration": "2027-06-05",
+      "expiringTech": 491500.0,
+      "expiringPremium": 506700.0,
+      "renewalToTech": 518700.0,
+      "renewalTech": 526700.0,
+      "premium": 532000.0,
+      "lossRatio": 34
+    },
+    {
+      "id": 5039,
+      "accountId": 118,
+      "policyNo": "4683509",
+      "lob": "General Liability",
+      "status": "Active",
+      "effective": "2026-09-05",
+      "expiration": "2027-09-05",
+      "expiringTech": 206700.0,
+      "expiringPremium": 213100.0,
+      "renewalToTech": 222300.0,
+      "renewalTech": 225700.0,
+      "premium": 228000.0,
+      "lossRatio": 46
+    },
+    {
+      "id": 5040,
+      "accountId": 119,
+      "policyNo": "4684240",
+      "lob": "Marine Hull",
+      "status": "Active",
+      "effective": "2026-07-10",
+      "expiration": "2027-07-10",
+      "expiringTech": 171300.0,
+      "expiringPremium": 176600.0,
+      "renewalToTech": 184300.0,
+      "renewalTech": 187100.0,
+      "premium": 189000.0,
+      "lossRatio": 41
+    },
+    {
+      "id": 5041,
+      "accountId": 119,
+      "policyNo": "4684971",
+      "lob": "General Liability",
+      "status": "Active",
+      "effective": "2026-10-10",
+      "expiration": "2027-10-10",
+      "expiringTech": 72100.0,
+      "expiringPremium": 74300.0,
+      "renewalToTech": 79000.0,
+      "renewalTech": 80200.0,
+      "premium": 81000.0,
+      "lossRatio": 53
+    },
+    {
+      "id": 5042,
+      "accountId": 120,
+      "policyNo": "4685702",
+      "lob": "Aviation Liability",
+      "status": "Active",
+      "effective": "2026-08-15",
+      "expiration": "2027-08-15",
+      "expiringTech": 404900.0,
+      "expiringPremium": 417400.0,
+      "renewalToTech": 443600.0,
+      "renewalTech": 450400.0,
+      "premium": 455000.0,
+      "lossRatio": 47
+    },
+    {
+      "id": 5043,
+      "accountId": 120,
+      "policyNo": "4686433",
+      "lob": "General Liability",
+      "status": "Active",
+      "effective": "2026-11-15",
+      "expiration": "2027-11-15",
+      "expiringTech": 183600.0,
+      "expiringPremium": 189300.0,
+      "renewalToTech": 190100.0,
+      "renewalTech": 193000.0,
+      "premium": 195000.0,
+      "lossRatio": 59
+    },
+    {
+      "id": 5044,
+      "accountId": 121,
+      "policyNo": "4687164",
+      "lob": "Property",
+      "status": "Active",
+      "effective": "2026-09-20",
+      "expiration": "2027-09-20",
+      "expiringTech": 204400.0,
+      "expiringPremium": 210700.0,
+      "renewalToTech": 211600.0,
+      "renewalTech": 214800.0,
+      "premium": 217000.0,
+      "lossRatio": 52
+    },
+    {
+      "id": 5045,
+      "accountId": 121,
+      "policyNo": "4687895",
+      "lob": "General Liability",
+      "status": "Active",
+      "effective": "2026-12-20",
+      "expiration": "2027-12-20",
+      "expiringTech": 85900.0,
+      "expiringPremium": 88600.0,
+      "renewalToTech": 90700.0,
+      "renewalTech": 92100.0,
+      "premium": 93000.0,
+      "lossRatio": 64
+    },
+    {
+      "id": 5046,
+      "accountId": 122,
+      "policyNo": "4688626",
+      "lob": "Media Liability",
+      "status": "Active",
+      "effective": "2026-10-25",
+      "expiration": "2027-10-25",
+      "expiringTech": 349200.0,
+      "expiringPremium": 360000.0,
+      "renewalToTech": 368600.0,
+      "renewalTech": 374200.0,
+      "premium": 378000.0,
+      "lossRatio": 58
+    },
+    {
+      "id": 5047,
+      "accountId": 122,
+      "policyNo": "4689357",
+      "lob": "General Liability",
+      "status": "Active",
+      "effective": "2026-01-25",
+      "expiration": "2027-01-25",
+      "expiringTech": 146900.0,
+      "expiringPremium": 151400.0,
+      "renewalToTech": 158000.0,
+      "renewalTech": 160400.0,
+      "premium": 162000.0,
+      "lossRatio": 70
+    },
+    {
+      "id": 5048,
+      "accountId": 123,
+      "policyNo": "4690088",
+      "lob": "Environmental Liability",
+      "status": "Active",
+      "effective": "2026-11-03",
+      "expiration": "2027-11-03",
+      "expiringTech": 710700.0,
+      "expiringPremium": 732700.0,
+      "renewalToTech": 764400.0,
+      "renewalTech": 776200.0,
+      "premium": 784000.0,
+      "lossRatio": 63
+    },
+    {
+      "id": 5049,
+      "accountId": 123,
+      "policyNo": "4690819",
+      "lob": "General Liability",
+      "status": "Active",
+      "effective": "2026-02-03",
+      "expiration": "2027-02-03",
+      "expiringTech": 299100.0,
+      "expiringPremium": 308300.0,
+      "renewalToTech": 327600.0,
+      "renewalTech": 332600.0,
+      "premium": 336000.0,
+      "lossRatio": 75
+    },
+    {
+      "id": 5050,
+      "accountId": 124,
+      "policyNo": "4691550",
+      "lob": "Commercial Auto",
+      "status": "Active",
+      "effective": "2026-12-08",
+      "expiration": "2027-12-08",
+      "expiringTech": 610500.0,
+      "expiringPremium": 629400.0,
+      "renewalToTech": 668800.0,
+      "renewalTech": 679100.0,
+      "premium": 686000.0,
+      "lossRatio": 71
+    },
+    {
+      "id": 5051,
+      "accountId": 124,
+      "policyNo": "4692281",
+      "lob": "General Liability",
+      "status": "Active",
+      "effective": "2026-03-08",
+      "expiration": "2027-03-08",
+      "expiringTech": 276800.0,
+      "expiringPremium": 285400.0,
+      "renewalToTech": 286600.0,
+      "renewalTech": 291100.0,
+      "premium": 294000.0,
+      "lossRatio": 83
+    },
+    {
+      "id": 5052,
+      "accountId": 125,
+      "policyNo": "4693012",
+      "lob": "Product Liability",
+      "status": "Active",
+      "effective": "2026-01-13",
+      "expiration": "2027-01-13",
+      "expiringTech": 1384400.0,
+      "expiringPremium": 1427200.0,
+      "renewalToTech": 1433200.0,
+      "renewalTech": 1455300.0,
+      "premium": 1470000.0,
+      "lossRatio": 24
+    },
+    {
+      "id": 5053,
+      "accountId": 125,
+      "policyNo": "4693743",
+      "lob": "General Liability",
+      "status": "Active",
+      "effective": "2026-04-13",
+      "expiration": "2027-04-13",
+      "expiringTech": 582000.0,
+      "expiringPremium": 600000.0,
+      "renewalToTech": 614200.0,
+      "renewalTech": 623700.0,
+      "premium": 630000.0,
+      "lossRatio": 36
+    }
+  ],
+  "workQueue": [
+    {
+      "id": 1,
+      "queue": "assigned",
+      "originator": "Sam Masters",
+      "client": "NAMEX Tech Solutions",
+      "accountId": 101,
+      "line": "Cyber Liability",
+      "type": "Underwriter Referral",
+      "status": "New",
+      "created": "2025-04-16"
+    },
+    {
+      "id": 2,
+      "queue": "assigned",
+      "originator": "Annalise Willis",
+      "client": "Maritime Logistics Corp",
+      "accountId": 103,
+      "line": "Marine Cargo",
+      "type": "Underwriter Referral",
+      "status": "New",
+      "created": "2025-04-20"
+    },
+    {
+      "id": 3,
+      "queue": "assigned",
+      "originator": "Patrick Devenport",
+      "client": "GreenField Energy Ltd",
+      "accountId": 104,
+      "line": "Environmental Liability",
+      "type": "Loss Control Request",
+      "status": "New",
+      "created": "2025-04-16"
+    },
+    {
+      "id": 4,
+      "queue": "assigned",
+      "originator": "Ana Killian",
+      "client": "NorthStar Financial Group",
+      "accountId": 105,
+      "line": "D&O Liability",
+      "type": "Underwriter Referral",
+      "status": "Pending Review",
+      "created": "2025-04-22"
+    },
+    {
+      "id": 5,
+      "queue": "assigned",
+      "originator": "Ana Killian",
+      "client": "Alliance Healthcare Systems",
+      "accountId": 102,
+      "line": "Medical Malpractice",
+      "type": "Email",
+      "status": "Completed",
+      "created": "2025-04-28"
+    },
+    {
+      "id": 6,
+      "queue": "assigned",
+      "originator": "Me",
+      "client": "QuantumTech Industries",
+      "accountId": 106,
+      "line": "Product Liability",
+      "type": "Email",
+      "status": "Completed",
+      "created": "2025-04-20"
+    },
+    {
+      "id": 7,
+      "queue": "assigned",
+      "originator": "Sam Masters",
+      "client": "Harborview Shipping Co",
+      "accountId": 107,
+      "line": "Marine Cargo",
+      "type": "Underwriter Referral",
+      "status": "New",
+      "created": "2025-04-01"
+    },
+    {
+      "id": 8,
+      "queue": "assigned",
+      "originator": "Annalise Willis",
+      "client": "Summit Ridge Construction",
+      "accountId": 108,
+      "line": "General Liability",
+      "type": "Loss Control Request",
+      "status": "Pending Review",
+      "created": "2025-04-04"
+    },
+    {
+      "id": 9,
+      "queue": "assigned",
+      "originator": "Patrick Devenport",
+      "client": "BlueLake Hospitality",
+      "accountId": 109,
+      "line": "Property",
+      "type": "Email",
+      "status": "Completed",
+      "created": "2025-04-07"
+    },
+    {
+      "id": 10,
+      "queue": "assigned",
+      "originator": "Ana Killian",
+      "client": "Ironclad Manufacturing",
+      "accountId": 110,
+      "line": "Workers Comp",
+      "type": "Submission Review",
+      "status": "New",
+      "created": "2025-04-10"
+    },
+    {
+      "id": 11,
+      "queue": "assigned",
+      "originator": "Leo Brandt",
+      "client": "Cedar Point Logistics",
+      "accountId": 111,
+      "line": "Marine Cargo",
+      "type": "Endorsement Request",
+      "status": "Pending Review",
+      "created": "2025-04-13"
+    },
+    {
+      "id": 12,
+      "queue": "assigned",
+      "originator": "Mira Okafor",
+      "client": "Vertex Biolabs",
+      "accountId": 112,
+      "line": "Professional Liability",
+      "type": "Underwriter Referral",
+      "status": "Completed",
+      "created": "2025-04-16"
+    },
+    {
+      "id": 13,
+      "queue": "pending",
+      "originator": "Sam Masters",
+      "client": "Pioneer Agri Holdings",
+      "accountId": 113,
+      "line": "Property",
+      "type": "Loss Control Request",
+      "status": "Pending Review",
+      "created": "2025-04-19"
+    },
+    {
+      "id": 14,
+      "queue": "pending",
+      "originator": "Annalise Willis",
+      "client": "Redwood Property Trust",
+      "accountId": 114,
+      "line": "Property",
+      "type": "Email",
+      "status": "Pending Review",
+      "created": "2025-04-22"
+    },
+    {
+      "id": 15,
+      "queue": "pending",
+      "originator": "Patrick Devenport",
+      "client": "Atlas Freight Lines",
+      "accountId": 115,
+      "line": "Commercial Auto",
+      "type": "Submission Review",
+      "status": "Pending Review",
+      "created": "2025-04-25"
+    },
+    {
+      "id": 16,
+      "queue": "pending",
+      "originator": "Ana Killian",
+      "client": "Crescent Retail Group",
+      "accountId": 116,
+      "line": "General Liability",
+      "type": "Endorsement Request",
+      "status": "Pending Review",
+      "created": "2025-04-28"
+    },
+    {
+      "id": 17,
+      "queue": "pending",
+      "originator": "Leo Brandt",
+      "client": "Helix Data Systems",
+      "accountId": 117,
+      "line": "Cyber Liability",
+      "type": "Underwriter Referral",
+      "status": "Pending Review",
+      "created": "2025-04-03"
+    },
+    {
+      "id": 18,
+      "queue": "pending",
+      "originator": "Mira Okafor",
+      "client": "Stonebridge Builders",
+      "accountId": 118,
+      "line": "Workers Comp",
+      "type": "Loss Control Request",
+      "status": "Pending Review",
+      "created": "2025-04-06"
+    },
+    {
+      "id": 19,
+      "queue": "pending",
+      "originator": "Sam Masters",
+      "client": "Coastal Fisheries Inc",
+      "accountId": 119,
+      "line": "Marine Hull",
+      "type": "Email",
+      "status": "Pending Review",
+      "created": "2025-04-09"
+    },
+    {
+      "id": 20,
+      "queue": "pending",
+      "originator": "Annalise Willis",
+      "client": "Meridian Aviation Services",
+      "accountId": 120,
+      "line": "Aviation Liability",
+      "type": "Submission Review",
+      "status": "Pending Review",
+      "created": "2025-04-12"
+    },
+    {
+      "id": 21,
+      "queue": "referrals",
+      "originator": "Patrick Devenport",
+      "client": "Evergreen Timber Co",
+      "accountId": 121,
+      "line": "Property",
+      "type": "Underwriter Referral",
+      "status": "Completed",
+      "created": "2025-04-15"
+    },
+    {
+      "id": 22,
+      "queue": "referrals",
+      "originator": "Ana Killian",
+      "client": "Lumen Media Partners",
+      "accountId": 122,
+      "line": "Media Liability",
+      "type": "Underwriter Referral",
+      "status": "New",
+      "created": "2025-04-18"
+    },
+    {
+      "id": 23,
+      "queue": "referrals",
+      "originator": "Leo Brandt",
+      "client": "Granite State Utilities",
+      "accountId": 123,
+      "line": "Environmental Liability",
+      "type": "Underwriter Referral",
+      "status": "Pending Review",
+      "created": "2025-04-21"
+    }
+  ],
+  "news": [
+    {
+      "id": 1,
+      "title": "Rate hardening in Cyber market - +15% YoY",
+      "source": "MarketWatch",
+      "publishedAt": "2025-04-21T10:00:00Z",
+      "tone": "danger"
+    },
+    {
+      "id": 2,
+      "title": "New capacity entering Marine market",
+      "source": "Insurance Journal",
+      "publishedAt": "2025-04-19T08:30:00Z",
+      "tone": "warning"
+    },
+    {
+      "id": 3,
+      "title": "Environmental regulatory changes in CA",
+      "source": "Reuters",
+      "publishedAt": "2025-04-17T15:45:00Z",
+      "tone": "info"
+    }
+  ],
+  "portfolioGoals": [
+    {
+      "id": "loss-ratio",
+      "kind": "range",
+      "label": "Portfolio loss ratio target",
+      "unit": "%",
+      "value": 48.2,
+      "target": [55, 55],
+      "lowerIsBetter": true,
+      "min": 30,
+      "max": 80,
+      "bands": [
+        {
+          "upTo": 50,
+          "tone": "success"
+        },
+        {
+          "upTo": 62,
+          "tone": "warning"
+        },
+        {
+          "upTo": 80,
+          "tone": "danger"
+        }
+      ]
+    },
+    {
+      "id": "renewal-retention",
+      "kind": "range",
+      "label": "Renewal retention",
+      "unit": "%",
+      "value": 88,
+      "target": [85, 90],
+      "lowerIsBetter": false,
+      "min": 70,
+      "max": 100,
+      "bands": [
+        {
+          "upTo": 75,
+          "tone": "danger"
+        },
+        {
+          "upTo": 85,
+          "tone": "warning"
+        },
+        {
+          "upTo": 90,
+          "tone": "success"
+        },
+        {
+          "upTo": 100,
+          "tone": "warning"
+        }
+      ]
+    },
+    {
+      "id": "new-business",
+      "kind": "progress",
+      "label": "New business target",
+      "unit": "$",
+      "value": 8100000,
+      "target": [12000000, 12000000]
+    },
+    {
+      "id": "annual-gwp",
+      "kind": "progress",
+      "label": "Annual GWP target",
+      "unit": "$",
+      "value": 28400000,
+      "target": [42000000, 42000000]
+    }
+  ],
+  "winnability": [
+    {
+      "id": 101,
+      "accountId": 101,
+      "score": 84,
+      "marketAvg": 67,
+      "topCompetitor": 87,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 73
+        },
+        {
+          "label": "",
+          "value": 71
+        },
+        {
+          "label": "Feb",
+          "value": 69
+        },
+        {
+          "label": "",
+          "value": 78
+        },
+        {
+          "label": "Mar",
+          "value": 76
+        },
+        {
+          "label": "",
+          "value": 74
+        },
+        {
+          "label": "Apr",
+          "value": 83
+        },
+        {
+          "label": "",
+          "value": 81
+        },
+        {
+          "label": "Now",
+          "value": 84
+        }
+      ],
+      "factors": [
+        {
+          "name": "Brokers relationship",
+          "impact": 26
+        },
+        {
+          "name": "Loss history",
+          "impact": 20
+        },
+        {
+          "name": "Industry growth",
+          "impact": 14
+        },
+        {
+          "name": "Multiline opportunity",
+          "impact": 10
+        },
+        {
+          "name": "Premium pricing",
+          "impact": -9
+        },
+        {
+          "name": "Total exposure",
+          "impact": -6
+        },
+        {
+          "name": "Loss ratio trend",
+          "impact": -4
+        },
+        {
+          "name": "Market competition",
+          "impact": -2
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "accountId": 102,
+      "score": 71,
+      "marketAvg": 68,
+      "topCompetitor": 88,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 52
+        },
+        {
+          "label": "",
+          "value": 61
+        },
+        {
+          "label": "Feb",
+          "value": 59
+        },
+        {
+          "label": "",
+          "value": 57
+        },
+        {
+          "label": "Mar",
+          "value": 66
+        },
+        {
+          "label": "",
+          "value": 64
+        },
+        {
+          "label": "Apr",
+          "value": 73
+        },
+        {
+          "label": "",
+          "value": 71
+        },
+        {
+          "label": "Now",
+          "value": 71
+        }
+      ],
+      "factors": [
+        {
+          "name": "Brokers relationship",
+          "impact": 24
+        },
+        {
+          "name": "Loss history",
+          "impact": 17
+        },
+        {
+          "name": "Industry growth",
+          "impact": 12
+        },
+        {
+          "name": "Multiline opportunity",
+          "impact": 9
+        },
+        {
+          "name": "Premium pricing",
+          "impact": -13
+        },
+        {
+          "name": "Total exposure",
+          "impact": -8
+        },
+        {
+          "name": "Loss ratio trend",
+          "impact": -6
+        },
+        {
+          "name": "Market competition",
+          "impact": -4
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "accountId": 103,
+      "score": 82,
+      "marketAvg": 68,
+      "topCompetitor": 88,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 62
+        },
+        {
+          "label": "",
+          "value": 68
+        },
+        {
+          "label": "Feb",
+          "value": 66
+        },
+        {
+          "label": "",
+          "value": 73
+        },
+        {
+          "label": "Mar",
+          "value": 74
+        },
+        {
+          "label": "",
+          "value": 69
+        },
+        {
+          "label": "Apr",
+          "value": 79
+        },
+        {
+          "label": "",
+          "value": 79
+        },
+        {
+          "label": "Now",
+          "value": 82
+        }
+      ],
+      "factors": [
+        {
+          "name": "Brokers relationship",
+          "impact": 28
+        },
+        {
+          "name": "Loss history",
+          "impact": 22
+        },
+        {
+          "name": "Industry growth",
+          "impact": 16
+        },
+        {
+          "name": "Multiline opportunity",
+          "impact": 11
+        },
+        {
+          "name": "Premium pricing",
+          "impact": -24
+        },
+        {
+          "name": "Total exposure",
+          "impact": -18
+        },
+        {
+          "name": "Loss ratio trend",
+          "impact": -13
+        },
+        {
+          "name": "Market competition",
+          "impact": -5
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "accountId": 104,
+      "score": 52,
+      "marketAvg": 70,
+      "topCompetitor": 90,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 39
+        },
+        {
+          "label": "",
+          "value": 37
+        },
+        {
+          "label": "Feb",
+          "value": 46
+        },
+        {
+          "label": "",
+          "value": 44
+        },
+        {
+          "label": "Mar",
+          "value": 42
+        },
+        {
+          "label": "",
+          "value": 51
+        },
+        {
+          "label": "Apr",
+          "value": 49
+        },
+        {
+          "label": "",
+          "value": 47
+        },
+        {
+          "label": "Now",
+          "value": 52
+        }
+      ],
+      "factors": [
+        {
+          "name": "Brokers relationship",
+          "impact": 20
+        },
+        {
+          "name": "Loss history",
+          "impact": 14
+        },
+        {
+          "name": "Industry growth",
+          "impact": 10
+        },
+        {
+          "name": "Multiline opportunity",
+          "impact": 7
+        },
+        {
+          "name": "Premium pricing",
+          "impact": -17
+        },
+        {
+          "name": "Total exposure",
+          "impact": -12
+        },
+        {
+          "name": "Loss ratio trend",
+          "impact": -9
+        },
+        {
+          "name": "Market competition",
+          "impact": -5
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "accountId": 105,
+      "score": 88,
+      "marketAvg": 64,
+      "topCompetitor": 84,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 68
+        },
+        {
+          "label": "",
+          "value": 77
+        },
+        {
+          "label": "Feb",
+          "value": 75
+        },
+        {
+          "label": "",
+          "value": 84
+        },
+        {
+          "label": "Mar",
+          "value": 82
+        },
+        {
+          "label": "",
+          "value": 80
+        },
+        {
+          "label": "Apr",
+          "value": 89
+        },
+        {
+          "label": "",
+          "value": 87
+        },
+        {
+          "label": "Now",
+          "value": 88
+        }
+      ],
+      "factors": [
+        {
+          "name": "Brokers relationship",
+          "impact": 27
+        },
+        {
+          "name": "Loss history",
+          "impact": 20
+        },
+        {
+          "name": "Industry growth",
+          "impact": 15
+        },
+        {
+          "name": "Multiline opportunity",
+          "impact": 10
+        },
+        {
+          "name": "Premium pricing",
+          "impact": -8
+        },
+        {
+          "name": "Total exposure",
+          "impact": -5
+        },
+        {
+          "name": "Loss ratio trend",
+          "impact": -4
+        },
+        {
+          "name": "Market competition",
+          "impact": -2
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "accountId": 106,
+      "score": 39,
+      "marketAvg": 65,
+      "topCompetitor": 85,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 22
+        },
+        {
+          "label": "",
+          "value": 31
+        },
+        {
+          "label": "Feb",
+          "value": 29
+        },
+        {
+          "label": "",
+          "value": 27
+        },
+        {
+          "label": "Mar",
+          "value": 36
+        },
+        {
+          "label": "",
+          "value": 34
+        },
+        {
+          "label": "Apr",
+          "value": 32
+        },
+        {
+          "label": "",
+          "value": 41
+        },
+        {
+          "label": "Now",
+          "value": 39
+        }
+      ],
+      "factors": [
+        {
+          "name": "Brokers relationship",
+          "impact": 17
+        },
+        {
+          "name": "Loss history",
+          "impact": 12
+        },
+        {
+          "name": "Industry growth",
+          "impact": 8
+        },
+        {
+          "name": "Multiline opportunity",
+          "impact": 5
+        },
+        {
+          "name": "Premium pricing",
+          "impact": -21
+        },
+        {
+          "name": "Total exposure",
+          "impact": -15
+        },
+        {
+          "name": "Loss ratio trend",
+          "impact": -11
+        },
+        {
+          "name": "Market competition",
+          "impact": -6
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "accountId": 107,
+      "score": 61,
+      "marketAvg": 66,
+      "topCompetitor": 86,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 47
+        },
+        {
+          "label": "",
+          "value": 45
+        },
+        {
+          "label": "Feb",
+          "value": 54
+        },
+        {
+          "label": "",
+          "value": 52
+        },
+        {
+          "label": "Mar",
+          "value": 50
+        },
+        {
+          "label": "",
+          "value": 59
+        },
+        {
+          "label": "Apr",
+          "value": 57
+        },
+        {
+          "label": "",
+          "value": 55
+        },
+        {
+          "label": "Now",
+          "value": 61
+        }
+      ],
+      "factors": [
+        {
+          "name": "Brokers relationship",
+          "impact": 22
+        },
+        {
+          "name": "Loss history",
+          "impact": 16
+        },
+        {
+          "name": "Industry growth",
+          "impact": 11
+        },
+        {
+          "name": "Multiline opportunity",
+          "impact": 8
+        },
+        {
+          "name": "Premium pricing",
+          "impact": -15
+        },
+        {
+          "name": "Total exposure",
+          "impact": -10
+        },
+        {
+          "name": "Loss ratio trend",
+          "impact": -8
+        },
+        {
+          "name": "Market competition",
+          "impact": -4
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "accountId": 108,
+      "score": 47,
+      "marketAvg": 67,
+      "topCompetitor": 87,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 36
+        },
+        {
+          "label": "",
+          "value": 34
+        },
+        {
+          "label": "Feb",
+          "value": 32
+        },
+        {
+          "label": "",
+          "value": 41
+        },
+        {
+          "label": "Mar",
+          "value": 39
+        },
+        {
+          "label": "",
+          "value": 37
+        },
+        {
+          "label": "Apr",
+          "value": 46
+        },
+        {
+          "label": "",
+          "value": 44
+        },
+        {
+          "label": "Now",
+          "value": 47
+        }
+      ],
+      "factors": [
+        {
+          "name": "Brokers relationship",
+          "impact": 19
+        },
+        {
+          "name": "Loss history",
+          "impact": 13
+        },
+        {
+          "name": "Industry growth",
+          "impact": 9
+        },
+        {
+          "name": "Multiline opportunity",
+          "impact": 6
+        },
+        {
+          "name": "Premium pricing",
+          "impact": -19
+        },
+        {
+          "name": "Total exposure",
+          "impact": -13
+        },
+        {
+          "name": "Loss ratio trend",
+          "impact": -10
+        },
+        {
+          "name": "Market competition",
+          "impact": -6
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "accountId": 109,
+      "score": 73,
+      "marketAvg": 68,
+      "topCompetitor": 88,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 54
+        },
+        {
+          "label": "",
+          "value": 63
+        },
+        {
+          "label": "Feb",
+          "value": 61
+        },
+        {
+          "label": "",
+          "value": 59
+        },
+        {
+          "label": "Mar",
+          "value": 68
+        },
+        {
+          "label": "",
+          "value": 66
+        },
+        {
+          "label": "Apr",
+          "value": 75
+        },
+        {
+          "label": "",
+          "value": 73
+        },
+        {
+          "label": "Now",
+          "value": 73
+        }
+      ],
+      "factors": [
+        {
+          "name": "Brokers relationship",
+          "impact": 24
+        },
+        {
+          "name": "Loss history",
+          "impact": 18
+        },
+        {
+          "name": "Industry growth",
+          "impact": 13
+        },
+        {
+          "name": "Multiline opportunity",
+          "impact": 9
+        },
+        {
+          "name": "Premium pricing",
+          "impact": -12
+        },
+        {
+          "name": "Total exposure",
+          "impact": -8
+        },
+        {
+          "name": "Loss ratio trend",
+          "impact": -6
+        },
+        {
+          "name": "Market competition",
+          "impact": -3
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "accountId": 110,
+      "score": 58,
+      "marketAvg": 69,
+      "topCompetitor": 89,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 42
+        },
+        {
+          "label": "",
+          "value": 40
+        },
+        {
+          "label": "Feb",
+          "value": 49
+        },
+        {
+          "label": "",
+          "value": 47
+        },
+        {
+          "label": "Mar",
+          "value": 56
+        },
+        {
+          "label": "",
+          "value": 54
+        },
+        {
+          "label": "Apr",
+          "value": 52
+        },
+        {
+          "label": "",
+          "value": 61
+        },
+        {
+          "label": "Now",
+          "value": 58
+        }
+      ],
+      "factors": [
+        {
+          "name": "Brokers relationship",
+          "impact": 21
+        },
+        {
+          "name": "Loss history",
+          "impact": 15
+        },
+        {
+          "name": "Industry growth",
+          "impact": 11
+        },
+        {
+          "name": "Multiline opportunity",
+          "impact": 7
+        },
+        {
+          "name": "Premium pricing",
+          "impact": -16
+        },
+        {
+          "name": "Total exposure",
+          "impact": -11
+        },
+        {
+          "name": "Loss ratio trend",
+          "impact": -8
+        },
+        {
+          "name": "Market competition",
+          "impact": -5
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "accountId": 111,
+      "score": 54,
+      "marketAvg": 70,
+      "topCompetitor": 90,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 41
+        },
+        {
+          "label": "",
+          "value": 39
+        },
+        {
+          "label": "Feb",
+          "value": 48
+        },
+        {
+          "label": "",
+          "value": 46
+        },
+        {
+          "label": "Mar",
+          "value": 44
+        },
+        {
+          "label": "",
+          "value": 53
+        },
+        {
+          "label": "Apr",
+          "value": 51
+        },
+        {
+          "label": "",
+          "value": 49
+        },
+        {
+          "label": "Now",
+          "value": 54
+        }
+      ],
+      "factors": [
+        {
+          "name": "Brokers relationship",
+          "impact": 20
+        },
+        {
+          "name": "Loss history",
+          "impact": 15
+        },
+        {
+          "name": "Industry growth",
+          "impact": 10
+        },
+        {
+          "name": "Multiline opportunity",
+          "impact": 7
+        },
+        {
+          "name": "Premium pricing",
+          "impact": -17
+        },
+        {
+          "name": "Total exposure",
+          "impact": -12
+        },
+        {
+          "name": "Loss ratio trend",
+          "impact": -9
+        },
+        {
+          "name": "Market competition",
+          "impact": -5
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "accountId": 112,
+      "score": 69,
+      "marketAvg": 64,
+      "topCompetitor": 84,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 49
+        },
+        {
+          "label": "",
+          "value": 58
+        },
+        {
+          "label": "Feb",
+          "value": 56
+        },
+        {
+          "label": "",
+          "value": 65
+        },
+        {
+          "label": "Mar",
+          "value": 63
+        },
+        {
+          "label": "",
+          "value": 61
+        },
+        {
+          "label": "Apr",
+          "value": 70
+        },
+        {
+          "label": "",
+          "value": 68
+        },
+        {
+          "label": "Now",
+          "value": 69
+        }
+      ],
+      "factors": [
+        {
+          "name": "Brokers relationship",
+          "impact": 23
+        },
+        {
+          "name": "Loss history",
+          "impact": 17
+        },
+        {
+          "name": "Industry growth",
+          "impact": 12
+        },
+        {
+          "name": "Multiline opportunity",
+          "impact": 8
+        },
+        {
+          "name": "Premium pricing",
+          "impact": -13
+        },
+        {
+          "name": "Total exposure",
+          "impact": -9
+        },
+        {
+          "name": "Loss ratio trend",
+          "impact": -7
+        },
+        {
+          "name": "Market competition",
+          "impact": -4
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "accountId": 113,
+      "score": 66,
+      "marketAvg": 65,
+      "topCompetitor": 85,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 49
+        },
+        {
+          "label": "",
+          "value": 58
+        },
+        {
+          "label": "Feb",
+          "value": 56
+        },
+        {
+          "label": "",
+          "value": 54
+        },
+        {
+          "label": "Mar",
+          "value": 63
+        },
+        {
+          "label": "",
+          "value": 61
+        },
+        {
+          "label": "Apr",
+          "value": 59
+        },
+        {
+          "label": "",
+          "value": 68
+        },
+        {
+          "label": "Now",
+          "value": 66
+        }
+      ],
+      "factors": [
+        {
+          "name": "Brokers relationship",
+          "impact": 23
+        },
+        {
+          "name": "Loss history",
+          "impact": 17
+        },
+        {
+          "name": "Industry growth",
+          "impact": 12
+        },
+        {
+          "name": "Multiline opportunity",
+          "impact": 8
+        },
+        {
+          "name": "Premium pricing",
+          "impact": -14
+        },
+        {
+          "name": "Total exposure",
+          "impact": -9
+        },
+        {
+          "name": "Loss ratio trend",
+          "impact": -7
+        },
+        {
+          "name": "Market competition",
+          "impact": -4
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "accountId": 114,
+      "score": 76,
+      "marketAvg": 66,
+      "topCompetitor": 86,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 62
+        },
+        {
+          "label": "",
+          "value": 60
+        },
+        {
+          "label": "Feb",
+          "value": 69
+        },
+        {
+          "label": "",
+          "value": 67
+        },
+        {
+          "label": "Mar",
+          "value": 65
+        },
+        {
+          "label": "",
+          "value": 74
+        },
+        {
+          "label": "Apr",
+          "value": 72
+        },
+        {
+          "label": "",
+          "value": 70
+        },
+        {
+          "label": "Now",
+          "value": 76
+        }
+      ],
+      "factors": [
+        {
+          "name": "Brokers relationship",
+          "impact": 25
+        },
+        {
+          "name": "Loss history",
+          "impact": 18
+        },
+        {
+          "name": "Industry growth",
+          "impact": 13
+        },
+        {
+          "name": "Multiline opportunity",
+          "impact": 9
+        },
+        {
+          "name": "Premium pricing",
+          "impact": -11
+        },
+        {
+          "name": "Total exposure",
+          "impact": -7
+        },
+        {
+          "name": "Loss ratio trend",
+          "impact": -6
+        },
+        {
+          "name": "Market competition",
+          "impact": -3
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "accountId": 115,
+      "score": 81,
+      "marketAvg": 67,
+      "topCompetitor": 87,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 70
+        },
+        {
+          "label": "",
+          "value": 68
+        },
+        {
+          "label": "Feb",
+          "value": 66
+        },
+        {
+          "label": "",
+          "value": 75
+        },
+        {
+          "label": "Mar",
+          "value": 73
+        },
+        {
+          "label": "",
+          "value": 71
+        },
+        {
+          "label": "Apr",
+          "value": 80
+        },
+        {
+          "label": "",
+          "value": 78
+        },
+        {
+          "label": "Now",
+          "value": 81
+        }
+      ],
+      "factors": [
+        {
+          "name": "Brokers relationship",
+          "impact": 26
+        },
+        {
+          "name": "Loss history",
+          "impact": 19
+        },
+        {
+          "name": "Industry growth",
+          "impact": 14
+        },
+        {
+          "name": "Multiline opportunity",
+          "impact": 10
+        },
+        {
+          "name": "Premium pricing",
+          "impact": -10
+        },
+        {
+          "name": "Total exposure",
+          "impact": -6
+        },
+        {
+          "name": "Loss ratio trend",
+          "impact": -5
+        },
+        {
+          "name": "Market competition",
+          "impact": -3
+        }
+      ]
+    },
+    {
+      "id": 116,
+      "accountId": 116,
+      "score": 88,
+      "marketAvg": 68,
+      "topCompetitor": 88,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 69
+        },
+        {
+          "label": "",
+          "value": 78
+        },
+        {
+          "label": "Feb",
+          "value": 76
+        },
+        {
+          "label": "",
+          "value": 74
+        },
+        {
+          "label": "Mar",
+          "value": 83
+        },
+        {
+          "label": "",
+          "value": 81
+        },
+        {
+          "label": "Apr",
+          "value": 90
+        },
+        {
+          "label": "",
+          "value": 88
+        },
+        {
+          "label": "Now",
+          "value": 88
+        }
+      ],
+      "factors": [
+        {
+          "name": "Brokers relationship",
+          "impact": 27
+        },
+        {
+          "name": "Loss history",
+          "impact": 20
+        },
+        {
+          "name": "Industry growth",
+          "impact": 15
+        },
+        {
+          "name": "Multiline opportunity",
+          "impact": 10
+        },
+        {
+          "name": "Premium pricing",
+          "impact": -8
+        },
+        {
+          "name": "Total exposure",
+          "impact": -5
+        },
+        {
+          "name": "Loss ratio trend",
+          "impact": -4
+        },
+        {
+          "name": "Market competition",
+          "impact": -2
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "accountId": 117,
+      "score": 39,
+      "marketAvg": 69,
+      "topCompetitor": 89,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 23
+        },
+        {
+          "label": "",
+          "value": 21
+        },
+        {
+          "label": "Feb",
+          "value": 30
+        },
+        {
+          "label": "",
+          "value": 28
+        },
+        {
+          "label": "Mar",
+          "value": 37
+        },
+        {
+          "label": "",
+          "value": 35
+        },
+        {
+          "label": "Apr",
+          "value": 33
+        },
+        {
+          "label": "",
+          "value": 42
+        },
+        {
+          "label": "Now",
+          "value": 39
+        }
+      ],
+      "factors": [
+        {
+          "name": "Brokers relationship",
+          "impact": 17
+        },
+        {
+          "name": "Loss history",
+          "impact": 12
+        },
+        {
+          "name": "Industry growth",
+          "impact": 8
+        },
+        {
+          "name": "Multiline opportunity",
+          "impact": 5
+        },
+        {
+          "name": "Premium pricing",
+          "impact": -21
+        },
+        {
+          "name": "Total exposure",
+          "impact": -15
+        },
+        {
+          "name": "Loss ratio trend",
+          "impact": -11
+        },
+        {
+          "name": "Market competition",
+          "impact": -6
+        }
+      ]
+    },
+    {
+      "id": 118,
+      "accountId": 118,
+      "score": 61,
+      "marketAvg": 70,
+      "topCompetitor": 90,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 48
+        },
+        {
+          "label": "",
+          "value": 46
+        },
+        {
+          "label": "Feb",
+          "value": 55
+        },
+        {
+          "label": "",
+          "value": 53
+        },
+        {
+          "label": "Mar",
+          "value": 51
+        },
+        {
+          "label": "",
+          "value": 60
+        },
+        {
+          "label": "Apr",
+          "value": 58
+        },
+        {
+          "label": "",
+          "value": 56
+        },
+        {
+          "label": "Now",
+          "value": 61
+        }
+      ],
+      "factors": [
+        {
+          "name": "Brokers relationship",
+          "impact": 22
+        },
+        {
+          "name": "Loss history",
+          "impact": 16
+        },
+        {
+          "name": "Industry growth",
+          "impact": 11
+        },
+        {
+          "name": "Multiline opportunity",
+          "impact": 8
+        },
+        {
+          "name": "Premium pricing",
+          "impact": -15
+        },
+        {
+          "name": "Total exposure",
+          "impact": -10
+        },
+        {
+          "name": "Loss ratio trend",
+          "impact": -8
+        },
+        {
+          "name": "Market competition",
+          "impact": -4
+        }
+      ]
+    },
+    {
+      "id": 119,
+      "accountId": 119,
+      "score": 47,
+      "marketAvg": 64,
+      "topCompetitor": 84,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 27
+        },
+        {
+          "label": "",
+          "value": 36
+        },
+        {
+          "label": "Feb",
+          "value": 34
+        },
+        {
+          "label": "",
+          "value": 43
+        },
+        {
+          "label": "Mar",
+          "value": 41
+        },
+        {
+          "label": "",
+          "value": 39
+        },
+        {
+          "label": "Apr",
+          "value": 48
+        },
+        {
+          "label": "",
+          "value": 46
+        },
+        {
+          "label": "Now",
+          "value": 47
+        }
+      ],
+      "factors": [
+        {
+          "name": "Brokers relationship",
+          "impact": 19
+        },
+        {
+          "name": "Loss history",
+          "impact": 13
+        },
+        {
+          "name": "Industry growth",
+          "impact": 9
+        },
+        {
+          "name": "Multiline opportunity",
+          "impact": 6
+        },
+        {
+          "name": "Premium pricing",
+          "impact": -19
+        },
+        {
+          "name": "Total exposure",
+          "impact": -13
+        },
+        {
+          "name": "Loss ratio trend",
+          "impact": -10
+        },
+        {
+          "name": "Market competition",
+          "impact": -6
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "accountId": 120,
+      "score": 73,
+      "marketAvg": 65,
+      "topCompetitor": 85,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 56
+        },
+        {
+          "label": "",
+          "value": 65
+        },
+        {
+          "label": "Feb",
+          "value": 63
+        },
+        {
+          "label": "",
+          "value": 61
+        },
+        {
+          "label": "Mar",
+          "value": 70
+        },
+        {
+          "label": "",
+          "value": 68
+        },
+        {
+          "label": "Apr",
+          "value": 66
+        },
+        {
+          "label": "",
+          "value": 75
+        },
+        {
+          "label": "Now",
+          "value": 73
+        }
+      ],
+      "factors": [
+        {
+          "name": "Brokers relationship",
+          "impact": 24
+        },
+        {
+          "name": "Loss history",
+          "impact": 18
+        },
+        {
+          "name": "Industry growth",
+          "impact": 13
+        },
+        {
+          "name": "Multiline opportunity",
+          "impact": 9
+        },
+        {
+          "name": "Premium pricing",
+          "impact": -12
+        },
+        {
+          "name": "Total exposure",
+          "impact": -8
+        },
+        {
+          "name": "Loss ratio trend",
+          "impact": -6
+        },
+        {
+          "name": "Market competition",
+          "impact": -3
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "accountId": 121,
+      "score": 58,
+      "marketAvg": 66,
+      "topCompetitor": 86,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 44
+        },
+        {
+          "label": "",
+          "value": 42
+        },
+        {
+          "label": "Feb",
+          "value": 51
+        },
+        {
+          "label": "",
+          "value": 49
+        },
+        {
+          "label": "Mar",
+          "value": 47
+        },
+        {
+          "label": "",
+          "value": 56
+        },
+        {
+          "label": "Apr",
+          "value": 54
+        },
+        {
+          "label": "",
+          "value": 52
+        },
+        {
+          "label": "Now",
+          "value": 58
+        }
+      ],
+      "factors": [
+        {
+          "name": "Brokers relationship",
+          "impact": 21
+        },
+        {
+          "name": "Loss history",
+          "impact": 15
+        },
+        {
+          "name": "Industry growth",
+          "impact": 11
+        },
+        {
+          "name": "Multiline opportunity",
+          "impact": 7
+        },
+        {
+          "name": "Premium pricing",
+          "impact": -16
+        },
+        {
+          "name": "Total exposure",
+          "impact": -11
+        },
+        {
+          "name": "Loss ratio trend",
+          "impact": -8
+        },
+        {
+          "name": "Market competition",
+          "impact": -5
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "accountId": 122,
+      "score": 54,
+      "marketAvg": 67,
+      "topCompetitor": 87,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 43
+        },
+        {
+          "label": "",
+          "value": 41
+        },
+        {
+          "label": "Feb",
+          "value": 39
+        },
+        {
+          "label": "",
+          "value": 48
+        },
+        {
+          "label": "Mar",
+          "value": 46
+        },
+        {
+          "label": "",
+          "value": 44
+        },
+        {
+          "label": "Apr",
+          "value": 53
+        },
+        {
+          "label": "",
+          "value": 51
+        },
+        {
+          "label": "Now",
+          "value": 54
+        }
+      ],
+      "factors": [
+        {
+          "name": "Brokers relationship",
+          "impact": 20
+        },
+        {
+          "name": "Loss history",
+          "impact": 15
+        },
+        {
+          "name": "Industry growth",
+          "impact": 10
+        },
+        {
+          "name": "Multiline opportunity",
+          "impact": 7
+        },
+        {
+          "name": "Premium pricing",
+          "impact": -17
+        },
+        {
+          "name": "Total exposure",
+          "impact": -12
+        },
+        {
+          "name": "Loss ratio trend",
+          "impact": -9
+        },
+        {
+          "name": "Market competition",
+          "impact": -5
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "accountId": 123,
+      "score": 69,
+      "marketAvg": 68,
+      "topCompetitor": 88,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 50
+        },
+        {
+          "label": "",
+          "value": 59
+        },
+        {
+          "label": "Feb",
+          "value": 57
+        },
+        {
+          "label": "",
+          "value": 55
+        },
+        {
+          "label": "Mar",
+          "value": 64
+        },
+        {
+          "label": "",
+          "value": 62
+        },
+        {
+          "label": "Apr",
+          "value": 71
+        },
+        {
+          "label": "",
+          "value": 69
+        },
+        {
+          "label": "Now",
+          "value": 69
+        }
+      ],
+      "factors": [
+        {
+          "name": "Brokers relationship",
+          "impact": 23
+        },
+        {
+          "name": "Loss history",
+          "impact": 17
+        },
+        {
+          "name": "Industry growth",
+          "impact": 12
+        },
+        {
+          "name": "Multiline opportunity",
+          "impact": 8
+        },
+        {
+          "name": "Premium pricing",
+          "impact": -13
+        },
+        {
+          "name": "Total exposure",
+          "impact": -9
+        },
+        {
+          "name": "Loss ratio trend",
+          "impact": -7
+        },
+        {
+          "name": "Market competition",
+          "impact": -4
+        }
+      ]
+    },
+    {
+      "id": 124,
+      "accountId": 124,
+      "score": 66,
+      "marketAvg": 69,
+      "topCompetitor": 89,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 50
+        },
+        {
+          "label": "",
+          "value": 48
+        },
+        {
+          "label": "Feb",
+          "value": 57
+        },
+        {
+          "label": "",
+          "value": 55
+        },
+        {
+          "label": "Mar",
+          "value": 64
+        },
+        {
+          "label": "",
+          "value": 62
+        },
+        {
+          "label": "Apr",
+          "value": 60
+        },
+        {
+          "label": "",
+          "value": 69
+        },
+        {
+          "label": "Now",
+          "value": 66
+        }
+      ],
+      "factors": [
+        {
+          "name": "Brokers relationship",
+          "impact": 23
+        },
+        {
+          "name": "Loss history",
+          "impact": 17
+        },
+        {
+          "name": "Industry growth",
+          "impact": 12
+        },
+        {
+          "name": "Multiline opportunity",
+          "impact": 8
+        },
+        {
+          "name": "Premium pricing",
+          "impact": -14
+        },
+        {
+          "name": "Total exposure",
+          "impact": -9
+        },
+        {
+          "name": "Loss ratio trend",
+          "impact": -7
+        },
+        {
+          "name": "Market competition",
+          "impact": -4
+        }
+      ]
+    },
+    {
+      "id": 125,
+      "accountId": 125,
+      "score": 76,
+      "marketAvg": 70,
+      "topCompetitor": 90,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 63
+        },
+        {
+          "label": "",
+          "value": 61
+        },
+        {
+          "label": "Feb",
+          "value": 70
+        },
+        {
+          "label": "",
+          "value": 68
+        },
+        {
+          "label": "Mar",
+          "value": 66
+        },
+        {
+          "label": "",
+          "value": 75
+        },
+        {
+          "label": "Apr",
+          "value": 73
+        },
+        {
+          "label": "",
+          "value": 71
+        },
+        {
+          "label": "Now",
+          "value": 76
+        }
+      ],
+      "factors": [
+        {
+          "name": "Brokers relationship",
+          "impact": 25
+        },
+        {
+          "name": "Loss history",
+          "impact": 18
+        },
+        {
+          "name": "Industry growth",
+          "impact": 13
+        },
+        {
+          "name": "Multiline opportunity",
+          "impact": 9
+        },
+        {
+          "name": "Premium pricing",
+          "impact": -11
+        },
+        {
+          "name": "Total exposure",
+          "impact": -7
+        },
+        {
+          "name": "Loss ratio trend",
+          "impact": -6
+        },
+        {
+          "name": "Market competition",
+          "impact": -3
+        }
+      ]
+    },
+    {
+      "id": 126,
+      "accountId": 126,
+      "score": 81,
+      "marketAvg": 64,
+      "topCompetitor": 84,
+      "history": [
+        {
+          "label": "Jan",
+          "value": 61
+        },
+        {
+          "label": "",
+          "value": 70
+        },
+        {
+          "label": "Feb",
+          "value": 68
+        },
+        {
+          "label": "",
+          "value": 77
+        },
+        {
+          "label": "Mar",
+          "value": 75
+        },
+        {
+          "label": "",
+          "value": 73
+        },
+        {
+          "label": "Apr",
+          "value": 82
+        },
+        {
+          "label": "",
+          "value": 80
+        },
+        {
+          "label": "Now",
+          "value": 81
+        }
+      ],
+      "factors": [
+        {
+          "name": "Brokers relationship",
+          "impact": 26
+        },
+        {
+          "name": "Loss history",
+          "impact": 19
+        },
+        {
+          "name": "Industry growth",
+          "impact": 14
+        },
+        {
+          "name": "Multiline opportunity",
+          "impact": 10
+        },
+        {
+          "name": "Premium pricing",
+          "impact": -10
+        },
+        {
+          "name": "Total exposure",
+          "impact": -6
+        },
+        {
+          "name": "Loss ratio trend",
+          "impact": -5
+        },
+        {
+          "name": "Market competition",
+          "impact": -3
+        }
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "id": 1,
+      "accountId": 103,
+      "title": "Offer 5% premium discount in exchange for 3-year commitment",
+      "detail": "Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.",
+      "applied": false
+    },
+    {
+      "id": 2,
+      "accountId": 103,
+      "title": "Propose risk control services for cargo handling procedures",
+      "detail": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
+      "applied": false
+    },
+    {
+      "id": 3,
+      "accountId": 102,
+      "title": "Bundle Medical Malpractice with General Liability at renewal",
+      "detail": "Multiline accounts in this segment renew at a higher rate and show a lower combined loss ratio.",
+      "applied": false
+    },
+    {
+      "id": 4,
+      "accountId": 104,
+      "title": "Bundle Environmental Liability with General Liability at renewal",
+      "detail": "Multiline accounts in this segment renew at a higher rate and show a lower combined loss ratio.",
+      "applied": false
+    },
+    {
+      "id": 5,
+      "accountId": 106,
+      "title": "Bundle Product Liability with General Liability at renewal",
+      "detail": "Multiline accounts in this segment renew at a higher rate and show a lower combined loss ratio.",
+      "applied": false
+    },
+    {
+      "id": 6,
+      "accountId": 108,
+      "title": "Bundle General Liability with General Liability at renewal",
+      "detail": "Multiline accounts in this segment renew at a higher rate and show a lower combined loss ratio.",
+      "applied": false
+    },
+    {
+      "id": 7,
+      "accountId": 110,
+      "title": "Bundle Workers Comp with General Liability at renewal",
+      "detail": "Multiline accounts in this segment renew at a higher rate and show a lower combined loss ratio.",
+      "applied": false
+    },
+    {
+      "id": 8,
+      "accountId": 112,
+      "title": "Bundle Professional Liability with General Liability at renewal",
+      "detail": "Multiline accounts in this segment renew at a higher rate and show a lower combined loss ratio.",
+      "applied": false
+    },
+    {
+      "id": 9,
+      "accountId": 114,
+      "title": "Bundle Property with General Liability at renewal",
+      "detail": "Multiline accounts in this segment renew at a higher rate and show a lower combined loss ratio.",
+      "applied": false
+    },
+    {
+      "id": 10,
+      "accountId": 116,
+      "title": "Bundle General Liability with General Liability at renewal",
+      "detail": "Multiline accounts in this segment renew at a higher rate and show a lower combined loss ratio.",
+      "applied": false
+    },
+    {
+      "id": 11,
+      "accountId": 118,
+      "title": "Bundle Workers Comp with General Liability at renewal",
+      "detail": "Multiline accounts in this segment renew at a higher rate and show a lower combined loss ratio.",
+      "applied": false
+    },
+    {
+      "id": 12,
+      "accountId": 120,
+      "title": "Bundle Aviation Liability with General Liability at renewal",
+      "detail": "Multiline accounts in this segment renew at a higher rate and show a lower combined loss ratio.",
+      "applied": false
+    },
+    {
+      "id": 13,
+      "accountId": 122,
+      "title": "Bundle Media Liability with General Liability at renewal",
+      "detail": "Multiline accounts in this segment renew at a higher rate and show a lower combined loss ratio.",
+      "applied": false
+    },
+    {
+      "id": 14,
+      "accountId": 124,
+      "title": "Bundle Commercial Auto with General Liability at renewal",
+      "detail": "Multiline accounts in this segment renew at a higher rate and show a lower combined loss ratio.",
+      "applied": false
+    },
+    {
+      "id": 15,
+      "accountId": 126,
+      "title": "Bundle Property with General Liability at renewal",
+      "detail": "Multiline accounts in this segment renew at a higher rate and show a lower combined loss ratio.",
+      "applied": false
+    }
+  ],
+  "messages": [
+    {
+      "id": 1,
+      "accountId": 103,
+      "subject": "Policy Renewal - Auto Insurance 5/15/25",
+      "sender": "Michael Roberts",
+      "sentAt": "2025-04-05T14:20:00Z",
+      "state": "new",
+      "attachments": 3,
+      "body": "Hello Arthur, I'm reaching out regarding the upcoming auto policy renewal for Real Estate Group, LLC. The current policy expires on 6/30/2024. Would you like to review coverage options before proceeding with the renewal? I've attached the current policy details and premium breakdown for your reference."
+    },
+    {
+      "id": 2,
+      "accountId": 103,
+      "subject": "New Quote Request - Workers Comp Insurance",
+      "sender": "Sarah Chen",
+      "sentAt": "2025-04-05T09:05:00Z",
+      "state": "new",
+      "attachments": 3,
+      "body": "Hi Arthur, Real Estate Group has expressed interest in adding workers compensation coverage to their insurance portfolio. I've completed the initial risk assessment based on their payroll data and prior claims history."
+    },
+    {
+      "id": 3,
+      "accountId": 103,
+      "subject": "Fwd: New Submission - BPM Real Estate - EFF 4/1/24",
+      "sender": "Joshua Dunmire",
+      "sentAt": "2025-03-25T16:40:00Z",
+      "state": "responded",
+      "attachments": 0,
+      "body": "Arthur, attached please find our submission for the above mentioned applicant. We have included loss runs for the past five years and the completed application."
+    },
+    {
+      "id": 4,
+      "accountId": 103,
+      "subject": "New Business: BPM Real Estate Group, LLC",
+      "sender": "Isabel Kreller",
+      "sentAt": "2025-02-28T11:15:00Z",
+      "state": "read",
+      "attachments": 5,
+      "body": "Hello Arthur, I am pleased to present you with a submission on this client's upcoming renewal. Please find the schedule of values and supporting documents attached."
+    },
+    {
+      "id": 5,
+      "accountId": 101,
+      "subject": "D&O Renewal Terms - NAMEX Tech Solutions",
+      "sender": "Priya Nair",
+      "sentAt": "2025-04-02T10:00:00Z",
+      "state": "new",
+      "attachments": 2,
+      "body": "Hi Arthur, please find the proposed renewal terms for NAMEX. The board has asked for an option with a higher Side A limit."
+    }
+  ]
+}
