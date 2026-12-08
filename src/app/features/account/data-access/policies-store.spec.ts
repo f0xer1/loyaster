@@ -4,6 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { ToastService } from '@core/toast/toast-service';
 import { type Policy, type PolicyDraft } from '@shared/models/policy';
 import { PoliciesStore } from './policies-store';
+import { computeTotals } from './policy-math';
 
 const EXISTING: Policy = {
   id: 5001,
@@ -63,7 +64,7 @@ describe('PoliciesStore', () => {
       ['17030212', false],
       ['FAIL-0001', true],
     ]);
-    expect(store.totals().premium).toBe(725_000);
+    expect(computeTotals(store.rows()).premium).toBe(725_000);
     expect(store.saving()).toBe(true);
 
     backend
@@ -72,7 +73,7 @@ describe('PoliciesStore', () => {
 
     expect(failed).toBe(true);
     expect(store.rows().map((row) => row.policyNo)).toEqual(['17030212']);
-    expect(store.totals().premium).toBe(625_000);
+    expect(computeTotals(store.rows()).premium).toBe(625_000);
     expect(store.saving()).toBe(false);
     expect(TestBed.inject(ToastService).toasts()[0]?.tone).toBe('error');
   });
@@ -92,7 +93,7 @@ describe('PoliciesStore', () => {
 
   it('restores the original row when an edit fails', () => {
     store.save({ ...EXISTING, premium: 1 }, EXISTING.id).subscribe({ error: () => undefined });
-    expect(store.totals().premium).toBe(1);
+    expect(computeTotals(store.rows()).premium).toBe(1);
 
     backend
       .expectOne({ method: 'PATCH', url: '/api/policies/5001' })

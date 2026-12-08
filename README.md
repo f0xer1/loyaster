@@ -72,7 +72,7 @@ The mock API keeps its data in memory. Restart it to get the original seed back.
 | `AccountsStore`      | Dashboard | the "My accounts" query (read from the URL), the page of rows, total, page count, active filter count |
 | `WorkQueueStore`     | Dashboard | the tab (from the URL), items, tab counters                                                           |
 | `AccountDetailStore` | Account   | winnability, messages, recommendations, with an optimistic "Applied" overlay                          |
-| `PoliciesStore`      | Account   | policies, derived totals and exposure, optimistic save with rollback                                  |
+| `PoliciesStore`      | Account   | policies, derived rows and exposure, optimistic save with rollback                                    |
 
 Every store has the same shape:
 
@@ -81,7 +81,7 @@ Every store has the same shape:
 - command methods;
 - one RxJS pipeline per data source that ends in `toSignal`.
 
-Derived values are always `computed`, never stored. This covers the table range label, the policies `TOTAL` row with premium-weighted rate change and loss ratio, the exposure chart and the work queue counters.
+Derived values are always `computed`, never stored. This covers the table range label, the policies `TOTAL` row with premium-weighted rate change and loss ratio (over the rows the Policies search and filters leave), the exposure chart and the work queue counters.
 
 **The URL is the only source of truth for the dashboard tables** ([ADR 0003](docs/adr/0003-url-as-source-of-truth.md)):
 

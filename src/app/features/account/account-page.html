@@ -89,9 +89,8 @@
     </button>
   }
   <ui-card>
-    <app-policies-table
+    <app-policies-panel
       [state]="policies.rowsState()"
-      [totals]="policies.totals()"
       [canEdit]="roles.can('policy:write')"
       [highlightId]="policies.highlightId()"
       (add)="openPolicyForm()"

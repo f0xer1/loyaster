@@ -9,6 +9,7 @@ import { type Account } from '@shared/models/account';
 import { Badge, Button, Card, Icon, PageSection, Skeleton } from '@shared/ui';
 import { scrollBehavior } from '@shared/utils/motion';
 import { detailsSections } from './account-sections';
+import { PoliciesPanel } from './policies-panel/policies-panel';
 import { type HistoryMetric, metricHistory } from './metric-history/metric-history';
 import {
   METRIC_HISTORY_TITLE_ID,
@@ -22,7 +23,6 @@ import { Breadcrumb, type Crumb } from './ui/breadcrumb';
 import { ComplianceList } from './ui/compliance-list';
 import { DetailsNav } from './ui/details-nav';
 import { MessageList } from './ui/message-list';
-import { PoliciesTable } from './ui/policies-table';
 import { MetricCards } from './ui/metric-cards';
 import { PolicyCards } from './ui/policy-cards';
 import { Recommendations } from './ui/recommendations';
@@ -47,7 +47,7 @@ import { WinnabilityPanel } from './ui/winnability-panel';
     WinnabilityPanel,
     Recommendations,
     MessageList,
-    PoliciesTable,
+    PoliciesPanel,
     RouterOutlet,
     Button,
     Icon,
