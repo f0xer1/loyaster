@@ -13,6 +13,7 @@
   --color-surface-sunken: #0c0f17;
   --color-surface-input: rgb(255 255 255 / 5%);
   --color-row-hover: rgb(255 255 255 / 4%);
+  --color-surface-hover: color-mix(in srgb, var(--color-surface), #fff 4%);
   --color-track: #313853;
   --color-line: rgb(255 255 255 / 9%);
 
