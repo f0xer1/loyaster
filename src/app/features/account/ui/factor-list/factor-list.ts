@@ -2,11 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { type Tone } from '@shared/models/tone';
 import { Bar, Card, Icon } from '@shared/ui';
 import { TONE_TEXT } from '@shared/ui/tone-classes';
-
-export interface Factor {
-  readonly name: string;
-  readonly impact: number;
-}
+import { type Factor } from './factor-list.model';
 
 @Component({
   selector: 'app-factor-list',

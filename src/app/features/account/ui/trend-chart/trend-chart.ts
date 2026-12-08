@@ -1,9 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { type TrendPoint } from '@shared/models/trend';
-
-const WIDTH = 300;
-const HEIGHT = 60;
-const PAD = 5;
+import { WIDTH, HEIGHT, PAD } from './trend-chart.constants';
 
 @Component({
   selector: 'app-trend-chart',

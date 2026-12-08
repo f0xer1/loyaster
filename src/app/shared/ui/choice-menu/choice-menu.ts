@@ -4,16 +4,7 @@ import { Button } from '../button';
 import { Icon } from '../icon/icon';
 import { type IconName } from '../icons';
 import { Menu, MenuItemCheckbox, MenuItemRadio } from '../menu';
-
-export interface Choice<T extends string = string> {
-  readonly value: T;
-  readonly label: string;
-}
-
-export interface ChoiceGroup<T extends string = string> {
-  readonly label: string;
-  readonly choices: readonly Choice<T>[];
-}
+import { type ChoiceGroup } from './choice-menu.model';
 
 @Component({
   selector: 'ui-choice-menu',

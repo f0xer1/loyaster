@@ -17,12 +17,7 @@ import {
   TableSkeleton,
   StatusDot,
 } from '@shared/ui';
-
-const STATUS_TONE: Record<WorkItemStatus, Tone> = {
-  New: 'info',
-  'Pending Review': 'warning',
-  Completed: 'success',
-};
+import { STATUS_TONE } from './work-queue-table.constants';
 
 @Component({
   selector: 'app-work-queue-table',

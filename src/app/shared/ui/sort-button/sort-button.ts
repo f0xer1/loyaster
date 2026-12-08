@@ -1,7 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
 import { Icon } from '../icon/icon';
-
-export type SortDirection = 'ascending' | 'descending' | 'none';
+import { type SortDirection } from './sort-button.model';
 
 /** The <th> carries aria-sort; the button name states the current sort. */
 @Component({

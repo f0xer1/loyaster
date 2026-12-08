@@ -2,7 +2,6 @@ import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { SessionStore } from '@core/auth/session-store';
 import { ToastService } from '@core/toast/toast-service';
-import { type LoadState } from '@shared/models/load-state';
 import { Card, Paginator } from '@shared/ui';
 import { toLoadState } from '@shared/utils/to-load-state';
 import { PAGE_SIZES } from '../data-access/accounts-query';
@@ -13,10 +12,10 @@ import { AccountsTable } from '../ui/accounts-table/accounts-table';
 import { AccountsToolbar } from '../ui/accounts-toolbar/accounts-toolbar';
 import { MarketNews } from '../ui/market-news/market-news';
 import { PortfolioGoals } from '../ui/portfolio-goals/portfolio-goals';
-import { type QuickAction, QuickActions } from '../ui/quick-actions/quick-actions';
+import { QuickActions } from '../ui/quick-actions/quick-actions';
+import { type QuickAction } from '../ui/quick-actions/quick-actions.model';
 import { WorkQueue } from '../ui/work-queue/work-queue';
-
-const LOADING = { status: 'loading' } as const satisfies LoadState<never>;
+import { LOADING } from './dashboard-page.constants';
 
 @Component({
   selector: 'app-dashboard-page',

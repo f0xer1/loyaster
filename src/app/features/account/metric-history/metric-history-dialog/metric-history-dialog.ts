@@ -3,8 +3,7 @@ import { Component, inject } from '@angular/core';
 import { Icon, IconButton } from '@shared/ui';
 import { TrendChart } from '@features/account/ui/trend-chart/trend-chart';
 import { type MetricHistory } from '../metric-history';
-
-export const METRIC_HISTORY_TITLE_ID = 'metric-history-title';
+import { METRIC_HISTORY_TITLE_ID } from './metric-history-dialog.constants';
 
 @Component({
   selector: 'app-metric-history-dialog',

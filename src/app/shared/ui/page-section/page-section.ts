@@ -1,4 +1,5 @@
 import { Component, input } from '@angular/core';
+import { uniqueId } from '@shared/utils/unique-id';
 
 @Component({
   selector: 'ui-page-section',
@@ -12,7 +13,5 @@ import { Component, input } from '@angular/core';
 export class PageSection {
   readonly heading = input.required<string>();
 
-  protected readonly headingId = `ui-section-${nextId++}`;
+  protected readonly headingId = uniqueId('ui-section');
 }
-
-let nextId = 1;

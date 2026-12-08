@@ -1,8 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { type WinnabilityLevel } from '@shared/models/account';
 import { winnabilityScale } from '@shared/utils/tone';
-
-const STEPS = [1, 2, 3, 4] as const;
+import { STEPS } from './winnability-badge.constants';
 
 @Component({
   selector: 'ui-winnability-badge',

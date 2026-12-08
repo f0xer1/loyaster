@@ -1,11 +1,6 @@
 import { Component, input, output, signal } from '@angular/core';
 import { Icon } from '@shared/ui';
-
-export interface DetailsSection {
-  readonly id: string;
-  readonly label: string;
-  readonly items: readonly { readonly id: string; readonly label: string }[];
-}
+import { type DetailsSection } from './details-nav.model';
 
 @Component({
   selector: 'app-details-nav',

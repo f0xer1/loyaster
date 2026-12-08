@@ -26,20 +26,11 @@ import {
   errorMessage,
   FIELD_LABELS,
   formValueOf,
-  type PolicyFormControls,
   toDraft,
 } from '../policy-form-model';
 import { uniquePolicyNoValidator } from '../unique-policy-no-validator';
-
-type FieldName = keyof PolicyFormControls;
-
-const MONEY_FIELDS = [
-  'expiringTech',
-  'expiringPremium',
-  'renewalToTech',
-  'renewalTech',
-  'premium',
-] as const satisfies readonly FieldName[];
+import { type FieldName } from './policy-form-dialog.model';
+import { MONEY_FIELDS } from './policy-form-dialog.constants';
 
 // Routed so the dialog state is in the URL; closing the dialog navigates back.
 @Component({

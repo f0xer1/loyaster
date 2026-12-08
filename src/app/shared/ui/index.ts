@@ -1,9 +1,11 @@
 // The only barrel in the app.
 export { Avatar } from './avatar/avatar';
-export { Badge, type BadgeTone } from './badge/badge';
+export { Badge } from './badge/badge';
+export { type BadgeTone } from './badge/badge.model';
 export { Bar } from './bar/bar';
 export { Button, type ButtonSize, type ButtonVariant, IconButton } from './button';
-export { Card, type CardTone } from './card/card';
+export { Card } from './card/card';
+export { type CardTone } from './card/card.model';
 export { EmptyState } from './empty-state/empty-state';
 export { ErrorState } from './error-state/error-state';
 export { Icon } from './icon/icon';
@@ -13,10 +15,12 @@ export { TableSkeleton } from './table-skeleton/table-skeleton';
 export { StatusDot } from './status-dot/status-dot';
 export { WinnabilityBadge } from './winnability-badge/winnability-badge';
 export { Paginator } from './paginator/paginator';
-export { type SortDirection, SortButton } from './sort-button/sort-button';
+export { SortButton } from './sort-button/sort-button';
+export { type SortDirection } from './sort-button/sort-button.model';
 export { PageSection } from './page-section/page-section';
 export { FormField, InputDirective } from './form-field/form-field';
 export { RowLink } from './row-link';
 export { Menu, MenuItem, MenuItemCheckbox, MenuItemRadio } from './menu';
-export { type Choice, type ChoiceGroup, ChoiceMenu } from './choice-menu/choice-menu';
+export { ChoiceMenu } from './choice-menu/choice-menu';
+export { type Choice, type ChoiceGroup } from './choice-menu/choice-menu.model';
 export { SearchField } from './search-field/search-field';

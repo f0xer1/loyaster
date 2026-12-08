@@ -1,15 +1,6 @@
 import { Component, computed, input } from '@angular/core';
-import { type Tone } from '@shared/models/tone';
-import { TONE_SOFT } from '../tone-classes';
-
-export type BadgeTone = Tone | 'neutral' | 'outline' | 'strong';
-
-const TONES: Record<BadgeTone, string> = {
-  ...TONE_SOFT,
-  neutral: 'bg-primary-soft text-fg text-2xs uppercase tracking-wide',
-  outline: 'border border-primary text-link font-medium',
-  strong: 'bg-info-strong text-fg font-medium',
-};
+import { type BadgeTone } from './badge.model';
+import { TONES } from './badge.constants';
 
 /** Colour is never the only carrier: the text says the same. */
 @Component({

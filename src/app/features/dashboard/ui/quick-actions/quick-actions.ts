@@ -1,13 +1,7 @@
 import { Component, output } from '@angular/core';
 import { Button } from '@shared/ui';
-
-export const QUICK_ACTIONS = [
-  'New Submission',
-  'Quote Builder',
-  'Risks Models',
-  'Documents Upload',
-] as const;
-export type QuickAction = (typeof QUICK_ACTIONS)[number];
+import { QUICK_ACTIONS } from './quick-actions.constants';
+import { type QuickAction } from './quick-actions.model';
 
 @Component({
   selector: 'app-quick-actions',

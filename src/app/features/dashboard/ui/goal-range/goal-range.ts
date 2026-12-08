@@ -1,14 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { type RangeGoal } from '@shared/models/portfolio-goal';
-import { type Tone } from '@shared/models/tone';
 import { formatPercent } from '@shared/utils/format';
-
-const BAND: Record<Tone, string> = {
-  success: 'bg-success',
-  warning: 'bg-warning',
-  danger: 'bg-danger-strong',
-  info: 'bg-info',
-};
+import { BAND } from './goal-range.constants';
 
 @Component({
   selector: 'app-goal-range',

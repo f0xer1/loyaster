@@ -1,16 +1,11 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, type ElementRef, input, output, viewChild } from '@angular/core';
-import { type Message, type MessageState } from '@shared/models/message';
+import { type Message } from '@shared/models/message';
 import { FileSizePipe } from '@shared/pipes/file-size-pipe';
-import { Badge, type BadgeTone, Button, Icon } from '@shared/ui';
+import { Badge, Button, Icon } from '@shared/ui';
 import { type ReplyDraft } from '@features/account/data-access/account-detail-store';
 import { ReplyForm } from '../reply-form/reply-form';
-
-const STATE_BADGE: Record<MessageState, { label: string; tone: BadgeTone } | null> = {
-  new: { label: 'New', tone: 'strong' },
-  responded: { label: 'Responded', tone: 'strong' },
-  read: null,
-};
+import { STATE_BADGE } from './message-card.constants';
 
 @Component({
   selector: 'app-message-card',

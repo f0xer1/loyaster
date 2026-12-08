@@ -14,18 +14,18 @@ import { textParam } from '@shared/utils/query-codec';
 import { detailsSections } from '../account-sections';
 import { PoliciesPanel } from '../policies-panel/policies-panel';
 import { type HistoryMetric, metricHistory } from '../metric-history/metric-history';
-import {
-  METRIC_HISTORY_TITLE_ID,
-  MetricHistoryDialog,
-} from '../metric-history/metric-history-dialog/metric-history-dialog';
+import { MetricHistoryDialog } from '../metric-history/metric-history-dialog/metric-history-dialog';
+import { METRIC_HISTORY_TITLE_ID } from '../metric-history/metric-history-dialog/metric-history-dialog.constants';
 import { AccountDetailStore } from '../data-access/account-detail-store';
 import { PoliciesStore } from '../data-access/policies-store';
 import { AccountHeader } from '../ui/account-header/account-header';
 import { AttentionCard } from '../ui/attention-card/attention-card';
-import { Breadcrumb, type Crumb } from '../ui/breadcrumb/breadcrumb';
+import { Breadcrumb } from '../ui/breadcrumb/breadcrumb';
+import { type Crumb } from '../ui/breadcrumb/breadcrumb.model';
 import { ComplianceList } from '../ui/compliance-list/compliance-list';
 import { DetailsNav } from '../ui/details-nav/details-nav';
 import { MESSAGE_FILTER_PARAM, MESSAGE_GROUP_PARAM } from '../ui/message-groups';
+import { POLICY_FILTER_PARAM, POLICY_GROUP_PARAM } from '../policies-panel/policy-view';
 import { MessageList } from '../ui/message-list/message-list';
 import { MessageListSkeleton } from '../ui/message-list-skeleton/message-list-skeleton';
 import { MetricCards } from '../ui/metric-cards/metric-cards';
@@ -74,6 +74,9 @@ export class AccountPage {
   protected readonly sections = computed(() => detailsSections(this.account()));
 
   // Communication is presentational; its search, filters and grouping live in the URL.
+  protected readonly policyTerm = queryState('policyQ', textParam);
+  protected readonly policyFilters = queryState('policyFilter', POLICY_FILTER_PARAM);
+  protected readonly policyGroupBy = queryState('policyGroup', POLICY_GROUP_PARAM);
   protected readonly messageTerm = queryState('messageQ', textParam);
   protected readonly messageFilters = queryState('messageFilter', MESSAGE_FILTER_PARAM);
   protected readonly messageGroupBy = queryState('messageGroup', MESSAGE_GROUP_PARAM);

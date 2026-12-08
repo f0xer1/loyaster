@@ -1,13 +1,6 @@
 import { Component, input } from '@angular/core';
-import { type Params, RouterLink } from '@angular/router';
-
-export interface Crumb {
-  readonly label: string;
-  readonly link?: string;
-  readonly queryParams?: Params;
-  readonly state?: Readonly<Record<string, string>>;
-  readonly scroll?: 'manual';
-}
+import { RouterLink } from '@angular/router';
+import { type Crumb } from './breadcrumb.model';
 
 @Component({
   selector: 'app-breadcrumb',

@@ -1,21 +1,17 @@
 <div class="flex flex-wrap items-center gap-2">
-  <ui-search-field
-    label="Search policies"
-    [value]="term.value()"
-    (valueChange)="typed$.next($event)"
-  />
+  <ui-search-field label="Search policies" [value]="term()" (valueChange)="typed$.next($event)" />
   <ui-choice-menu
     label="Filter"
     [multiple]="true"
     [groups]="filterGroups()"
-    [selected]="filters.value()"
-    (selectedChange)="filters.set($event)"
+    [selected]="filters()"
+    (selectedChange)="filtersChange.emit($event)"
   />
   <ui-choice-menu
     label="Group"
     icon="layers"
     [groups]="groupings"
-    [selected]="[groupBy.value()]"
+    [selected]="[groupBy()]"
     (selectedChange)="setGroupBy($event)"
   />
 </div>

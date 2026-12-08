@@ -1,7 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { queryState } from '@core/navigation/query-state';
-import { textParam } from '@shared/utils/query-codec';
+import { outputFromObservable } from '@angular/core/rxjs-interop';
 import { debounceTime, map, Subject } from 'rxjs';
 import { dataOf, type LoadState } from '@shared/models/load-state';
 import { ChoiceMenu, SearchField } from '@shared/ui';
@@ -10,9 +8,9 @@ import { PoliciesTable } from '../ui/policies-table/policies-table';
 import {
   filterPolicies,
   groupPolicies,
-  POLICY_FILTER_PARAM,
   POLICY_GROUP_PARAM,
   POLICY_GROUPINGS,
+  type PolicyGroupBy,
   policyFilters,
 } from './policy-view';
 
@@ -31,35 +29,29 @@ export class PoliciesPanel {
   readonly add = output();
   readonly edit = output<PolicyRow>();
   readonly retry = output();
+  readonly term = input('');
+  readonly filters = input<readonly string[]>([]);
+  readonly groupBy = input<PolicyGroupBy>('none');
+  readonly filtersChange = output<readonly string[]>();
+  readonly groupByChange = output<PolicyGroupBy>();
 
   protected readonly groupings = POLICY_GROUPINGS;
-  protected readonly term = queryState('policyQ', textParam);
-  protected readonly filters = queryState('policyFilter', POLICY_FILTER_PARAM);
-  protected readonly groupBy = queryState('policyGroup', POLICY_GROUP_PARAM);
   protected readonly typed$ = new Subject<string>();
 
-  readonly #rows = computed(() => dataOf(this.state()) ?? []);
-  readonly #visible = computed(() =>
-    filterPolicies(this.#rows(), this.term.value(), this.filters.value()),
+  readonly termChange = outputFromObservable(
+    this.typed$.pipe(
+      map((value) => value.trim()),
+      debounceTime(300),
+    ),
   );
+
+  readonly #rows = computed(() => dataOf(this.state()) ?? []);
+  readonly #visible = computed(() => filterPolicies(this.#rows(), this.term(), this.filters()));
   protected readonly filterGroups = computed(() => policyFilters(this.#rows()));
-  protected readonly groups = computed(() => groupPolicies(this.#visible(), this.groupBy.value()));
+  protected readonly groups = computed(() => groupPolicies(this.#visible(), this.groupBy()));
   protected readonly totals = computed(() => computeTotals(this.#visible()));
 
-  constructor() {
-    // Each keystroke would be a navigation; replaceUrl keeps typing out of history.
-    this.typed$
-      .pipe(
-        map((value) => value.trim()),
-        debounceTime(300),
-        takeUntilDestroyed(),
-      )
-      .subscribe((value) => {
-        this.term.set(value, { replaceUrl: true });
-      });
-  }
-
   protected setGroupBy([value]: readonly string[]): void {
-    this.groupBy.set(POLICY_GROUP_PARAM.parse(value));
+    this.groupByChange.emit(POLICY_GROUP_PARAM.parse(value));
   }
 }

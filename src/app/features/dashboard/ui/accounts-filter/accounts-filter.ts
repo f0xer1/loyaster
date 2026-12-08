@@ -1,9 +1,5 @@
 import { A11yModule } from '@angular/cdk/a11y';
-import {
-  CdkConnectedOverlay,
-  CdkOverlayOrigin,
-  type ConnectedPosition,
-} from '@angular/cdk/overlay';
+import { CdkConnectedOverlay, CdkOverlayOrigin } from '@angular/cdk/overlay';
 import {
   Component,
   computed,
@@ -20,18 +16,9 @@ import {
   APPETITES,
 } from '@shared/models/account';
 import { Button, Icon } from '@shared/ui';
-
-export interface AccountsFilterValue {
-  readonly status: readonly AccountStatus[];
-  readonly appetite: readonly Appetite[];
-}
-
-const POSITIONS: ConnectedPosition[] = [
-  { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top', offsetY: 6 },
-  { originX: 'end', originY: 'bottom', overlayX: 'end', overlayY: 'top', offsetY: 6 },
-  { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom', offsetY: -6 },
-  { originX: 'end', originY: 'top', overlayX: 'end', overlayY: 'bottom', offsetY: -6 },
-];
+import { type AccountsFilterValue } from './accounts-filter.model';
+import { POSITIONS } from './accounts-filter.constants';
+import { toggle } from './accounts-filter.utils';
 
 /** Choices are a draft until Apply, so the table does not reload on every checkbox. */
 @Component({
@@ -95,9 +82,4 @@ export class AccountsFilter {
   protected isChecked(event: Event): boolean {
     return (event.target as HTMLInputElement).checked;
   }
-}
-
-/** Keeps the canonical order, so the URL does not depend on the click order. */
-function toggle<T>(all: readonly T[], list: readonly T[], item: T, on: boolean): T[] {
-  return all.filter((value) => (value === item ? on : list.includes(value)));
 }

@@ -1,42 +1,17 @@
 import { Component, computed, input, output } from '@angular/core';
 import { outputFromObservable } from '@angular/core/rxjs-interop';
-import { Button, type ChoiceGroup, ChoiceMenu, Icon, SearchField } from '@shared/ui';
+import { Button, ChoiceMenu, Icon, SearchField } from '@shared/ui';
 import { debounceTime, map, Subject } from 'rxjs';
 import {
   type AccountGroupKey,
-  type AccountSortKey,
   type AccountsQuery,
-  type SortOrder,
 } from '@features/dashboard/data-access/accounts-query';
 import { ACCOUNT_COLUMNS } from '../accounts-columns';
-import { AccountsFilter, type AccountsFilterValue } from '../accounts-filter/accounts-filter';
+import { AccountsFilter } from '../accounts-filter/accounts-filter';
+import { type AccountsFilterValue } from '../accounts-filter/accounts-filter.model';
 import { ACCOUNT_GROUPINGS, groupChoice, groupFromChoice } from '../accounts-groups';
-
-const DEFAULT_SORT = 'default';
-
-const SORT_CHOICES: readonly ChoiceGroup[] = [
-  {
-    label: 'Sort by',
-    choices: [
-      { value: DEFAULT_SORT, label: 'Default order' },
-      ...ACCOUNT_COLUMNS.flatMap((column) =>
-        column.sortKey ? [{ value: column.sortKey, label: column.label }] : [],
-      ),
-    ],
-  },
-  {
-    label: 'Order',
-    choices: [
-      { value: 'asc', label: 'Ascending' },
-      { value: 'desc', label: 'Descending' },
-    ],
-  },
-];
-
-export interface SortChoice {
-  readonly sort: AccountSortKey | null;
-  readonly order: SortOrder;
-}
+import { DEFAULT_SORT, SORT_CHOICES } from './accounts-toolbar.constants';
+import { type SortChoice } from './accounts-toolbar.model';
 
 @Component({
   selector: 'app-accounts-toolbar',

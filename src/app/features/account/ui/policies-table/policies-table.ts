@@ -19,8 +19,7 @@ import {
 import { lossRatioTone } from '@shared/utils/tone';
 import { type PoliciesTotals, type PolicyRow } from '@features/account/data-access/policy-math';
 import { type PolicyGroup } from '@features/account/policies-panel/policy-view';
-
-const HIGH_RATE_CHANGE = 5;
+import { HIGH_RATE_CHANGE } from './policies-table.constants';
 
 @Component({
   selector: 'app-policies-table',

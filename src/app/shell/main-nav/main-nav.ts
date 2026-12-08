@@ -6,9 +6,7 @@ import { pathOf } from '@core/navigation/url-path';
 import { Icon } from '@shared/ui/icon/icon';
 import { filter, map } from 'rxjs';
 import { type NavItem, type NavLink } from '../nav-items';
-
-const ACTIVE = 'border-line bg-primary-soft text-fg';
-const IDLE = 'border-transparent text-fg-secondary hover:bg-row-hover hover:text-fg';
+import { ACTIVE, IDLE } from './main-nav.constants';
 
 @Component({
   selector: 'app-main-nav',

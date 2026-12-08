@@ -11,8 +11,7 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Button, Icon, InputDirective } from '@shared/ui';
-
-export const MAX_REPLY_LENGTH = 2000;
+import { MAX_REPLY_LENGTH } from './reply-form.constants';
 
 @Component({
   selector: 'app-reply-form',

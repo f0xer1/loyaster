@@ -1,7 +1,5 @@
 import { ViewportScroller } from '@angular/common';
-import { Component, computed, inject } from '@angular/core';
-import { Router } from '@angular/router';
-import { pathOf } from '@core/navigation/url-path';
+import { Component, inject } from '@angular/core';
 import { Skeleton } from '@shared/ui';
 
 /** Fades in after 150 ms so quick navigations never flash it. */
@@ -23,14 +21,4 @@ export class PageSkeleton {
   protected scrollToTop(): void {
     this.#scroller.scrollToPosition([0, 0], { behavior: 'instant' });
   }
-}
-
-export function pendingPage() {
-  const router = inject(Router);
-  return computed(() => {
-    const navigation = router.currentNavigation();
-    if (!navigation) return false;
-    const target = navigation.finalUrl ?? navigation.extractedUrl;
-    return pathOf(target) !== pathOf(router.parseUrl(router.url));
-  });
 }

@@ -2,8 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { Bar, Skeleton } from '@shared/ui';
 import { formatPercent } from '@shared/utils/format';
 import { type ExposureSlice } from '@features/account/data-access/policy-math';
-
-const SHOWN = 3;
+import { SHOWN } from './exposure-chart.constants';
 
 // One image with the full description for screen readers.
 @Component({
