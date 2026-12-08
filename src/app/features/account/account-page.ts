@@ -1,5 +1,5 @@
 import { Component, computed, effect, inject, input } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 import { RoleService } from '@core/auth/role-service';
 import { ToastService } from '@core/toast/toast-service';
 import { type Account } from '@shared/models/account';
@@ -39,6 +39,7 @@ import { WinnabilityPanel } from './ui/winnability-panel';
     Recommendations,
     MessageList,
     PoliciesTable,
+    RouterOutlet,
     Button,
     Icon,
   ],

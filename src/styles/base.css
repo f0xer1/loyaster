@@ -27,6 +27,12 @@
   }
 }
 
+/* CDK overlay backdrop for modal dialogs; the default one is too light on a dark page. */
+.app-dialog-backdrop {
+  background: rgb(5 8 20 / 72%);
+  backdrop-filter: blur(2px);
+}
+
 @utility tabular {
   font-variant-numeric: tabular-nums;
 }
