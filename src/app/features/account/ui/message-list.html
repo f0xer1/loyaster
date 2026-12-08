@@ -1,0 +1,58 @@
+<div class="mb-4 flex flex-wrap items-center gap-2">
+  <label class="relative">
+    <span class="sr-only">Search messages</span>
+    <ui-icon
+      name="search"
+      [size]="14"
+      class="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-fg-muted"
+    />
+    <input
+      type="search"
+      placeholder="Search"
+      class="h-7 w-56 rounded-full border border-line bg-surface-input pr-3 pl-8 text-xs placeholder:text-fg-muted"
+      [value]="term()"
+      (input)="onSearch($event)"
+    />
+  </label>
+</div>
+
+@let current = state();
+@switch (current.status) {
+  @case ('error') {
+    <ui-error-state [error]="current.error" />
+  }
+  @default {
+    @if (loaded()) {
+      @if (fresh().length || older().length) {
+        <div class="grid gap-4 lg:grid-cols-2">
+          <div class="grid content-start gap-4">
+            @for (message of fresh(); track message.id) {
+              <app-message-card [message]="message" (reply)="reply.emit(message)" />
+            }
+          </div>
+          <div class="grid content-start gap-4">
+            @for (message of older(); track message.id) {
+              <app-message-card
+                [message]="message"
+                [compact]="true"
+                (reply)="reply.emit(message)"
+              />
+            }
+          </div>
+        </div>
+      } @else {
+        <ui-empty-state
+          title="No messages"
+          [message]="
+            term()
+              ? 'Nothing matches your search.'
+              : 'There is no correspondence for this account yet.'
+          "
+          icon="paperclip"
+        />
+      }
+    } @else {
+      <ui-skeleton [rows]="2" size="block" />
+    }
+  }
+}

@@ -2,7 +2,7 @@ import { Component, computed, effect, inject, input } from '@angular/core';
 import { RoleService } from '@core/auth/role-service';
 import { ToastService } from '@core/toast/toast-service';
 import { type Account } from '@shared/models/account';
-import { Card, PageSection } from '@shared/ui';
+import { Badge, Card, PageSection, Skeleton } from '@shared/ui';
 import { DETAILS_SECTIONS } from './account-sections';
 import { AccountDetailStore } from './data-access/account-detail-store';
 import { PoliciesStore } from './data-access/policies-store';
@@ -11,6 +11,7 @@ import { AttentionCard } from './ui/attention-card';
 import { Breadcrumb, type Crumb } from './ui/breadcrumb';
 import { ComplianceList } from './ui/compliance-list';
 import { DetailsNav } from './ui/details-nav';
+import { MessageList } from './ui/message-list';
 import { MetricCards } from './ui/metric-cards';
 import { PolicyCards } from './ui/policy-cards';
 import { Recommendations } from './ui/recommendations';
@@ -21,8 +22,10 @@ import { WinnabilityPanel } from './ui/winnability-panel';
   selector: 'app-account-page',
   imports: [
     Breadcrumb,
+    Badge,
     Card,
     PageSection,
+    Skeleton,
     AccountHeader,
     AttentionCard,
     MetricCards,
@@ -32,6 +35,7 @@ import { WinnabilityPanel } from './ui/winnability-panel';
     DetailsNav,
     WinnabilityPanel,
     Recommendations,
+    MessageList,
   ],
   templateUrl: './account-page.html',
 })

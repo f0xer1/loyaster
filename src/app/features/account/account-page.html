@@ -58,3 +58,20 @@
     </div>
   </ui-card>
 </ui-page-section>
+
+<ui-page-section heading="Communication">
+  @if (detail.newMessages(); as count) {
+    <ui-badge sectionActions tone="strong">{{ count }} new</ui-badge>
+  }
+  <ui-card>
+    <!-- Below the fold: the block's code loads when it scrolls into view. -->
+    @defer (on viewport) {
+      <app-message-list
+        [state]="detail.messages()"
+        (reply)="notInDemo('Replying to ' + $event.sender)"
+      />
+    } @placeholder {
+      <ui-skeleton [rows]="2" size="block" />
+    }
+  </ui-card>
+</ui-page-section>
