@@ -11,7 +11,7 @@
           tabindex="0"
           [attr.aria-label]="caption()"
           [attr.aria-busy]="current.status === 'loading'"
-          class="max-h-[32rem] overflow-auto transition-opacity"
+          class="@container max-h-[32rem] overflow-auto transition-opacity"
           [class.opacity-60]="current.status === 'loading'"
         >
           <table class="w-full border-collapse whitespace-nowrap">
@@ -26,7 +26,7 @@
                   @let sorted = direction(column);
                   <th
                     scope="col"
-                    class="sticky top-0 z-10 bg-surface px-3 py-2 text-2xs font-medium tracking-wide text-fg-muted uppercase shadow-[inset_0_-1px_0_var(--color-line)] first:left-0 first:z-20"
+                    class="sticky top-0 z-10 bg-surface px-2 py-2 text-2xs font-medium tracking-wide text-fg-muted uppercase shadow-[inset_0_-1px_0_var(--color-line)] first:left-0 first:z-20"
                     [class.text-right]="column.numeric"
                     [class.text-left]="!column.numeric"
                     [attr.aria-sort]="sorted"
@@ -46,7 +46,7 @@
                 }
                 <th
                   scope="col"
-                  class="sticky top-0 z-10 bg-surface px-3 py-2 shadow-[inset_0_-1px_0_var(--color-line)]"
+                  class="sticky top-0 z-10 bg-surface px-2 py-2 shadow-[inset_0_-1px_0_var(--color-line)]"
                 >
                   <span class="sr-only">Actions</span>
                 </th>
@@ -57,7 +57,7 @@
                 <tr uiRowLink class="group">
                   @for (column of columns; track column.id) {
                     <td
-                      class="h-12 border-b border-line px-3 tabular group-focus-within:bg-row-hover group-hover:bg-row-hover first:sticky first:left-0 first:bg-surface first:group-focus-within:bg-surface-raised first:group-hover:bg-surface-raised"
+                      class="h-12 border-b border-line px-2 tabular group-focus-within:bg-row-hover group-hover:bg-row-hover first:sticky first:left-0 first:bg-surface first:group-focus-within:bg-surface-raised first:group-hover:bg-surface-raised"
                       [class.text-right]="column.numeric"
                     >
                       @switch (column.kind) {
@@ -105,7 +105,7 @@
                     </td>
                   }
                   <td
-                    class="h-12 border-b border-line px-3 text-right group-focus-within:bg-row-hover group-hover:bg-row-hover"
+                    class="h-12 border-b border-line px-2 text-right group-focus-within:bg-row-hover group-hover:bg-row-hover"
                   >
                     <button
                       type="button"
