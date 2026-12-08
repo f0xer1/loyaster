@@ -153,11 +153,11 @@ Full table: [ADR 0006](docs/adr/0006-data-fetching-and-caching.md).
 - [x] **Account page:**
   - resolver with a cached detail request;
   - header and "Needs attention";
-  - performance metrics with the exposure chart computed from policies;
+  - performance metrics with the exposure chart computed from policies; "View history" and "View trend" open the loss ratio and premium by year as a chart and a table;
   - policy summary cards, account status stepper, compliance list;
   - winnability panel with factors, trend and recommendations ("Apply" is a real `PATCH`);
   - communication list loaded with `@defer (on viewport)`, with attachment names and sizes, reply threads, and an inline reply form (reactive form, `POST /messages/:id/replies`);
-  - "Account Details" accordion whose counts come from the data: winnability factors and compliance checks.
+  - "Account Details" accordion whose counts come from the data: the account's risk assessment items and documents (6 and 2 for Maritime, as in the mockup).
 - [x] **Policies:**
   - table with a derived `TOTAL` row;
   - add and edit in a routed CDK dialog;
@@ -194,21 +194,20 @@ Full table: [ADR 0006](docs/adr/0006-data-fetching-and-caching.md).
 
 ## Deviations from the mockups
 
-| Mockup                                                                              | Implementation                                                                        | Why                                                |
-| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| No form, paginator, sort indicators, role switch, or loading / empty / error states | Designed in the same visual language                                                  | Required by the brief, missing from the mockups    |
-| 5 policy cards but 4 table rows and "TOTAL (4)"                                     | One policy list feeds both cards and table, so there are 5 rows and "TOTAL (5)"       | One source of truth                                |
-| `TOTAL` rate change 6.9 % and loss ratio 58.3 %                                     | Computed from the rows: rate change from premium sums, loss ratio weighted by premium | The mockup totals cannot be derived from the rows  |
-| Exposure 71.4 / 20 / 8.6 %                                                          | Computed from all policies, with the top 3 lines plus "Other"                         | Same reason                                        |
-| Winnability always draws 4 dots                                                     | Weak 1, Medium 2, Strong 3, Very Strong 4 filled dots of 4                            | The scale should carry meaning                     |
-| Typos: "Prorerty", "Meduim", "DESICION SUPPORT"                                     | Fixed                                                                                 |                                                    |
-| Three date formats                                                                  | One format, `M/D/YY`                                                                  | Consistency                                        |
-| "Admin" repeated five times in the navigation                                       | Once                                                                                  |                                                    |
-| Work queue tab says "(12)" but shows 6 rows                                         | 12 seeded items; the table scrolls with a sticky header                               | Counters match the data                            |
-| Originator "Me" with initials "MK"                                                  | "Me" uses the current user's initials                                                 |                                                    |
-| A "Policies" heading on both the cards strip and the table                          | The strip is titled "Policy summary"                                                  | Two identical headings confuse screen readers      |
-| Some messages mention real-estate or auto policies on a marine account              | Left as is                                                                            | It is seed data, not logic                         |
-| "Account Details" counts 6 and 2                                                    | 8 risk factors and 4 compliance checks for Maritime                                   | The counts are the number of items the API returns |
+| Mockup                                                                              | Implementation                                                                        | Why                                               |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| No form, paginator, sort indicators, role switch, or loading / empty / error states | Designed in the same visual language                                                  | Required by the brief, missing from the mockups   |
+| 5 policy cards but 4 table rows and "TOTAL (4)"                                     | One policy list feeds both cards and table, so there are 5 rows and "TOTAL (5)"       | One source of truth                               |
+| `TOTAL` rate change 6.9 % and loss ratio 58.3 %                                     | Computed from the rows: rate change from premium sums, loss ratio weighted by premium | The mockup totals cannot be derived from the rows |
+| Exposure 71.4 / 20 / 8.6 %                                                          | Computed from all policies, with the top 3 lines plus "Other"                         | Same reason                                       |
+| Winnability always draws 4 dots                                                     | Weak 1, Medium 2, Strong 3, Very Strong 4 filled dots of 4                            | The scale should carry meaning                    |
+| Typos: "Prorerty", "Meduim", "DESICION SUPPORT"                                     | Fixed                                                                                 |                                                   |
+| Three date formats                                                                  | One format, `M/D/YY`                                                                  | Consistency                                       |
+| "Admin" repeated five times in the navigation                                       | Once                                                                                  |                                                   |
+| Work queue tab says "(12)" but shows 6 rows                                         | 12 seeded items; the table scrolls with a sticky header                               | Counters match the data                           |
+| Originator "Me" with initials "MK"                                                  | "Me" uses the current user's initials                                                 |                                                   |
+| A "Policies" heading on both the cards strip and the table                          | The strip is titled "Policy summary"                                                  | Two identical headings confuse screen readers     |
+| Some messages mention real-estate or auto policies on a marine account              | Left as is                                                                            | It is seed data, not logic                        |
 
 ## Trade-offs
 

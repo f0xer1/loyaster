@@ -1,4 +1,4 @@
-import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
+import { CdkMenuTrigger } from '@angular/cdk/menu';
 import { Component, computed, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { type AccountRow } from '@shared/models/account';
@@ -13,10 +13,12 @@ import {
   ErrorState,
   Icon,
   IconButton,
+  Menu,
+  MenuItem,
   RowLink,
   Skeleton,
-  type SortDirection,
   SortButton,
+  type SortDirection,
   StatusDot,
   WinnabilityBadge,
 } from '@shared/ui';
@@ -29,8 +31,8 @@ import { ACCOUNT_COLUMNS, type AccountColumn } from './accounts-columns';
   imports: [
     RouterLink,
     CdkMenuTrigger,
-    CdkMenu,
-    CdkMenuItem,
+    Menu,
+    MenuItem,
     MoneyPipe,
     PercentValuePipe,
     ShortDatePipe,

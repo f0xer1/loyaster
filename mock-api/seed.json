@@ -49,6 +49,82 @@
           "label": "Financial Verification",
           "done": true
         }
+      ],
+      "risks": [
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        },
+        {
+          "label": "Concentration of values",
+          "level": "High"
+        },
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        },
+        {
+          "name": "Statement_of_Values.xlsx",
+          "size": 121000
+        }
+      ],
+      "lossRatioHistory": [
+        {
+          "label": "2021",
+          "value": 41
+        },
+        {
+          "label": "2022",
+          "value": 38
+        },
+        {
+          "label": "2023",
+          "value": 36
+        },
+        {
+          "label": "2024",
+          "value": 34
+        },
+        {
+          "label": "Now",
+          "value": 32
+        }
+      ],
+      "premiumHistory": [
+        {
+          "label": "2021",
+          "value": 2000000
+        },
+        {
+          "label": "2022",
+          "value": 2100000
+        },
+        {
+          "label": "2023",
+          "value": 2200000
+        },
+        {
+          "label": "2024",
+          "value": 2200000
+        },
+        {
+          "label": "Now",
+          "value": 2300000
+        }
       ]
     },
     {
@@ -99,6 +175,78 @@
         {
           "label": "Financial Verification",
           "done": false
+        }
+      ],
+      "risks": [
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        },
+        {
+          "label": "Concentration of values",
+          "level": "High"
+        },
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        },
+        {
+          "label": "Port congestion and delays",
+          "level": "Medium"
+        },
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        }
+      ],
+      "lossRatioHistory": [
+        {
+          "label": "2021",
+          "value": 32
+        },
+        {
+          "label": "2022",
+          "value": 34
+        },
+        {
+          "label": "2023",
+          "value": 37
+        },
+        {
+          "label": "2024",
+          "value": 35
+        },
+        {
+          "label": "Now",
+          "value": 38
+        }
+      ],
+      "premiumHistory": [
+        {
+          "label": "2021",
+          "value": 1400000
+        },
+        {
+          "label": "2022",
+          "value": 1400000
+        },
+        {
+          "label": "2023",
+          "value": 1500000
+        },
+        {
+          "label": "2024",
+          "value": 1600000
+        },
+        {
+          "label": "Now",
+          "value": 1700000
         }
       ]
     },
@@ -161,6 +309,86 @@
           "label": "Financial Verification",
           "done": true
         }
+      ],
+      "risks": [
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        },
+        {
+          "label": "Port congestion and delays",
+          "level": "Medium"
+        },
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Loss history trend",
+          "level": "Low"
+        },
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        },
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        }
+      ],
+      "lossRatioHistory": [
+        {
+          "label": "2021",
+          "value": 38
+        },
+        {
+          "label": "2022",
+          "value": 34
+        },
+        {
+          "label": "2023",
+          "value": 31
+        },
+        {
+          "label": "2024",
+          "value": 28
+        },
+        {
+          "label": "Now",
+          "value": 25
+        }
+      ],
+      "premiumHistory": [
+        {
+          "label": "2021",
+          "value": 86000000
+        },
+        {
+          "label": "2022",
+          "value": 95000000
+        },
+        {
+          "label": "2023",
+          "value": 103000000
+        },
+        {
+          "label": "2024",
+          "value": 109400000
+        },
+        {
+          "label": "Now",
+          "value": 123000000
+        }
       ]
     },
     {
@@ -212,6 +440,78 @@
           "label": "Financial Verification",
           "done": true
         }
+      ],
+      "risks": [
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        },
+        {
+          "label": "Port congestion and delays",
+          "level": "Medium"
+        },
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        },
+        {
+          "name": "Statement_of_Values.xlsx",
+          "size": 121000
+        }
+      ],
+      "lossRatioHistory": [
+        {
+          "label": "2021",
+          "value": 61
+        },
+        {
+          "label": "2022",
+          "value": 63
+        },
+        {
+          "label": "2023",
+          "value": 66
+        },
+        {
+          "label": "2024",
+          "value": 64
+        },
+        {
+          "label": "Now",
+          "value": 67
+        }
+      ],
+      "premiumHistory": [
+        {
+          "label": "2021",
+          "value": 800000
+        },
+        {
+          "label": "2022",
+          "value": 900000
+        },
+        {
+          "label": "2023",
+          "value": 1000000
+        },
+        {
+          "label": "2024",
+          "value": 1100000
+        },
+        {
+          "label": "Now",
+          "value": 1200000
+        }
       ]
     },
     {
@@ -256,6 +556,74 @@
         {
           "label": "Financial Verification",
           "done": true
+        }
+      ],
+      "risks": [
+        {
+          "label": "Port congestion and delays",
+          "level": "Medium"
+        },
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Loss history trend",
+          "level": "Low"
+        },
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        }
+      ],
+      "lossRatioHistory": [
+        {
+          "label": "2021",
+          "value": 27
+        },
+        {
+          "label": "2022",
+          "value": 24
+        },
+        {
+          "label": "2023",
+          "value": 22
+        },
+        {
+          "label": "2024",
+          "value": 20
+        },
+        {
+          "label": "Now",
+          "value": 18
+        }
+      ],
+      "premiumHistory": [
+        {
+          "label": "2021",
+          "value": 300000
+        },
+        {
+          "label": "2022",
+          "value": 300000
+        },
+        {
+          "label": "2023",
+          "value": 300000
+        },
+        {
+          "label": "2024",
+          "value": 400000
+        },
+        {
+          "label": "Now",
+          "value": 400000
         }
       ]
     },
@@ -308,6 +676,82 @@
           "label": "Financial Verification",
           "done": false
         }
+      ],
+      "risks": [
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Loss history trend",
+          "level": "Low"
+        },
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        },
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        }
+      ],
+      "lossRatioHistory": [
+        {
+          "label": "2021",
+          "value": 23
+        },
+        {
+          "label": "2022",
+          "value": 25
+        },
+        {
+          "label": "2023",
+          "value": 28
+        },
+        {
+          "label": "2024",
+          "value": 26
+        },
+        {
+          "label": "Now",
+          "value": 29
+        }
+      ],
+      "premiumHistory": [
+        {
+          "label": "2021",
+          "value": 700000
+        },
+        {
+          "label": "2022",
+          "value": 900000
+        },
+        {
+          "label": "2023",
+          "value": 1000000
+        },
+        {
+          "label": "2024",
+          "value": 1200000
+        },
+        {
+          "label": "Now",
+          "value": 1400000
+        }
       ]
     },
     {
@@ -352,6 +796,90 @@
         {
           "label": "Financial Verification",
           "done": true
+        }
+      ],
+      "risks": [
+        {
+          "label": "Loss history trend",
+          "level": "Low"
+        },
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        },
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        },
+        {
+          "label": "Concentration of values",
+          "level": "High"
+        },
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        },
+        {
+          "name": "Statement_of_Values.xlsx",
+          "size": 121000
+        }
+      ],
+      "lossRatioHistory": [
+        {
+          "label": "2021",
+          "value": 43
+        },
+        {
+          "label": "2022",
+          "value": 40
+        },
+        {
+          "label": "2023",
+          "value": 38
+        },
+        {
+          "label": "2024",
+          "value": 36
+        },
+        {
+          "label": "Now",
+          "value": 34
+        }
+      ],
+      "premiumHistory": [
+        {
+          "label": "2021",
+          "value": 600000
+        },
+        {
+          "label": "2022",
+          "value": 700000
+        },
+        {
+          "label": "2023",
+          "value": 700000
+        },
+        {
+          "label": "2024",
+          "value": 700000
+        },
+        {
+          "label": "Now",
+          "value": 800000
         }
       ]
     },
@@ -404,6 +932,70 @@
           "label": "Financial Verification",
           "done": true
         }
+      ],
+      "risks": [
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        },
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        }
+      ],
+      "lossRatioHistory": [
+        {
+          "label": "2021",
+          "value": 35
+        },
+        {
+          "label": "2022",
+          "value": 37
+        },
+        {
+          "label": "2023",
+          "value": 40
+        },
+        {
+          "label": "2024",
+          "value": 38
+        },
+        {
+          "label": "Now",
+          "value": 41
+        }
+      ],
+      "premiumHistory": [
+        {
+          "label": "2021",
+          "value": 200000
+        },
+        {
+          "label": "2022",
+          "value": 200000
+        },
+        {
+          "label": "2023",
+          "value": 200000
+        },
+        {
+          "label": "2024",
+          "value": 300000
+        },
+        {
+          "label": "Now",
+          "value": 300000
+        }
       ]
     },
     {
@@ -448,6 +1040,78 @@
         {
           "label": "Financial Verification",
           "done": true
+        }
+      ],
+      "risks": [
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        },
+        {
+          "label": "Concentration of values",
+          "level": "High"
+        },
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        }
+      ],
+      "lossRatioHistory": [
+        {
+          "label": "2021",
+          "value": 56
+        },
+        {
+          "label": "2022",
+          "value": 53
+        },
+        {
+          "label": "2023",
+          "value": 51
+        },
+        {
+          "label": "2024",
+          "value": 49
+        },
+        {
+          "label": "Now",
+          "value": 47
+        }
+      ],
+      "premiumHistory": [
+        {
+          "label": "2021",
+          "value": 400000
+        },
+        {
+          "label": "2022",
+          "value": 500000
+        },
+        {
+          "label": "2023",
+          "value": 500000
+        },
+        {
+          "label": "2024",
+          "value": 600000
+        },
+        {
+          "label": "Now",
+          "value": 600000
         }
       ]
     },
@@ -500,6 +1164,86 @@
           "label": "Financial Verification",
           "done": false
         }
+      ],
+      "risks": [
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        },
+        {
+          "label": "Concentration of values",
+          "level": "High"
+        },
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        },
+        {
+          "label": "Port congestion and delays",
+          "level": "Medium"
+        },
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        },
+        {
+          "name": "Statement_of_Values.xlsx",
+          "size": 121000
+        }
+      ],
+      "lossRatioHistory": [
+        {
+          "label": "2021",
+          "value": 46
+        },
+        {
+          "label": "2022",
+          "value": 48
+        },
+        {
+          "label": "2023",
+          "value": 51
+        },
+        {
+          "label": "2024",
+          "value": 49
+        },
+        {
+          "label": "Now",
+          "value": 52
+        }
+      ],
+      "premiumHistory": [
+        {
+          "label": "2021",
+          "value": 200000
+        },
+        {
+          "label": "2022",
+          "value": 200000
+        },
+        {
+          "label": "2023",
+          "value": 200000
+        },
+        {
+          "label": "2024",
+          "value": 300000
+        },
+        {
+          "label": "Now",
+          "value": 300000
+        }
       ]
     },
     {
@@ -544,6 +1288,82 @@
         {
           "label": "Financial Verification",
           "done": true
+        }
+      ],
+      "risks": [
+        {
+          "label": "Concentration of values",
+          "level": "High"
+        },
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        },
+        {
+          "label": "Port congestion and delays",
+          "level": "Medium"
+        },
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Loss history trend",
+          "level": "Low"
+        },
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        }
+      ],
+      "lossRatioHistory": [
+        {
+          "label": "2021",
+          "value": 67
+        },
+        {
+          "label": "2022",
+          "value": 64
+        },
+        {
+          "label": "2023",
+          "value": 62
+        },
+        {
+          "label": "2024",
+          "value": 60
+        },
+        {
+          "label": "Now",
+          "value": 58
+        }
+      ],
+      "premiumHistory": [
+        {
+          "label": "2021",
+          "value": 300000
+        },
+        {
+          "label": "2022",
+          "value": 300000
+        },
+        {
+          "label": "2023",
+          "value": 400000
+        },
+        {
+          "label": "2024",
+          "value": 500000
+        },
+        {
+          "label": "Now",
+          "value": 500000
         }
       ]
     },
@@ -596,6 +1416,74 @@
           "label": "Financial Verification",
           "done": true
         }
+      ],
+      "risks": [
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        },
+        {
+          "label": "Port congestion and delays",
+          "level": "Medium"
+        },
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        }
+      ],
+      "lossRatioHistory": [
+        {
+          "label": "2021",
+          "value": 57
+        },
+        {
+          "label": "2022",
+          "value": 59
+        },
+        {
+          "label": "2023",
+          "value": 62
+        },
+        {
+          "label": "2024",
+          "value": 60
+        },
+        {
+          "label": "Now",
+          "value": 63
+        }
+      ],
+      "premiumHistory": [
+        {
+          "label": "2021",
+          "value": 900000
+        },
+        {
+          "label": "2022",
+          "value": 1000000
+        },
+        {
+          "label": "2023",
+          "value": 1000000
+        },
+        {
+          "label": "2024",
+          "value": 1100000
+        },
+        {
+          "label": "Now",
+          "value": 1100000
+        }
       ]
     },
     {
@@ -640,6 +1528,82 @@
         {
           "label": "Financial Verification",
           "done": true
+        }
+      ],
+      "risks": [
+        {
+          "label": "Port congestion and delays",
+          "level": "Medium"
+        },
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Loss history trend",
+          "level": "Low"
+        },
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        },
+        {
+          "name": "Statement_of_Values.xlsx",
+          "size": 121000
+        }
+      ],
+      "lossRatioHistory": [
+        {
+          "label": "2021",
+          "value": 80
+        },
+        {
+          "label": "2022",
+          "value": 77
+        },
+        {
+          "label": "2023",
+          "value": 75
+        },
+        {
+          "label": "2024",
+          "value": 73
+        },
+        {
+          "label": "Now",
+          "value": 71
+        }
+      ],
+      "premiumHistory": [
+        {
+          "label": "2021",
+          "value": 700000
+        },
+        {
+          "label": "2022",
+          "value": 800000
+        },
+        {
+          "label": "2023",
+          "value": 800000
+        },
+        {
+          "label": "2024",
+          "value": 900000
+        },
+        {
+          "label": "Now",
+          "value": 1000000
         }
       ]
     },
@@ -692,6 +1656,78 @@
           "label": "Financial Verification",
           "done": false
         }
+      ],
+      "risks": [
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Loss history trend",
+          "level": "Low"
+        },
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        },
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        }
+      ],
+      "lossRatioHistory": [
+        {
+          "label": "2021",
+          "value": 18
+        },
+        {
+          "label": "2022",
+          "value": 20
+        },
+        {
+          "label": "2023",
+          "value": 23
+        },
+        {
+          "label": "2024",
+          "value": 21
+        },
+        {
+          "label": "Now",
+          "value": 24
+        }
+      ],
+      "premiumHistory": [
+        {
+          "label": "2021",
+          "value": 1400000
+        },
+        {
+          "label": "2022",
+          "value": 1600000
+        },
+        {
+          "label": "2023",
+          "value": 1700000
+        },
+        {
+          "label": "2024",
+          "value": 1900000
+        },
+        {
+          "label": "Now",
+          "value": 2100000
+        }
       ]
     },
     {
@@ -736,6 +1772,86 @@
         {
           "label": "Financial Verification",
           "done": true
+        }
+      ],
+      "risks": [
+        {
+          "label": "Loss history trend",
+          "level": "Low"
+        },
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        },
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        },
+        {
+          "label": "Concentration of values",
+          "level": "High"
+        },
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        }
+      ],
+      "lossRatioHistory": [
+        {
+          "label": "2021",
+          "value": 45
+        },
+        {
+          "label": "2022",
+          "value": 42
+        },
+        {
+          "label": "2023",
+          "value": 40
+        },
+        {
+          "label": "2024",
+          "value": 38
+        },
+        {
+          "label": "Now",
+          "value": 36
+        }
+      ],
+      "premiumHistory": [
+        {
+          "label": "2021",
+          "value": 1100000
+        },
+        {
+          "label": "2022",
+          "value": 1300000
+        },
+        {
+          "label": "2023",
+          "value": 1500000
+        },
+        {
+          "label": "2024",
+          "value": 1600000
+        },
+        {
+          "label": "Now",
+          "value": 1800000
         }
       ]
     },
@@ -788,6 +1904,78 @@
           "label": "Financial Verification",
           "done": true
         }
+      ],
+      "risks": [
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        },
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        },
+        {
+          "name": "Statement_of_Values.xlsx",
+          "size": 121000
+        }
+      ],
+      "lossRatioHistory": [
+        {
+          "label": "2021",
+          "value": 12
+        },
+        {
+          "label": "2022",
+          "value": 14
+        },
+        {
+          "label": "2023",
+          "value": 17
+        },
+        {
+          "label": "2024",
+          "value": 15
+        },
+        {
+          "label": "Now",
+          "value": 18
+        }
+      ],
+      "premiumHistory": [
+        {
+          "label": "2021",
+          "value": 200000
+        },
+        {
+          "label": "2022",
+          "value": 300000
+        },
+        {
+          "label": "2023",
+          "value": 300000
+        },
+        {
+          "label": "2024",
+          "value": 400000
+        },
+        {
+          "label": "Now",
+          "value": 400000
+        }
       ]
     },
     {
@@ -832,6 +2020,74 @@
         {
           "label": "Financial Verification",
           "done": true
+        }
+      ],
+      "risks": [
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        },
+        {
+          "label": "Concentration of values",
+          "level": "High"
+        },
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        }
+      ],
+      "lossRatioHistory": [
+        {
+          "label": "2021",
+          "value": 38
+        },
+        {
+          "label": "2022",
+          "value": 35
+        },
+        {
+          "label": "2023",
+          "value": 33
+        },
+        {
+          "label": "2024",
+          "value": 31
+        },
+        {
+          "label": "Now",
+          "value": 29
+        }
+      ],
+      "premiumHistory": [
+        {
+          "label": "2021",
+          "value": 1100000
+        },
+        {
+          "label": "2022",
+          "value": 1200000
+        },
+        {
+          "label": "2023",
+          "value": 1200000
+        },
+        {
+          "label": "2024",
+          "value": 1300000
+        },
+        {
+          "label": "Now",
+          "value": 1400000
         }
       ]
     },
@@ -884,6 +2140,82 @@
           "label": "Financial Verification",
           "done": false
         }
+      ],
+      "risks": [
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        },
+        {
+          "label": "Concentration of values",
+          "level": "High"
+        },
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        },
+        {
+          "label": "Port congestion and delays",
+          "level": "Medium"
+        },
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        }
+      ],
+      "lossRatioHistory": [
+        {
+          "label": "2021",
+          "value": 28
+        },
+        {
+          "label": "2022",
+          "value": 30
+        },
+        {
+          "label": "2023",
+          "value": 33
+        },
+        {
+          "label": "2024",
+          "value": 31
+        },
+        {
+          "label": "Now",
+          "value": 34
+        }
+      ],
+      "premiumHistory": [
+        {
+          "label": "2021",
+          "value": 600000
+        },
+        {
+          "label": "2022",
+          "value": 600000
+        },
+        {
+          "label": "2023",
+          "value": 700000
+        },
+        {
+          "label": "2024",
+          "value": 700000
+        },
+        {
+          "label": "Now",
+          "value": 800000
+        }
       ]
     },
     {
@@ -928,6 +2260,90 @@
         {
           "label": "Financial Verification",
           "done": true
+        }
+      ],
+      "risks": [
+        {
+          "label": "Concentration of values",
+          "level": "High"
+        },
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        },
+        {
+          "label": "Port congestion and delays",
+          "level": "Medium"
+        },
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Loss history trend",
+          "level": "Low"
+        },
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        },
+        {
+          "name": "Statement_of_Values.xlsx",
+          "size": 121000
+        }
+      ],
+      "lossRatioHistory": [
+        {
+          "label": "2021",
+          "value": 50
+        },
+        {
+          "label": "2022",
+          "value": 47
+        },
+        {
+          "label": "2023",
+          "value": 45
+        },
+        {
+          "label": "2024",
+          "value": 43
+        },
+        {
+          "label": "Now",
+          "value": 41
+        }
+      ],
+      "premiumHistory": [
+        {
+          "label": "2021",
+          "value": 200000
+        },
+        {
+          "label": "2022",
+          "value": 200000
+        },
+        {
+          "label": "2023",
+          "value": 200000
+        },
+        {
+          "label": "2024",
+          "value": 200000
+        },
+        {
+          "label": "Now",
+          "value": 300000
         }
       ]
     },
@@ -980,6 +2396,70 @@
           "label": "Financial Verification",
           "done": true
         }
+      ],
+      "risks": [
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        },
+        {
+          "label": "Port congestion and delays",
+          "level": "Medium"
+        },
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        }
+      ],
+      "lossRatioHistory": [
+        {
+          "label": "2021",
+          "value": 41
+        },
+        {
+          "label": "2022",
+          "value": 43
+        },
+        {
+          "label": "2023",
+          "value": 46
+        },
+        {
+          "label": "2024",
+          "value": 44
+        },
+        {
+          "label": "Now",
+          "value": 47
+        }
+      ],
+      "premiumHistory": [
+        {
+          "label": "2021",
+          "value": 400000
+        },
+        {
+          "label": "2022",
+          "value": 500000
+        },
+        {
+          "label": "2023",
+          "value": 500000
+        },
+        {
+          "label": "2024",
+          "value": 600000
+        },
+        {
+          "label": "Now",
+          "value": 600000
+        }
       ]
     },
     {
@@ -1024,6 +2504,78 @@
         {
           "label": "Financial Verification",
           "done": true
+        }
+      ],
+      "risks": [
+        {
+          "label": "Port congestion and delays",
+          "level": "Medium"
+        },
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Loss history trend",
+          "level": "Low"
+        },
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        }
+      ],
+      "lossRatioHistory": [
+        {
+          "label": "2021",
+          "value": 61
+        },
+        {
+          "label": "2022",
+          "value": 58
+        },
+        {
+          "label": "2023",
+          "value": 56
+        },
+        {
+          "label": "2024",
+          "value": 54
+        },
+        {
+          "label": "Now",
+          "value": 52
+        }
+      ],
+      "premiumHistory": [
+        {
+          "label": "2021",
+          "value": 200000
+        },
+        {
+          "label": "2022",
+          "value": 200000
+        },
+        {
+          "label": "2023",
+          "value": 200000
+        },
+        {
+          "label": "2024",
+          "value": 300000
+        },
+        {
+          "label": "Now",
+          "value": 300000
         }
       ]
     },
@@ -1076,6 +2628,86 @@
           "label": "Financial Verification",
           "done": false
         }
+      ],
+      "risks": [
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Loss history trend",
+          "level": "Low"
+        },
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        },
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        },
+        {
+          "name": "Statement_of_Values.xlsx",
+          "size": 121000
+        }
+      ],
+      "lossRatioHistory": [
+        {
+          "label": "2021",
+          "value": 52
+        },
+        {
+          "label": "2022",
+          "value": 54
+        },
+        {
+          "label": "2023",
+          "value": 57
+        },
+        {
+          "label": "2024",
+          "value": 55
+        },
+        {
+          "label": "Now",
+          "value": 58
+        }
+      ],
+      "premiumHistory": [
+        {
+          "label": "2021",
+          "value": 500000
+        },
+        {
+          "label": "2022",
+          "value": 500000
+        },
+        {
+          "label": "2023",
+          "value": 500000
+        },
+        {
+          "label": "2024",
+          "value": 500000
+        },
+        {
+          "label": "Now",
+          "value": 500000
+        }
       ]
     },
     {
@@ -1120,6 +2752,82 @@
         {
           "label": "Financial Verification",
           "done": true
+        }
+      ],
+      "risks": [
+        {
+          "label": "Loss history trend",
+          "level": "Low"
+        },
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        },
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        },
+        {
+          "label": "Concentration of values",
+          "level": "High"
+        },
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        }
+      ],
+      "lossRatioHistory": [
+        {
+          "label": "2021",
+          "value": 72
+        },
+        {
+          "label": "2022",
+          "value": 69
+        },
+        {
+          "label": "2023",
+          "value": 67
+        },
+        {
+          "label": "2024",
+          "value": 65
+        },
+        {
+          "label": "Now",
+          "value": 63
+        }
+      ],
+      "premiumHistory": [
+        {
+          "label": "2021",
+          "value": 900000
+        },
+        {
+          "label": "2022",
+          "value": 900000
+        },
+        {
+          "label": "2023",
+          "value": 1000000
+        },
+        {
+          "label": "2024",
+          "value": 1100000
+        },
+        {
+          "label": "Now",
+          "value": 1100000
         }
       ]
     },
@@ -1172,6 +2880,74 @@
           "label": "Financial Verification",
           "done": true
         }
+      ],
+      "risks": [
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        },
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        }
+      ],
+      "lossRatioHistory": [
+        {
+          "label": "2021",
+          "value": 65
+        },
+        {
+          "label": "2022",
+          "value": 67
+        },
+        {
+          "label": "2023",
+          "value": 70
+        },
+        {
+          "label": "2024",
+          "value": 68
+        },
+        {
+          "label": "Now",
+          "value": 71
+        }
+      ],
+      "premiumHistory": [
+        {
+          "label": "2021",
+          "value": 700000
+        },
+        {
+          "label": "2022",
+          "value": 800000
+        },
+        {
+          "label": "2023",
+          "value": 800000
+        },
+        {
+          "label": "2024",
+          "value": 900000
+        },
+        {
+          "label": "Now",
+          "value": 1000000
+        }
       ]
     },
     {
@@ -1216,6 +2992,82 @@
         {
           "label": "Financial Verification",
           "done": true
+        }
+      ],
+      "risks": [
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        },
+        {
+          "label": "Concentration of values",
+          "level": "High"
+        },
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        },
+        {
+          "name": "Statement_of_Values.xlsx",
+          "size": 121000
+        }
+      ],
+      "lossRatioHistory": [
+        {
+          "label": "2021",
+          "value": 33
+        },
+        {
+          "label": "2022",
+          "value": 30
+        },
+        {
+          "label": "2023",
+          "value": 28
+        },
+        {
+          "label": "2024",
+          "value": 26
+        },
+        {
+          "label": "Now",
+          "value": 24
+        }
+      ],
+      "premiumHistory": [
+        {
+          "label": "2021",
+          "value": 1300000
+        },
+        {
+          "label": "2022",
+          "value": 1500000
+        },
+        {
+          "label": "2023",
+          "value": 1700000
+        },
+        {
+          "label": "2024",
+          "value": 1900000
+        },
+        {
+          "label": "Now",
+          "value": 2100000
         }
       ]
     },
@@ -1267,6 +3119,78 @@
         {
           "label": "Financial Verification",
           "done": false
+        }
+      ],
+      "risks": [
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        },
+        {
+          "label": "Concentration of values",
+          "level": "High"
+        },
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        },
+        {
+          "label": "Port congestion and delays",
+          "level": "Medium"
+        },
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        }
+      ],
+      "lossRatioHistory": [
+        {
+          "label": "2021",
+          "value": 30
+        },
+        {
+          "label": "2022",
+          "value": 32
+        },
+        {
+          "label": "2023",
+          "value": 35
+        },
+        {
+          "label": "2024",
+          "value": 33
+        },
+        {
+          "label": "Now",
+          "value": 36
+        }
+      ],
+      "premiumHistory": [
+        {
+          "label": "2021",
+          "value": 1100000
+        },
+        {
+          "label": "2022",
+          "value": 1200000
+        },
+        {
+          "label": "2023",
+          "value": 1400000
+        },
+        {
+          "label": "2024",
+          "value": 1600000
+        },
+        {
+          "label": "Now",
+          "value": 1800000
         }
       ]
     }

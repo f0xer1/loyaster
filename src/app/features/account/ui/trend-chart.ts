@@ -1,9 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-
-export interface TrendPoint {
-  readonly label: string;
-  readonly value: number;
-}
+import { type TrendPoint } from '@shared/models/trend';
 
 const WIDTH = 300;
 const HEIGHT = 60;
@@ -19,7 +15,8 @@ const PAD = 5;
       [attr.aria-label]="description()"
       [attr.viewBox]="'0 0 ' + width + ' ' + height"
       preserveAspectRatio="none"
-      class="h-12 w-full"
+      class="w-full"
+      [class]="tall() ? 'h-40' : 'h-12'"
     >
       <polyline
         [attr.points]="polyline()"
@@ -42,6 +39,9 @@ export class TrendChart {
   readonly points = input.required<readonly TrendPoint[]>();
   /** What the values are, for the accessible description. */
   readonly label = input('Trend');
+  /** Formats values in the accessible description. */
+  readonly format = input<(value: number) => string>((value) => `${value} percent`);
+  readonly tall = input(false);
 
   protected readonly width = WIDTH;
   protected readonly height = HEIGHT;
@@ -73,6 +73,7 @@ export class TrendChart {
     const first = points[0];
     const last = points[points.length - 1];
     const direction = last.value >= first.value ? 'rising' : 'falling';
-    return `${this.label()}, ${first.label} to ${last.label}, ${direction} from ${first.value} to ${last.value} percent`;
+    const format = this.format();
+    return `${this.label()}, ${first.label} to ${last.label}, ${direction} from ${format(first.value)} to ${format(last.value)}`;
   });
 }

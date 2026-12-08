@@ -77,8 +77,14 @@
                       </span>
                     </span>
                   </td>
-                  <td class="px-3">{{ row.effective | shortDate }}</td>
-                  <td class="px-3">{{ row.expiration | shortDate }}</td>
+                  @for (date of [row.effective, row.expiration]; track $index) {
+                    <td class="px-3" [class.text-fg-muted]="date === null">
+                      <!-- A pending policy has no dates yet: say so, as the mockup does. -->
+                      {{
+                        date === null && row.status === 'Pending' ? 'Pending' : (date | shortDate)
+                      }}
+                    </td>
+                  }
                   <td class="px-3">
                     <ui-status-dot [tone]="row.status === 'Active' ? 'success' : 'warning'">
                       {{ row.status }}
@@ -113,16 +119,8 @@
                         <ui-icon name="more" />
                       </button>
                       <ng-template #rowMenu>
-                        <div
-                          cdkMenu
-                          class="min-w-40 rounded-lg border border-line bg-surface-raised p-1 shadow-lg shadow-black/40"
-                        >
-                          <button
-                            type="button"
-                            cdkMenuItem
-                            class="flex w-full items-center gap-2 rounded-sm px-3 py-2 text-left hover:bg-row-hover focus:bg-row-hover focus:outline-none"
-                            (cdkMenuItemTriggered)="edit.emit(row)"
-                          >
+                        <div uiMenu>
+                          <button type="button" uiMenuItem (triggered)="edit.emit(row)">
                             <ui-icon name="pencil" [size]="14" /> Edit policy
                           </button>
                         </div>

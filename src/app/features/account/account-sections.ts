@@ -1,5 +1,5 @@
-import { type ComplianceItem } from '@shared/models/account';
-import { type WinnabilityReport } from '@shared/models/winnability';
+import { type Account } from '@shared/models/account';
+import { formatFileSize } from '@shared/utils/format';
 import { type DetailsSection } from './ui/details-nav';
 
 /** Navigation inside "Decision support"; only Winnability has content in this demo. */
@@ -11,27 +11,27 @@ const DECISION_SUPPORT = [
 ] as const;
 
 /**
- * Sections of the "Account Details" accordion. Risk items are the winnability factors
- * and document items are the compliance checks, so every count comes from the API.
- * Risk items are null while the report loads.
+ * Sections of the "Account Details" accordion. The risk and document lists come with the
+ * account from the API, so their counts are the number of items it returns.
  */
-export function detailsSections(
-  report: WinnabilityReport | undefined,
-  compliance: readonly ComplianceItem[],
-): DetailsSection[] {
+export function detailsSections(account: Account): DetailsSection[] {
   return [
     { id: 'decision-support', label: 'Decision support', items: DECISION_SUPPORT },
     {
       id: 'risk',
       label: 'Risk assessment',
-      items:
-        report?.factors.map((factor, index) => ({ id: `factor-${index}`, label: factor.name })) ??
-        null,
+      items: account.risks.map((risk, index) => ({
+        id: `risk-${index}`,
+        label: `${risk.label} (${risk.level})`,
+      })),
     },
     {
       id: 'documents',
       label: 'Documents and compliance',
-      items: compliance.map((item, index) => ({ id: `compliance-${index}`, label: item.label })),
+      items: account.documents.map((document, index) => ({
+        id: `document-${index}`,
+        label: `${document.name}, ${formatFileSize(document.size)}`,
+      })),
     },
   ];
 }

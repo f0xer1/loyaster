@@ -80,5 +80,6 @@
   --radius-lg: 0.75rem;
 
   /* layout */
-  --container-page: 90rem;
+  /* The mockups use about 104rem of a 1920 px screen. */
+  --container-page: 104rem;
 }

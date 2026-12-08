@@ -1,4 +1,4 @@
-import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
+import { CdkMenuTrigger } from '@angular/cdk/menu';
 import { Component, computed, input, output } from '@angular/core';
 import { dataOf, type LoadState } from '@shared/models/load-state';
 import { MoneyPipe } from '@shared/pipes/money-pipe';
@@ -11,6 +11,8 @@ import {
   ErrorState,
   Icon,
   IconButton,
+  Menu,
+  MenuItem,
   Skeleton,
   StatusDot,
 } from '@shared/ui';
@@ -24,8 +26,8 @@ const HIGH_RATE_CHANGE = 5;
   selector: 'app-policies-table',
   imports: [
     CdkMenuTrigger,
-    CdkMenu,
-    CdkMenuItem,
+    Menu,
+    MenuItem,
     MoneyPipe,
     PercentValuePipe,
     ShortDatePipe,
