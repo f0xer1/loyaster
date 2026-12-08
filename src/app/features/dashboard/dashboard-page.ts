@@ -5,11 +5,10 @@ import { ToastService } from '@core/toast/toast-service';
 import { type LoadState } from '@shared/models/load-state';
 import { Card, Paginator } from '@shared/ui';
 import { toLoadState } from '@shared/utils/to-load-state';
-import { type AccountSortKey, nextSort, PAGE_SIZES } from './data-access/accounts-query';
+import { PAGE_SIZES } from './data-access/accounts-query';
 import { AccountsStore } from './data-access/accounts-store';
 import { DashboardApi } from './data-access/dashboard-api';
 import { WorkQueueStore } from './data-access/work-queue-store';
-import { type AccountsFilterValue } from './ui/accounts-filter';
 import { AccountsTable } from './ui/accounts-table';
 import { AccountsToolbar } from './ui/accounts-toolbar';
 import { MarketNews } from './ui/market-news';
@@ -48,17 +47,9 @@ export class DashboardPage {
     initialValue: LOADING,
   });
 
-  protected readonly filter = computed<AccountsFilterValue>(() => ({
-    status: this.accounts.query().status,
-    appetite: this.accounts.query().appetite,
-  }));
   protected readonly caption = computed(
     () => `My accounts, page ${this.accounts.query().page} of ${this.accounts.pageCount()}`,
   );
-
-  protected sortBy(key: AccountSortKey): void {
-    this.accounts.patchQuery(nextSort(this.accounts.query(), key));
-  }
 
   protected runQuickAction(action: QuickAction): void {
     this.#toasts.info(`${action} is not part of this demo.`);

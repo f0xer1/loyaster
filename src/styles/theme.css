@@ -4,6 +4,13 @@
  * The default Tailwind palette, type scale and radii are switched off so that only
  * these tokens can be used.
  */
+/*
+ * Viewports where the header (greeting and main nav) stays pinned to the top. Below it,
+ * on phones, at high zoom or in short windows, a pinned header would take too much of
+ * the screen (WCAG 1.4.10 Reflow), so it scrolls away with the page.
+ */
+@custom-variant sticky-header (@media (width >= 48rem) and (height >= 40rem));
+
 @theme {
   --color-*: initial;
   --text-*: initial;

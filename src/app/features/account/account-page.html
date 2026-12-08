@@ -27,7 +27,7 @@
     heading="Compliance & Documentation"
     id="compliance"
     tabindex="-1"
-    class="scroll-mt-4 focus:outline-none"
+    class="focus:outline-none"
   >
     <button
       type="button"
@@ -51,7 +51,7 @@
       (itemSelect)="openDetails($event)"
       class="border-line max-lg:border-b max-lg:border-dashed max-lg:pb-4 lg:border-r lg:border-dashed lg:pr-5"
     />
-    <div id="winnability" tabindex="-1" class="min-w-0 scroll-mt-4 focus:outline-none">
+    <div id="winnability" tabindex="-1" class="min-w-0 focus:outline-none">
       <h3 class="mb-4 text-lg font-bold">Winnability</h3>
       <app-winnability-panel [state]="detail.winnability()" [level]="account().winnability" />
       <app-recommendations

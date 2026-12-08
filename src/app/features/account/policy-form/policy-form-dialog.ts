@@ -206,6 +206,6 @@ export class PolicyFormDialog {
   }
 
   #leave(): void {
-    void this.#router.navigate(['.'], { relativeTo: this.#route.parent });
+    void this.#router.navigate(['.'], { relativeTo: this.#route.parent, scroll: 'manual' });
   }
 }

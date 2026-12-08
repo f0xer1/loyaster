@@ -24,11 +24,17 @@
     </ui-card>
   </div>
 
-  <ui-card heading="My accounts" class="md:col-span-2 xl:col-span-3">
+  <!-- Target of the "Accounts" nav item and breadcrumb (/dashboard#my-accounts). -->
+  <ui-card
+    id="my-accounts"
+    tabindex="-1"
+    heading="My accounts"
+    class="focus:outline-none md:col-span-2 xl:col-span-3"
+  >
     <app-accounts-toolbar
       cardActions
       [query]="accounts.query().q"
-      [filter]="filter()"
+      [filter]="accounts.filters()"
       (searchChange)="accounts.patchQuery({ q: $event }, { replaceUrl: true })"
       (filterChange)="accounts.patchQuery($event)"
       (resetFilters)="accounts.resetFilters()"
@@ -37,7 +43,7 @@
       [state]="accounts.state()"
       [sort]="accounts.query()"
       [caption]="caption()"
-      (sortChange)="sortBy($event)"
+      (sortChange)="accounts.sortBy($event)"
       (retry)="accounts.reload()"
       (resetFilters)="accounts.resetFilters()"
     />
