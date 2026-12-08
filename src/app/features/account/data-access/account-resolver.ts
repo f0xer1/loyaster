@@ -1,0 +1,48 @@
+import { inject } from '@angular/core';
+import { type ResolveFn, RedirectCommand, Router } from '@angular/router';
+import { ToastService } from '@core/toast/toast-service';
+import { type Account } from '@shared/models/account';
+import { isApiError } from '@shared/models/api-error';
+import { catchError, map, of } from 'rxjs';
+import { AccountApi } from './account-api';
+
+/**
+ * Loads the account before the page is shown, so the page never renders half empty.
+ * Unknown or invalid ids go back to the dashboard with a message.
+ */
+export const accountResolver: ResolveFn<Account> = (route) => {
+  const router = inject(Router);
+  const toasts = inject(ToastService);
+  const toDashboard = new RedirectCommand(router.parseUrl('/dashboard'));
+  const id = Number(route.paramMap.get('id'));
+
+  if (!Number.isInteger(id) || id <= 0) {
+    toasts.error('Account not found.');
+    return toDashboard;
+  }
+
+  return inject(AccountApi)
+    .detail(id)
+    .pipe(
+      catchError((error: unknown) => {
+        const notFound = isApiError(error) && error.kind === 'not-found';
+        toasts.error(
+          notFound
+            ? `Account ${id} was not found.`
+            : isApiError(error)
+              ? error.message
+              : 'Account could not be loaded.',
+        );
+        return of(toDashboard);
+      }),
+    );
+};
+
+/** Browser tab title from the same cached request: no second HTTP call. */
+export const accountTitleResolver: ResolveFn<string> = (route) =>
+  inject(AccountApi)
+    .detail(Number(route.paramMap.get('id')))
+    .pipe(
+      map((account) => account.name),
+      catchError(() => of('Account')),
+    );
