@@ -42,13 +42,13 @@ npm run start:api   # mock API on http://localhost:3001
 npm start           # app on http://localhost:4200; /api is proxied to port 3001
 ```
 
-| Script           | What it does                                                                                                                |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `npm test`       | unit tests (Vitest, single run)                                                                                             |
-| `npm run lint`   | ESLint, including module boundaries                                                                                         |
-| `npm run build`  | production build into `dist/loyaster/browser`                                                                               |
-| `npm run e2e`    | Playwright happy path; starts the API and the app if they are not running. Run `npx playwright install chromium` once first |
-| `npm run format` | Prettier                                                                                                                    |
+| Script           | What it does                                                                                                                                |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm test`       | unit tests (Vitest, single run)                                                                                                             |
+| `npm run lint`   | ESLint, including module boundaries                                                                                                         |
+| `npm run build`  | production build into `dist/loyaster/browser`                                                                                               |
+| `npm run e2e`    | Playwright: happy path and navigation; starts the API and the app if they are not running. Run `npx playwright install chromium` once first |
+| `npm run format` | Prettier                                                                                                                                    |
 
 ### Things to try
 
@@ -160,7 +160,7 @@ Full table: [ADR 0006](docs/adr/0006-data-fetching-and-caching.md).
   - communication list loaded with `@defer (on viewport)`, with attachment names and sizes, reply threads, and an inline reply form (reactive form, `POST /messages/:id/replies`);
   - "Account Details" accordion whose counts come from the data: the account's risk assessment items and documents (6 and 2 for Maritime, as in the mockup).
 - [x] **Policies:**
-  - table with a derived `TOTAL` row;
+  - table with search, status / line filters and grouping, and a derived `TOTAL` row over the rows shown;
   - add and edit in a routed CDK dialog;
   - sync and cross-field validation, plus an async uniqueness check;
   - optimistic save with rollback.
@@ -173,8 +173,9 @@ Full table: [ADR 0006](docs/adr/0006-data-fetching-and-caching.md).
   - AA contrast for text and badges;
   - the whole e2e scenario works with the keyboard alone.
 - [x] **Responsive** at 1440, 1280, 1024 and 768 px with no page-level horizontal scroll. Wide tables scroll inside their cards, and the first column of "My accounts" is sticky.
-- [x] **Tests:** 33 unit and component tests, one Playwright happy path (green three times in a row locally).
+- [x] **Tests:** 51 unit and component tests (Vitest), two Playwright scenarios: the happy path and returning to "My accounts" with the same filters.
 - [x] **CI** on every pull request; **lazy-loaded** features; **module boundaries** checked by ESLint.
+- [x] **Performance:** about 98 kB initial transfer. The user menu (it brings the CDK overlay) loads after the first paint, the communication list when it scrolls into view.
 
 ### Not done (out of scope)
 
@@ -237,7 +238,7 @@ src/app/
     account/       data-access/ (API, stores, resolver, maths) + ui/ + policy-form/ + page + routes
 mock-api/          json-server app factory, seed data, local runner
 api/               the same factory as a Vercel function
-e2e/               Playwright happy path
+e2e/               Playwright scenarios
 docs/adr/          architecture decision records
 ```
 
