@@ -124,7 +124,8 @@ Full table: [ADR 0006](docs/adr/0006-data-fetching-and-caching.md).
   - Requests whose caller shows its own message carry the `SILENT_ERROR` context token: the resolver, the uniqueness check and the policy save.
   - The resolver sends an unknown account (`/accounts/999`) back to the dashboard with a toast.
 - **Auth.** `authInterceptor` adds `Authorization: Bearer mock-<role>` to every `/api` request.
-- **Subscriptions.** Components use `toSignal`. The few manual subscriptions use `takeUntilDestroyed()`.
+- **Subscriptions.** Components use `toSignal`. Long-lived manual subscriptions use `takeUntilDestroyed()`; one-shot HTTP calls (reply, apply recommendation) complete on their own.
+- **No data in components.** Everything shown as content comes from the API: accounts, policies, work queue, goals, news, messages, risks, documents and metric history. The fixed lists in the code are vocabulary, not data: domain unions in `shared/models` (lines of business, statuses, roles) that type the API and the form, and UI options (columns, filters, groupings, quick action labels).
 
 ## AI tools
 
@@ -168,6 +169,7 @@ Full table: [ADR 0006](docs/adr/0006-data-fetching-and-caching.md).
 - [x] **Accessibility:**
   - skip link, landmarks, one `h1` per page;
   - `aria-sort` on sortable headers;
+  - tables: `@for … track id`, sticky headers inside scrolling tables, hover and focus row highlight, the saved policy row highlighted, one tab stop per row link plus its actions menu;
   - WAI-ARIA tabs, CDK menus and dialog with focus trap and focus return;
   - `aria-invalid` and `aria-describedby` on form errors, `role="status"` / `role="alert"` toasts;
   - AA contrast for text and badges;
