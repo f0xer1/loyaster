@@ -40,8 +40,8 @@
             [attr.aria-invalid]="!!error('lob')"
           >
             <option value="" disabled>{{ lines() ? 'Select a line' : 'Loading…' }}</option>
-            @for (line of lines() ?? []; track line) {
-              <option [value]="line">{{ line }}</option>
+            @for (line of lines() ?? []; track line.id) {
+              <option [value]="line.name">{{ line.name }}</option>
             }
           </select>
         </ui-form-field>

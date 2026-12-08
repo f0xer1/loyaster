@@ -1,6 +1,7 @@
 import { Dialog } from '@angular/cdk/dialog';
 import { ViewportScroller } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 import { RoleService } from '@core/auth/role-service';
 import { QueryMemory } from '@core/navigation/query-memory';
@@ -18,6 +19,7 @@ import { MetricHistoryDialog } from '@features/account/dialogs/metric-history-di
 import { METRIC_HISTORY_TITLE_ID } from '@features/account/dialogs/metric-history-dialog/metric-history-dialog.constants';
 import { AccountDetailStore } from '@features/account/store/account-detail-store';
 import { PoliciesStore } from '@features/account/store/policies-store';
+import { PoliciesApi } from '@features/account/services/policies-api';
 import { AccountHeader } from '@features/account/components/account-header/account-header';
 import { AttentionCard } from '@features/account/components/attention-card/attention-card';
 import { Breadcrumb } from '@features/account/components/breadcrumb/breadcrumb';
@@ -62,6 +64,9 @@ import { WinnabilityPanel } from '@features/account/components/winnability-panel
 export class AccountPage {
   readonly account = input.required<Account>();
   protected readonly policies = inject(PoliciesStore);
+  protected readonly linesOfBusiness = toSignal(inject(PoliciesApi).linesOfBusiness$, {
+    initialValue: null,
+  });
   protected readonly detail = inject(AccountDetailStore);
   protected readonly roles = inject(RoleService);
   readonly #toasts = inject(ToastService);

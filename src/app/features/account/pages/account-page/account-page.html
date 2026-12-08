@@ -14,8 +14,8 @@
   />
 </ui-page-section>
 
-<ui-page-section heading="Policy summary">
-  <app-policy-cards [state]="policies.rowsState()" />
+<ui-page-section heading="Policies">
+  <app-policy-cards [state]="policies.rowsState()" [lines]="linesOfBusiness()" />
 </ui-page-section>
 
 <div class="grid items-end gap-x-5 xl:grid-cols-[minmax(0,1.43fr)_minmax(0,1fr)]">

@@ -6626,20 +6626,20 @@
     }
   ],
   "linesOfBusiness": [
-    { "id": 1, "name": "Aviation Liability" },
-    { "id": 2, "name": "Commercial Auto" },
-    { "id": 3, "name": "Cyber Liability" },
-    { "id": 4, "name": "D&O Liability" },
-    { "id": 5, "name": "Environmental Liability" },
-    { "id": 6, "name": "General Liability" },
-    { "id": 7, "name": "Marine Cargo" },
-    { "id": 8, "name": "Marine Hull" },
-    { "id": 9, "name": "Media Liability" },
-    { "id": 10, "name": "Medical Malpractice" },
-    { "id": 11, "name": "Product Liability" },
-    { "id": 12, "name": "Professional Liability" },
-    { "id": 13, "name": "Property" },
-    { "id": 14, "name": "Umbrella" },
-    { "id": 15, "name": "Workers Comp" }
+    { "id": 1, "name": "Aviation Liability", "icon": "shield-check", "accent": "muted" },
+    { "id": 2, "name": "Commercial Auto", "icon": "shield-check", "accent": "muted" },
+    { "id": 3, "name": "Cyber Liability", "icon": "shield-check", "accent": "muted" },
+    { "id": 4, "name": "D&O Liability", "icon": "shield-check", "accent": "muted" },
+    { "id": 5, "name": "Environmental Liability", "icon": "shield-check", "accent": "muted" },
+    { "id": 6, "name": "General Liability", "icon": "shield-check", "accent": "success" },
+    { "id": 7, "name": "Marine Cargo", "icon": "ship", "accent": "primary" },
+    { "id": 8, "name": "Marine Hull", "icon": "ship", "accent": "primary" },
+    { "id": 9, "name": "Media Liability", "icon": "shield-check", "accent": "muted" },
+    { "id": 10, "name": "Medical Malpractice", "icon": "shield-check", "accent": "muted" },
+    { "id": 11, "name": "Product Liability", "icon": "shield-check", "accent": "muted" },
+    { "id": 12, "name": "Professional Liability", "icon": "shield-check", "accent": "muted" },
+    { "id": 13, "name": "Property", "icon": "property", "accent": "warning" },
+    { "id": 14, "name": "Umbrella", "icon": "umbrella", "accent": "danger" },
+    { "id": 15, "name": "Workers Comp", "icon": "shield-user", "accent": "violet" }
   ]
 }

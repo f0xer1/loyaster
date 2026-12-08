@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { type LineOfBusiness } from '@shared/models/line-of-business';
 import { PoliciesApi } from './policies-api';
 
 describe('PoliciesApi', () => {
@@ -10,19 +11,17 @@ describe('PoliciesApi', () => {
     });
     const api = TestBed.inject(PoliciesApi);
     const backend = TestBed.inject(HttpTestingController);
-    const received: (readonly string[])[] = [];
+    const lines: LineOfBusiness[] = [
+      { id: 1, name: 'Cyber Liability', icon: 'shield-check', accent: 'muted' },
+      { id: 2, name: 'Property', icon: 'property', accent: 'warning' },
+    ];
+    const received: (readonly LineOfBusiness[])[] = [];
 
-    api.linesOfBusiness$.subscribe((lines) => received.push(lines));
-    api.linesOfBusiness$.subscribe((lines) => received.push(lines));
-    backend.expectOne('/api/linesOfBusiness?_sort=name').flush([
-      { id: 1, name: 'Cyber Liability' },
-      { id: 2, name: 'Property' },
-    ]);
+    api.linesOfBusiness$.subscribe((value) => received.push(value));
+    api.linesOfBusiness$.subscribe((value) => received.push(value));
+    backend.expectOne('/api/linesOfBusiness?_sort=name').flush(lines);
 
-    expect(received).toEqual([
-      ['Cyber Liability', 'Property'],
-      ['Cyber Liability', 'Property'],
-    ]);
+    expect(received).toEqual([lines, lines]);
     backend.verify();
   });
 });

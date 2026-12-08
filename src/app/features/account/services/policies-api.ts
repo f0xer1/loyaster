@@ -12,12 +12,9 @@ export class PoliciesApi {
   readonly #http = inject(HttpClient);
   readonly #baseUrl = inject(API_BASE_URL);
 
-  readonly linesOfBusiness$: Observable<readonly string[]> = this.#http
+  readonly linesOfBusiness$: Observable<readonly LineOfBusiness[]> = this.#http
     .get<LineOfBusiness[]>(`${this.#baseUrl}/linesOfBusiness`, { params: { _sort: 'name' } })
-    .pipe(
-      map((lines) => lines.map((line) => line.name)),
-      shareReplay({ bufferSize: 1, refCount: false }),
-    );
+    .pipe(shareReplay({ bufferSize: 1, refCount: false }));
 
   list(accountId: number): Observable<Policy[]> {
     return this.#http.get<Policy[]>(`${this.#baseUrl}/policies`, {
