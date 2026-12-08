@@ -10,7 +10,8 @@ import { WorkQueueApi } from './work-queue-api';
 export interface QueueTabView {
   readonly id: WorkQueueTab;
   readonly label: string;
-  readonly count: number;
+  /** Null until the items have loaded, so the tabs do not show a misleading (0). */
+  readonly count: number | null;
 }
 
 const DEFAULT_TAB: WorkQueueTab = 'assigned';
@@ -46,9 +47,13 @@ export class WorkQueueStore {
   readonly #items = computed(() => dataOf(this.state()) ?? []);
 
   readonly tabs = computed<QueueTabView[]>(() => {
+    const loaded = dataOf(this.state()) !== undefined;
     const counts = new Map<WorkQueueTab, number>();
     for (const item of this.#items()) counts.set(item.queue, (counts.get(item.queue) ?? 0) + 1);
-    return WORK_QUEUE_TABS.map((tab) => ({ ...tab, count: counts.get(tab.id) ?? 0 }));
+    return WORK_QUEUE_TABS.map((tab) => ({
+      ...tab,
+      count: loaded ? (counts.get(tab.id) ?? 0) : null,
+    }));
   });
 
   /** The table state for the selected tab: same status, rows filtered. */

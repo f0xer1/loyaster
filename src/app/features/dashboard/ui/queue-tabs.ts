@@ -32,7 +32,10 @@ import { type QueueTabView } from '../data-access/work-queue-store';
         "
         (click)="selectedChange.emit(tab.id)"
       >
-        {{ tab.label }} ({{ tab.count }})
+        {{ tab.label }}
+        @if (tab.count !== null) {
+          ({{ tab.count }})
+        }
       </button>
     }
   `,
