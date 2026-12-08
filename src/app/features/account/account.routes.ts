@@ -1,13 +1,14 @@
 import { type Routes } from '@angular/router';
 import { AccountPage } from './account-page';
 import { accountResolver, accountTitleResolver } from './data-access/account-resolver';
+import { AccountDetailStore } from './data-access/account-detail-store';
 import { PoliciesStore } from './data-access/policies-store';
 
 export default [
   {
     path: ':id',
     resolve: { account: accountResolver },
-    providers: [PoliciesStore],
+    providers: [AccountDetailStore, PoliciesStore],
     title: accountTitleResolver,
     component: AccountPage,
   },
