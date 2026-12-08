@@ -16,8 +16,10 @@ import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastService } from '@core/toast/toast-service';
+import { type ApiError, isApiError } from '@shared/models/api-error';
 import { LINES_OF_BUSINESS, POLICY_STATUSES, type Policy } from '@shared/models/policy';
 import { Button, FormField, Icon, IconButton, InputDirective } from '@shared/ui';
+import { PoliciesApi } from '../data-access/policies-api';
 import { PoliciesStore } from '../data-access/policies-store';
 import {
   createPolicyForm,
@@ -27,6 +29,7 @@ import {
   type PolicyFormControls,
   toDraft,
 } from './policy-form-model';
+import { uniquePolicyNoValidator } from './unique-policy-no-validator';
 
 type FieldName = keyof PolicyFormControls;
 
@@ -69,6 +72,8 @@ export class PolicyFormDialog {
     initialValue: this.form.status,
   });
   protected readonly submitted = signal(false);
+  /** Reason the last save failed, shown above the buttons; the form keeps its values. */
+  protected readonly saveError = signal<string | null>(null);
   protected readonly saving = this.#store.saving;
   protected readonly editing = computed(() => this.policyId() !== undefined);
   protected readonly title = computed(() => (this.editing() ? 'Edit policy' : 'Add policy'));
@@ -79,6 +84,14 @@ export class PolicyFormDialog {
   protected readonly labels = FIELD_LABELS;
 
   constructor() {
+    const api = inject(PoliciesApi);
+    this.form.controls.policyNo.addAsyncValidators(
+      uniquePolicyNoValidator(
+        (policyNo, excludeId) => api.isPolicyNoUnique(policyNo, excludeId),
+        () => this.#policy?.id,
+      ),
+    );
+
     // Opens once the policies are loaded (a reload of the edit URL starts empty).
     effect(() => {
       const state = this.#store.state();
@@ -111,13 +124,29 @@ export class PolicyFormDialog {
       return;
     }
     const accountId = Number(this.#route.parent?.snapshot.paramMap.get('id'));
+    this.saveError.set(null);
     this.#store
       .save(toDraft(this.form, accountId), this.#policy?.id)
       .pipe(takeUntilDestroyed(this.#destroyRef))
       .subscribe({
         next: () => this.#ref?.close(),
-        error: () => undefined,
+        error: (error: unknown) => {
+          this.#showSaveError(isApiError(error) ? error : undefined);
+        },
       });
+  }
+
+  #showSaveError(error: ApiError | undefined): void {
+    if (error?.code === 'POLICY_NO_TAKEN') {
+      // Someone took the number between the check and the save.
+      this.form.controls.policyNo.setErrors({ notUnique: true });
+      this.saveError.set('This policy number was taken in the meantime. Choose another one.');
+      this.#focusFirstInvalid();
+      return;
+    }
+    this.saveError.set(
+      `${error?.message ?? 'The policy could not be saved.'} Your changes were rolled back; the form still has them.`,
+    );
   }
 
   protected cancel(): void {

@@ -163,12 +163,23 @@
       </fieldset>
     </div>
 
+    @if (saveError(); as message) {
+      <p
+        role="alert"
+        class="mx-5 mb-1 flex items-start gap-2 rounded-sm border border-danger-fg/40 bg-danger-soft px-3 py-2 text-danger-fg"
+      >
+        <ui-icon name="alert" class="mt-0.5" />
+        {{ message }}
+      </p>
+    }
     <footer class="flex justify-end gap-2 border-t border-line px-5 py-4">
       <button type="button" uiButton variant="ghost" (click)="cancel()">Cancel</button>
       <button
         type="submit"
         uiButton
-        [disabled]="formStatus === 'PENDING' || saving()"
+        [disabled]="
+          formStatus === 'PENDING' || saving() || (formStatus === 'INVALID' && submitted())
+        "
         [attr.aria-busy]="saving()"
       >
         {{ saving() ? 'Saving…' : editing() ? 'Save changes' : 'Add policy' }}
