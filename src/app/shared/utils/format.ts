@@ -37,3 +37,13 @@ const DATE = new Intl.DateTimeFormat('en-US', {
 export function formatDate(value: string | null, empty = '—'): string {
   return value === null ? empty : DATE.format(new Date(value));
 }
+
+const FILE_SIZE = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+
+/** 412 KB, 8.2 MB: binary units, as file managers show them. */
+export function formatFileSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  const kb = bytes / 1024;
+  if (kb < 1024) return `${FILE_SIZE.format(Math.round(kb))} KB`;
+  return `${FILE_SIZE.format(kb / 1024)} MB`;
+}

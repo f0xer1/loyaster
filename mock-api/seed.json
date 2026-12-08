@@ -4589,8 +4589,22 @@
       "sender": "Michael Roberts",
       "sentAt": "2025-04-05T14:20:00Z",
       "state": "new",
-      "attachments": 3,
-      "body": "Hello Arthur, I'm reaching out regarding the upcoming auto policy renewal for Real Estate Group, LLC. The current policy expires on 6/30/2024. Would you like to review coverage options before proceeding with the renewal? I've attached the current policy details and premium breakdown for your reference."
+      "attachments": [
+        {
+          "name": "Auto_Policy_2024.pdf",
+          "size": 421888
+        },
+        {
+          "name": "Premium_Breakdown.xlsx",
+          "size": 88064
+        },
+        {
+          "name": "Vehicle_Schedule.pdf",
+          "size": 161792
+        }
+      ],
+      "body": "Hello Arthur, I'm reaching out regarding the upcoming auto policy renewal for Real Estate Group, LLC. The current policy expires on 6/30/2024. Would you like to review coverage options before proceeding with the renewal? I've attached the current policy details and premium breakdown for your reference.",
+      "replies": []
     },
     {
       "id": 2,
@@ -4599,8 +4613,22 @@
       "sender": "Sarah Chen",
       "sentAt": "2025-04-05T09:05:00Z",
       "state": "new",
-      "attachments": 3,
-      "body": "Hi Arthur, Real Estate Group has expressed interest in adding workers compensation coverage to their insurance portfolio. I've completed the initial risk assessment based on their payroll data and prior claims history."
+      "attachments": [
+        {
+          "name": "Payroll_Summary_2024.xlsx",
+          "size": 73728
+        },
+        {
+          "name": "Loss_Runs_5yr.pdf",
+          "size": 1153434
+        },
+        {
+          "name": "Risk_Assessment.pdf",
+          "size": 302080
+        }
+      ],
+      "body": "Hi Arthur, Real Estate Group has expressed interest in adding workers compensation coverage to their insurance portfolio. I've completed the initial risk assessment based on their payroll data and prior claims history.",
+      "replies": []
     },
     {
       "id": 3,
@@ -4609,8 +4637,16 @@
       "sender": "Joshua Dunmire",
       "sentAt": "2025-03-25T16:40:00Z",
       "state": "responded",
-      "attachments": 0,
-      "body": "Arthur, attached please find our submission for the above mentioned applicant. We have included loss runs for the past five years and the completed application."
+      "attachments": [],
+      "body": "Arthur, attached please find our submission for the above mentioned applicant. We have included loss runs for the past five years and the completed application.",
+      "replies": [
+        {
+          "id": 1,
+          "author": "Arthur Reed",
+          "body": "Thanks, Joshua. Loss runs received; I will come back with terms by Friday.",
+          "sentAt": "2025-03-26T09:30:00Z"
+        }
+      ]
     },
     {
       "id": 4,
@@ -4619,8 +4655,30 @@
       "sender": "Isabel Kreller",
       "sentAt": "2025-02-28T11:15:00Z",
       "state": "read",
-      "attachments": 5,
-      "body": "Hello Arthur, I am pleased to present you with a submission on this client's upcoming renewal. Please find the schedule of values and supporting documents attached."
+      "attachments": [
+        {
+          "name": "Schedule_of_Values.xlsx",
+          "size": 120832
+        },
+        {
+          "name": "ACORD_125.pdf",
+          "size": 245760
+        },
+        {
+          "name": "ACORD_140.pdf",
+          "size": 198656
+        },
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964608
+        },
+        {
+          "name": "Building_Photos.zip",
+          "size": 8598323
+        }
+      ],
+      "body": "Hello Arthur, I am pleased to present you with a submission on this client's upcoming renewal. Please find the schedule of values and supporting documents attached.",
+      "replies": []
     },
     {
       "id": 5,
@@ -4629,8 +4687,18 @@
       "sender": "Priya Nair",
       "sentAt": "2025-04-02T10:00:00Z",
       "state": "new",
-      "attachments": 2,
-      "body": "Hi Arthur, please find the proposed renewal terms for NAMEX. The board has asked for an option with a higher Side A limit."
+      "attachments": [
+        {
+          "name": "NAMEX_DO_Terms.pdf",
+          "size": 356352
+        },
+        {
+          "name": "Side_A_Options.pdf",
+          "size": 143360
+        }
+      ],
+      "body": "Hi Arthur, please find the proposed renewal terms for NAMEX. The board has asked for an option with a higher Side A limit.",
+      "replies": []
     }
   ]
 }

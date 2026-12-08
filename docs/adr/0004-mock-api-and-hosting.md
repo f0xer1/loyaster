@@ -24,6 +24,7 @@ Custom behaviour:
 - Responses are delayed by 300–600 ms, so loading states are visible.
 - `GET /policies/check-unique` checks policy numbers.
 - A policy number starting with `FAIL-` makes `POST` / `PATCH` return 500, to demo the rollback.
+- `POST /messages/:id/replies` appends a reply and marks the message as responded in one request. A reply starting with `FAIL-` returns 500, to demo the error path.
 - `GET /work-queue/counts` returns the tab counters.
 
 ## Consequences

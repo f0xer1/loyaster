@@ -3,7 +3,8 @@
 // json-server provides CRUD, filtering (?field=value), full-text search (?q=),
 // sorting (?_sort=&_order=) and paging (?_page=&_limit=, X-Total-Count header).
 // This file adds what json-server lacks: a mock auth check, artificial latency,
-// a uniqueness endpoint for the policy form and a way to force a server error.
+// a uniqueness endpoint for the policy form, replies to messages and a way to
+// force a server error.
 //
 // The database lives in memory and starts from a deep copy of the seed on every
 // process start, so nothing is written to disk.
@@ -13,6 +14,7 @@ const jsonServer = require('json-server');
 const DEFAULT_DELAY_MS = [300, 600];
 const TOKEN_PATTERN = /^Bearer mock-(underwriter|viewer)$/;
 const FAILURE_PREFIX = 'FAIL-';
+const MAX_REPLY_LENGTH = 2000;
 
 function createServer(seed, { delayMs = DEFAULT_DELAY_MS } = {}) {
   const router = jsonServer.router(structuredClone(seed));
@@ -38,6 +40,8 @@ function createServer(seed, { delayMs = DEFAULT_DELAY_MS } = {}) {
     const excludeId = Number(req.query.excludeId);
     res.json({ policyNo, unique: !isPolicyNoTaken(db, policyNo, excludeId) });
   });
+
+  api.post('/messages/:id/replies', replyToMessage(db));
 
   api.post('/policies', validatePolicy(db));
   api.patch('/policies/:id', validatePolicy(db));
@@ -91,6 +95,42 @@ function validatePolicy(db) {
       return;
     }
     next();
+  };
+}
+
+// Adds a reply to the thread and marks the message as responded, in one request,
+// so the client replaces the whole message with the answer. A reply that starts
+// with "FAIL-" returns 500, to demo the error path of the reply form.
+function replyToMessage(db) {
+  return (req, res) => {
+    const id = Number(req.params.id);
+    const message = db.get('messages').find({ id });
+    if (!message.value()) {
+      res.status(404).json({ code: 'NOT_FOUND', message: 'Message not found.' });
+      return;
+    }
+    const body = String(req.body?.body ?? '').trim();
+    if (!body || body.length > MAX_REPLY_LENGTH) {
+      res.status(422).json({
+        code: 'INVALID_REPLY',
+        message: `A reply needs 1 to ${MAX_REPLY_LENGTH} characters.`,
+      });
+      return;
+    }
+    if (body.toUpperCase().startsWith(FAILURE_PREFIX)) {
+      res.status(500).json({ code: 'SIMULATED_FAILURE', message: 'Simulated server failure.' });
+      return;
+    }
+    const replies = message.value().replies ?? [];
+    const reply = {
+      id: replies.reduce((max, item) => Math.max(max, item.id), 0) + 1,
+      author: db.get('me.name').value(),
+      body,
+      sentAt: new Date().toISOString(),
+    };
+    res
+      .status(201)
+      .json(message.assign({ state: 'responded', replies: [...replies, reply] }).write());
   };
 }
 

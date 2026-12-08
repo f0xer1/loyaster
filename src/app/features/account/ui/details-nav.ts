@@ -4,11 +4,11 @@ import { Icon } from '@shared/ui';
 export interface DetailsSection {
   readonly id: string;
   readonly label: string;
-  readonly count: number;
-  readonly items: readonly { readonly id: string; readonly label: string }[];
+  /** Null while the items load. The count shown is the number of items. */
+  readonly items: readonly { readonly id: string; readonly label: string }[] | null;
 }
 
-/** Accordion of detail sections; only "Winnability" has content in this demo. */
+/** Accordion of detail sections. Selecting an item emits its id; the page decides where to go. */
 @Component({
   selector: 'app-details-nav',
   imports: [Icon],
@@ -30,13 +30,17 @@ export interface DetailsSection {
                 class="grid h-6 min-w-6 place-items-center rounded-sm bg-surface-raised px-1"
                 [class.border]="open"
               >
-                {{ section.count }}
+                @if (section.items; as items) {
+                  {{ items.length }}
+                } @else {
+                  <span class="sr-only">loading</span><span aria-hidden="true">…</span>
+                }
               </span>
               <ui-icon name="chevron-down" [size]="14" [class.rotate-180]="open" />
             </span>
           </button>
           <ul [id]="'details-' + section.id" [hidden]="!open" class="px-4 pb-3">
-            @for (item of section.items; track item.id) {
+            @for (item of section.items ?? []; track item.id) {
               <li>
                 <button
                   type="button"
@@ -49,7 +53,9 @@ export interface DetailsSection {
                 </button>
               </li>
             } @empty {
-              <li class="px-3 py-2 text-fg-muted">Not part of this demo.</li>
+              <li class="px-3 py-2 text-fg-muted">
+                {{ section.items ? 'Nothing here yet.' : 'Loading…' }}
+              </li>
             }
           </ul>
         </div>
