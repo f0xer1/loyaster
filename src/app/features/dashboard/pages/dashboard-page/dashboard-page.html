@@ -56,16 +56,18 @@
       (retry)="accounts.reload()"
       (resetFilters)="accounts.resetFilters()"
     />
-    <ui-paginator
-      class="pt-4"
-      label="Accounts pagination"
-      [page]="accounts.query().page"
-      [pageCount]="accounts.pageCount()"
-      [range]="accounts.rangeLabel()"
-      [size]="accounts.query().size"
-      [sizes]="pageSizes"
-      (pageChange)="accounts.patchQuery({ page: $event })"
-      (sizeChange)="accounts.patchQuery({ size: $event })"
-    />
+    @if (accounts.state().status !== 'error') {
+      <ui-paginator
+        class="pt-4"
+        label="Accounts pagination"
+        [page]="accounts.query().page"
+        [pageCount]="accounts.pageCount()"
+        [range]="accounts.rangeLabel()"
+        [size]="accounts.query().size"
+        [sizes]="pageSizes"
+        (pageChange)="accounts.patchQuery({ page: $event })"
+        (sizeChange)="accounts.patchQuery({ size: $event })"
+      />
+    }
   </ui-card>
 </div>
