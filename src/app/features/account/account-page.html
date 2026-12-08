@@ -1,0 +1,14 @@
+<app-breadcrumb [crumbs]="crumbs()" class="mb-5 block" />
+
+<div class="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,44rem)]">
+  <app-account-header [account]="account()" />
+  <app-attention-card [items]="account().attention" (itemAction)="notInDemo($event.action)" />
+</div>
+
+<ui-page-section heading="Performance Metrics">
+  <app-metric-cards
+    [account]="account()"
+    [exposure]="policies.exposure()"
+    (seeFactors)="scrollTo('winnability')"
+  />
+</ui-page-section>
