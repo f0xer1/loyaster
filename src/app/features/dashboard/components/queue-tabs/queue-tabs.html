@@ -1,0 +1,25 @@
+@for (tab of tabs(); track tab.id) {
+  <button
+    #tabButton
+    type="button"
+    role="tab"
+    [id]="tabId(tab.id)"
+    [attr.aria-selected]="tab.id === selected()"
+    [attr.aria-controls]="panelId()"
+    [tabIndex]="tab.id === selected() ? 0 : -1"
+    class="h-7 rounded-full px-3 text-xs font-medium transition-colors"
+    [class]="
+      tab.id === selected()
+        ? 'bg-primary-solid text-on-primary'
+        : 'bg-surface-sunken text-fg hover:bg-row-hover'
+    "
+    (click)="selectedChange.emit(tab.id)"
+  >
+    {{ tab.label }}
+    @if (tab.count !== null) {
+      ({{ tab.count }})
+    } @else {
+      <span aria-hidden="true" class="ghost inline-block h-3 w-5 align-middle"></span>
+    }
+  </button>
+}

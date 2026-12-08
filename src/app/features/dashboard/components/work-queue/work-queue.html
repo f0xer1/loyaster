@@ -1,0 +1,22 @@
+<app-queue-tabs
+  #tabList
+  label="Work queue views"
+  panelId="work-queue-panel"
+  [tabs]="tabs()"
+  [selected]="selected()"
+  (selectedChange)="selectedChange.emit($event)"
+/>
+<div
+  id="work-queue-panel"
+  class="min-w-0 xl:flex xl:flex-col"
+  role="tabpanel"
+  tabindex="0"
+  [attr.aria-labelledby]="tabList.tabId(selected())"
+>
+  <app-work-queue-table
+    [state]="state()"
+    [currentUser]="currentUser()"
+    [caption]="caption()"
+    (retry)="retry.emit()"
+  />
+</div>

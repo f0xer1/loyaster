@@ -1,4 +1,3 @@
-// Local entry point: `npm run start:api`.
 const { createServer } = require('./create-server');
 const seed = require('./seed.json');
 

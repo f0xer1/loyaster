@@ -53,7 +53,7 @@ npm start           # app on http://localhost:4200; /api is proxied to port 3001
 ### Things to try
 
 - **Role.** Open the avatar menu in the top right and switch between **Underwriter** and **Viewer**. A viewer sees no "Add policy", "Edit" or "Apply" buttons. Opening `/accounts/103/policies/new` directly as a viewer redirects with a message, and the API returns 403 for a viewer's writes.
-- **URL state.** Filter, sort, page or switch the work queue tab, then reload or copy the link.
+- **URL state.** Filter, sort, page or switch the work queue tab, then reload or copy the link. On an account, the search, Filter and Group of Policies and Communication work the same way.
 - **Back to the list.** Filter "My accounts", open an account, then press **Accounts** in the nav or the breadcrumb: you land on "My accounts" with the same filters. Back returns to the scroll position you left.
 - **Rollback.** Add a policy whose number starts with `FAIL-`, for example `FAIL-0001`. The row appears at once, the API returns 500, and the row is removed. The dialog stays open with the values still filled in.
 - **Async validation.** Type `17030212` as a policy number: it is already taken.
@@ -83,22 +83,24 @@ Every store has the same shape:
 
 Derived values are always `computed`, never stored. This covers the table range label, the policies `TOTAL` row with premium-weighted rate change and loss ratio (over the rows the Policies search and filters leave), the exposure chart and the work queue counters.
 
-**The URL is the only source of truth for the dashboard tables** ([ADR 0003](docs/adr/0003-url-as-source-of-truth.md)):
+**The URL is the only source of truth for every list's search, filters, sorting, grouping and page** ([ADR 0003](docs/adr/0003-url-as-source-of-truth.md)):
 
 - Components call `store.patchQuery()`, which only navigates.
 - The store only reads `queryParamMap` through a pure `parseAccountsQuery`.
 - Defaults are not written to the URL.
+- On the account page, `queryState(name, codec)` (`core/navigation/query-state.ts`) gives one query param as a signal. Its setter only navigates. The pure codecs in `shared/utils/query-codec.ts` drop unknown values. The params are prefixed (`policyQ`, `policyFilter`, `policyGroup`, `messageQ`, `messageFilter`, `messageGroup`) so the two panels do not clash. Opening and closing the policy dialog keeps them.
+- Search writes to the URL after a 300 ms debounce, with `replaceUrl`, so typing does not fill the history.
 
-For example: `/dashboard?tab=pending&status=Active&sort=premium&order=desc&page=2`.
+For example: `/dashboard?tab=pending&status=Active&sort=premium&order=desc&page=2` or `/accounts/103?policyGroup=line&messageFilter=new`.
 
 ## Navigation and scrolling
 
 - **Sticky header.** The header is `position: sticky` only where it leaves enough of the screen: at least 768 × 640 CSS px (a `sticky-header` Tailwind variant). On phones, in short windows and at 200 % zoom it scrolls away with the page (WCAG 1.4.10 Reflow).
 - **One offset.** `StickyHeader` measures the header with a `ResizeObserver` and publishes `--app-header-height`. The root's `scroll-padding-top` uses it, which keeps focused elements out from under the header (WCAG 2.4.11), and `ViewportScroller` reads the same value as its anchor offset. Where the header is not sticky the value is 0.
 - **Router scrolling** (`withInMemoryScrolling`): a new page starts at the top, Back and Forward restore the position, a fragment scrolls to its element and moves focus to it. Navigations that only change state on the same page (filters, sort, paging, work queue tab, opening and closing the policy dialog) pass `scroll: 'manual'`, so the page does not jump.
-- **Late data.** The router scrolls once, right after render, while tables are still skeletons. `ScrollKeeper` re-applies the same target each time the page changes size, until the user scrolls, types or clicks, or for 5 seconds. Without it, Back to the dashboard stopped short and `/dashboard#my-accounts` landed above the section.
-- **Accounts.** There is no separate list page: "Accounts" and the breadcrumb point to `/dashboard#my-accounts`, and a bare `/accounts` redirects there with its query. `QueryMemory` remembers the last query of each page, so these links return to the dashboard with the filters, sort and page it was left with. Clicking the item again while already there scrolls again.
-- **Motion.** On the same page the router's scroll glides: "Accounts" on the dashboard to "My accounts", "Dashboard" back to the top. `ScrollMotion` sets `data-smooth-scroll` on the root, which turns on `scroll-behavior: smooth` unless the user prefers reduced motion. A new page and Back still jump, since the page is still loading or the position is restored. On the same page `ScrollKeeper` stays out, so it cannot cut the animation.
+- **Late data.** The router scrolls once, right after render, while tables are still skeletons. `ScrollKeeper` re-applies the same target each time the page changes size, until the user scrolls, types or clicks, or for 5 seconds. Without it, Back to the dashboard stopped short and "Accounts" from an account page landed above the section.
+- **Accounts.** There is no separate list page: "Accounts" and the breadcrumb open `/dashboard` and scroll to "My accounts" with `element.scrollIntoView()`, and a bare `/accounts` redirects there with its query. The target travels in navigation state (`toSection()`), not as a `#fragment`, so the URL stays clean: a reload or a shared link opens the dashboard at the top, and Back and Forward restore their own position. `QueryMemory` remembers the last query of each page, so these links return to the dashboard with the filters, sort and page it was left with. Clicking the item again while already there scrolls again.
+- **Motion.** On the same page the scroll glides: "Accounts" on the dashboard to "My accounts", "Dashboard" back to the top. `ScrollMotion` sets `data-smooth-scroll` on the root, which turns on `scroll-behavior: smooth` unless the user prefers reduced motion. A new page and Back still jump, since the page is still loading or the position is restored. On the same page `ScrollKeeper` stays out, so it cannot cut the animation.
 - **Skip link.** "Skip to main content" moves focus to `<main>` without adding `#main` to the URL, which would be a router navigation.
 
 ## Data fetching, caching and errors
@@ -127,23 +129,26 @@ Full table: [ADR 0006](docs/adr/0006-data-fetching-and-caching.md).
   - The resolver sends an unknown account (`/accounts/999`) back to the dashboard with a toast.
 - **Auth.** `authInterceptor` adds `Authorization: Bearer mock-<role>` to every `/api` request.
 - **Subscriptions.** Components use `toSignal`. Long-lived manual subscriptions use `takeUntilDestroyed()`; one-shot HTTP calls (reply, apply recommendation) complete on their own.
-- **No data in components.** Everything shown as content comes from the API: accounts, policies, work queue, goals, news, messages, risks, documents and metric history. The fixed lists in the code are vocabulary, not data: domain unions in `shared/models` (lines of business, statuses, roles) that type the API and the form, and UI options (columns, filters, groupings, quick action labels).
+- **No data in components.** Everything shown as content comes from the API: accounts, policies, work queue, goals, news, messages, risks, documents, metric history and the lines of business in the policy form (`GET /api/linesOfBusiness`, cached with `shareReplay`). The fixed lists in the code are vocabulary, not data: domain unions in `shared/models` (statuses, appetites, lifecycle steps, roles) that type the API and validate URL params, and UI options (columns, filters, groupings, quick action labels).
 
 ## AI tools
 
-> _Author: replace this section with your own words before submitting._
+I built this project with AI as the main tool, and I led the work myself.
 
-- **Planning.** Claude (claude.ai) helped analyse the brief and mockups and write the design documents: requirements, architecture, ADRs, low-level design and the task plan. Every decision in them was reviewed and chosen by me.
-- **Implementation.** Claude Code generated most of the code from that plan, one task and one commit at a time. I reviewed each diff before the next task.
-- **Verification.** Claude Code drove a browser through Playwright to check layouts at several widths, keyboard flows and error states.
-- **Reviewed by hand:**
-  - the RxJS pipelines in the stores;
-  - the interceptor order;
-  - the URL state flow;
-  - the cache invalidation;
-  - the optimistic save and rollback (run by hand with `FAIL-0001`);
-  - the form validation messages.
-- **Not AI-generated:** the seed data and the choice of trade-offs.
+- **Planning.** I analysed the brief and mockups with Claude and turned them into an
+  architecture and a task plan. The key decisions are mine: Signals over NgRx,
+  route-scoped stores, URL as the state for lists, json-server with custom endpoints.
+- **Delegation.** Claude Code took one task at a time from my plan, under fixed rules:
+  standalone components, strict types, no data in components, module boundaries.
+- **Review and fixes.** I read every diff. I rejected or reworked changes that broke the
+  architecture or missed edge cases, and refined the structure as the project grew.
+- **Pipelines.** I set up a plan → implement → lint/test → review → browser check loop,
+  and a CI workflow that runs format, lint, tests, build and e2e on every PR.
+- **Verification.** Playwright, driven by Claude Code, checked layouts at 768–1920 px,
+  keyboard flows and error states. I checked the RxJS flows, the optimistic save and
+  rollback, and the forms by hand.
+
+AI wrote most of the code. I decided what to build and how, and I own the result.
 
 ## Status
 
@@ -153,7 +158,7 @@ Full table: [ADR 0006](docs/adr/0006-data-fetching-and-caching.md).
   - work queue with tabs (roving tabindex, URL state);
   - portfolio goals, quick actions, market intelligence;
   - "My accounts" with server-side search, status / appetite filters, sort on eleven columns (headers or the Sort menu), paging and page size, all in the URL. Group arranges the rows of the page by status, line or appetite (`group` in the URL, no new request). "+ New" is a stub like the quick actions.
-- [x] **Navigation**: the header (greeting and main nav) stays pinned while the page scrolls, on screens at least 768 px wide and 640 px tall. "Accounts" leads to "My accounts" on the dashboard (`/dashboard#my-accounts`) from any page, and is the current item on account pages. See [Navigation and scrolling](#navigation-and-scrolling).
+- [x] **Navigation**: the header (greeting and main nav) stays pinned while the page scrolls, on screens at least 768 px wide and 640 px tall. "Accounts" leads to "My accounts" on the dashboard from any page, and is the current item on account pages. See [Navigation and scrolling](#navigation-and-scrolling).
 - [x] **Account page:**
   - resolver with a cached detail request;
   - header and "Needs attention";
@@ -177,7 +182,7 @@ Full table: [ADR 0006](docs/adr/0006-data-fetching-and-caching.md).
   - AA contrast for text and badges;
   - the whole e2e scenario works with the keyboard alone.
 - [x] **Responsive** at 1440, 1280, 1024 and 768 px with no page-level horizontal scroll. Wide tables scroll inside their cards, and the first column of "My accounts" is sticky.
-- [x] **Tests:** 51 unit and component tests (Vitest), two Playwright scenarios: the happy path and returning to "My accounts" with the same filters.
+- [x] **Tests:** 58 unit and component tests (Vitest), two Playwright scenarios: the happy path and returning to "My accounts" with the same filters.
 - [x] **CI** on every pull request; **lazy-loaded** features; **module boundaries** checked by ESLint.
 - [x] **Performance:** about 98 kB initial transfer. The user menu (it brings the CDK overlay) loads after the first paint, the communication list when it scrolls into view.
 
@@ -212,7 +217,6 @@ Full table: [ADR 0006](docs/adr/0006-data-fetching-and-caching.md).
 | "Admin" repeated five times in the navigation                                       | Once                                                                                  |                                                   |
 | Work queue tab says "(12)" but shows 6 rows                                         | 12 seeded items; the table scrolls with a sticky header                               | Counters match the data                           |
 | Originator "Me" with initials "MK"                                                  | "Me" uses the current user's initials                                                 |                                                   |
-| A "Policies" heading on both the cards strip and the table                          | The strip is titled "Policy summary"                                                  | Two identical headings confuse screen readers     |
 | Some messages mention real-estate or auto policies on a marine account              | Left as is                                                                            | It is seed data, not logic                        |
 
 ## Trade-offs
@@ -235,15 +239,17 @@ src/app/
     models/        API and view types
     utils/         pure functions and RxJS operators
     pipes/         money, percent, date
-    ui/            presentational kit (button, badge, card, table parts, paginator, ...)
+    ui/            presentational kit: components, directives (button, menu, input, row link), barrel
   shell/           sticky header, top bar, navigation, user menu, toast outlet, 404
   features/
-    dashboard/     data-access/ (API, stores, URL query) + ui/ + page + routes
-    account/       data-access/ (API, stores, resolver, maths) + ui/ + policy-form/ + page + routes
+    dashboard/     pages/, components/, services/, store/, utils/, constants/ + routes
+    account/       pages/, dialogs/, components/, services/, store/, resolvers/, forms/, utils/ + routes
 mock-api/          json-server app factory, seed data, local runner
 api/               the same factory as a Vercel function
 e2e/               Playwright scenarios
 docs/adr/          architecture decision records
 ```
+
+Each component has its own folder with `name.ts` (class only), `name.html` and `name.spec.ts`; its constants and types sit next to it in `name.constants.ts` and `name.model.ts` ([ADR 0010](docs/adr/0010-feature-folder-structure.md)).
 
 Module boundaries are enforced by ESLint: see [ADR 0009](docs/adr/0009-module-boundaries.md). All decisions are listed in [docs/adr](docs/adr/README.md).

@@ -1,0 +1,68 @@
+<button
+  type="button"
+  uiButton
+  variant="outline"
+  size="sm"
+  [cdkMenuTriggerFor]="menu"
+  [attr.aria-label]="triggerLabel()"
+>
+  <ui-icon [name]="icon()" [size]="14" />
+  {{ label() }}
+  @if (multiple() && selected().length) {
+    <span
+      aria-hidden="true"
+      class="grid size-4 place-items-center rounded-full bg-primary-solid text-2xs text-on-primary"
+    >
+      {{ selected().length }}
+    </span>
+  } @else if (!multiple() && selectedLabel(); as text) {
+    <span aria-hidden="true" class="text-fg-secondary">· {{ text }}</span>
+  }
+</button>
+<ng-template #menu>
+  <div uiMenu>
+    @for (group of groups(); track group.label) {
+      <div cdkMenuGroup role="group" [attr.aria-label]="group.label">
+        @if (groups().length > 1) {
+          <p
+            aria-hidden="true"
+            class="px-3 pt-2 pb-1 text-2xs font-semibold tracking-wide text-fg-muted uppercase"
+          >
+            {{ group.label }}
+          </p>
+        }
+        @for (choice of group.choices; track choice.value) {
+          @let checked = selected().includes(choice.value);
+          @if (multiple()) {
+            <button
+              type="button"
+              uiMenuItemCheckbox
+              [checked]="checked"
+              (triggered)="toggle(choice.value)"
+            >
+              <ui-icon name="check" [size]="14" [class.invisible]="!checked" />
+              {{ choice.label }}
+            </button>
+          } @else {
+            <button
+              type="button"
+              uiMenuItemRadio
+              [checked]="checked"
+              (triggered)="choose(group, choice.value)"
+            >
+              <span
+                aria-hidden="true"
+                class="grid size-3.5 place-items-center rounded-full border border-fg-muted"
+              >
+                @if (checked) {
+                  <span class="size-1.5 rounded-full bg-link"></span>
+                }
+              </span>
+              {{ choice.label }}
+            </button>
+          }
+        }
+      </div>
+    }
+  </div>
+</ng-template>

@@ -1,10 +1,8 @@
 import { type WinnabilityLevel } from '@shared/models/account';
 import { type Tone } from '@shared/models/tone';
 
-/** Loss ratio bands used across the app: under 35 % is good, over 60 % is bad. */
 export const LOSS_RATIO_THRESHOLDS = { warning: 35, danger: 60 } as const;
 
-/** Tone of a loss ratio in percent; null when there is no loss history. */
 export function lossRatioTone(lossRatio: number | null): Tone | null {
   if (lossRatio === null) return null;
   if (lossRatio > LOSS_RATIO_THRESHOLDS.danger) return 'danger';
@@ -19,7 +17,6 @@ const WINNABILITY: Record<WinnabilityLevel, { readonly rank: number; readonly to
   'Very Strong': { rank: 4, tone: 'success' },
 };
 
-/** Position on the 1–4 scale and colour of a winnability level. */
 export function winnabilityScale(level: WinnabilityLevel): {
   readonly rank: number;
   readonly tone: Tone;

@@ -1,6 +1,7 @@
 import { inject } from '@angular/core';
-import { Router, type Routes } from '@angular/router';
-import { NotFoundPage } from './shell/not-found-page';
+import { type ActivatedRouteSnapshot, RedirectCommand, Router, type Routes } from '@angular/router';
+import { toSection } from '@core/navigation/section-link';
+import { NotFoundPage } from './shell/not-found-page/not-found-page';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
@@ -10,11 +11,16 @@ export const routes: Routes = [
     loadChildren: () => import('@features/dashboard/dashboard.routes'),
   },
   {
-    // The accounts list is "My accounts" on the dashboard; a bare /accounts goes there.
     path: 'accounts',
     pathMatch: 'full',
-    redirectTo: ({ queryParams }) =>
-      inject(Router).createUrlTree(['/dashboard'], { queryParams, fragment: 'my-accounts' }),
+    children: [],
+    canActivate: [
+      ({ queryParams }: ActivatedRouteSnapshot) =>
+        new RedirectCommand(
+          inject(Router).createUrlTree(['/dashboard'], { queryParams }),
+          toSection('my-accounts'),
+        ),
+    ],
   },
   {
     path: 'accounts',

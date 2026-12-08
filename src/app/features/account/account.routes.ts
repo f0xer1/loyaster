@@ -1,10 +1,10 @@
 import { type Routes } from '@angular/router';
 import { roleGuard } from '@core/auth/role-guard';
-import { AccountPage } from './account-page';
-import { accountResolver, accountTitleResolver } from './data-access/account-resolver';
-import { AccountDetailStore } from './data-access/account-detail-store';
-import { PoliciesStore } from './data-access/policies-store';
-import { PolicyFormDialog } from './policy-form/policy-form-dialog';
+import { AccountPage } from './pages/account-page/account-page';
+import { accountResolver, accountTitleResolver } from './resolvers/account-resolver';
+import { AccountDetailStore } from './store/account-detail-store';
+import { PoliciesStore } from './store/policies-store';
+import { PolicyFormDialog } from './dialogs/policy-form-dialog/policy-form-dialog';
 
 const canWritePolicies = roleGuard('policy:write', 'Viewers cannot edit policies.');
 

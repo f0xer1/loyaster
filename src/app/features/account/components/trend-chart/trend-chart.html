@@ -1,0 +1,23 @@
+<svg
+  role="img"
+  [attr.aria-label]="description()"
+  [attr.viewBox]="'0 0 ' + width + ' ' + height"
+  preserveAspectRatio="none"
+  class="w-full"
+  [class]="tall() ? 'h-40' : 'h-12'"
+>
+  <polyline
+    [attr.points]="polyline()"
+    fill="none"
+    class="stroke-primary"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    vector-effect="non-scaling-stroke"
+  />
+</svg>
+<p aria-hidden="true" class="mt-1 flex justify-between text-xs text-fg-muted">
+  @for (label of labels(); track $index) {
+    <span>{{ label }}</span>
+  }
+</p>

@@ -22,6 +22,8 @@ Option 1.
 
 Parameters: `tab`, `q`, `status`, `appetite`, `sort`, `order`, `page`, `size`. For example, `/dashboard?tab=pending&status=Active&sort=premium&order=desc&page=2`.
 
+The account page follows the same rule for its client-side lists. `queryState(name, codec)` turns one query param into a signal whose setter only navigates. The pure codecs (`textParam`, `listParam`, `choiceParam`) drop unknown values and write defaults as `null`. Parameters: `policyQ`, `policyFilter`, `policyGroup`, `messageQ`, `messageFilter`, `messageGroup`. Opening and closing the policy dialog preserves them.
+
 ## Consequences
 
 - There is no loop: only the UI writes, only the store reads, and `distinctUntilChanged` drops repeated navigations.

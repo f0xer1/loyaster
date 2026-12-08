@@ -4,10 +4,6 @@ import { ToastService } from '@core/toast/toast-service';
 import { type Permission } from './permissions';
 import { RoleService } from './role-service';
 
-/**
- * Hiding a button is not access control: a viewer could still open the form by URL.
- * Without the permission the user goes back to the parent page with a message.
- */
 export function roleGuard(permission: Permission, message: string): CanActivateFn {
   return (route) => {
     if (inject(RoleService).can(permission)) return true;
@@ -16,6 +12,6 @@ export function roleGuard(permission: Permission, message: string): CanActivateF
     const parentPath = route.pathFromRoot
       .slice(0, -1)
       .flatMap((snapshot) => snapshot.url.map((segment) => segment.path));
-    return router.createUrlTree(['/', ...parentPath]);
+    return router.createUrlTree(['/', ...parentPath], { queryParams: route.queryParams });
   };
 }

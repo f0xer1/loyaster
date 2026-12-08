@@ -5,20 +5,18 @@ import { API_BASE_URL } from '@core/http/api-config';
 import { type Me } from '@shared/models/me';
 import { catchError, of, shareReplay } from 'rxjs';
 
-/** Current user, fetched once per app session and shared by every consumer. */
 @Injectable({ providedIn: 'root' })
 export class SessionStore {
   readonly #http = inject(HttpClient);
   readonly #baseUrl = inject(API_BASE_URL);
 
   readonly me$ = this.#http.get<Me>(`${this.#baseUrl}/me`).pipe(
-    // The error interceptor has already shown a toast; the header falls back to a
-    // neutral greeting instead of breaking the shell.
-    catchError(() => of(undefined)),
+    catchError(() => of(null)),
     shareReplay({ bufferSize: 1, refCount: false }),
   );
 
   readonly me = toSignal(this.me$);
+  readonly loading = computed(() => this.me() === undefined);
 
   readonly greeting = computed(() => {
     const me = this.me();

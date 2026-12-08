@@ -12,13 +12,9 @@ export const appConfig: ApplicationConfig = {
     provideRouter(
       routes,
       withComponentInputBinding(),
-      // A new page starts at the top, Back and Forward restore the position, and a URL
-      // fragment scrolls to its element. Navigations that only change state on the same
-      // page (filters, sort, paging, tabs, the policy dialog) opt out with `scroll: 'manual'`.
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }),
     ),
     provideAppNavigation(),
-    // Order matters: auth runs first on the way out, errors are mapped on the way back.
     provideHttpClient(withInterceptors([authInterceptor, errorInterceptor])),
   ],
 };

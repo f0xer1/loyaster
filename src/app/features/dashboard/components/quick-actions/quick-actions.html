@@ -1,0 +1,5 @@
+@for (action of actions; track action) {
+  <button type="button" uiButton class="w-full" (click)="actionSelected.emit(action)">
+    {{ action }}
+  </button>
+}

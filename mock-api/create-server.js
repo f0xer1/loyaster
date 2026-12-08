@@ -1,14 +1,3 @@
-// Mock REST API for the underwriter workspace.
-//
-// json-server provides CRUD, filtering (?field=value), full-text search (?q=),
-// sorting (?_sort=&_order=) and paging (?_page=&_limit=, X-Total-Count header).
-// This file adds what json-server lacks: a mock auth check, artificial latency,
-// a uniqueness endpoint for the policy form, replies to messages and a way to
-// force a server error.
-//
-// The database lives in memory and starts from a deep copy of the seed on every
-// process start, so nothing is written to disk.
-
 const jsonServer = require('json-server');
 
 const DEFAULT_DELAY_MS = [300, 600];
@@ -21,8 +10,6 @@ function createServer(seed, { delayMs = DEFAULT_DELAY_MS } = {}) {
   const db = router.db;
   const api = jsonServer.create();
 
-  // jsonServer.defaults() is not used: it serves a static folder (json-server's
-  // own home page or ./public) and enables CORS, neither of which is wanted here.
   api.use(noStore);
   api.use(jsonServer.bodyParser);
   api.use(latency(delayMs));
@@ -33,8 +20,6 @@ function createServer(seed, { delayMs = DEFAULT_DELAY_MS } = {}) {
     res.json({ ...db.get('me').value(), role: req.role, openTasks });
   });
 
-  // The assignment names the endpoint "check-unique"; the PDF line break also
-  // allows reading it as "checkunique", so both paths are served.
   api.get(['/policies/check-unique', '/policies/checkunique'], (req, res) => {
     const policyNo = normalizePolicyNo(req.query.policyNo);
     const excludeId = Number(req.query.excludeId);
@@ -98,9 +83,6 @@ function validatePolicy(db) {
   };
 }
 
-// Adds a reply to the thread and marks the message as responded, in one request,
-// so the client replaces the whole message with the answer. A reply that starts
-// with "FAIL-" returns 500, to demo the error path of the reply form.
 function replyToMessage(db) {
   return (req, res) => {
     const id = Number(req.params.id);

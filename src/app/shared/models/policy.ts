@@ -4,17 +4,7 @@ export type PolicyStatus = 'Active' | 'Pending';
 
 export const POLICY_STATUSES: readonly PolicyStatus[] = ['Active', 'Pending'];
 
-export const LINES_OF_BUSINESS: readonly string[] = [
-  'Marine Cargo',
-  'General Liability',
-  'Workers Comp',
-  'Property',
-  'Umbrella',
-  'Cyber Liability',
-];
-
 export interface Policy {
-  /** Negative while an optimistic row waits for the server. */
   readonly id: number;
   readonly accountId: number;
   readonly policyNo: string;
@@ -26,9 +16,7 @@ export interface Policy {
   readonly expiringPremium: number;
   readonly renewalToTech: number;
   readonly renewalTech: number;
-  /** Renewal premium. */
   readonly premium: number;
-  /** Percent, 0..100; null when there is no loss history yet. */
   readonly lossRatio: number | null;
 }
 

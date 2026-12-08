@@ -1,0 +1,44 @@
+<ui-card>
+  @let current = state();
+  @switch (current.status) {
+    @case ('error') {
+      <ui-error-state [error]="current.error" />
+    }
+    @default {
+      @if (cards(); as list) {
+        <ul class="flex gap-4 overflow-x-auto pb-1">
+          @for (card of list; track card.policy.id) {
+            <li
+              class="max-w-80 min-w-64 flex-1 shrink-0 rounded-lg bg-surface-raised p-4"
+              [class.opacity-60]="card.policy.pending"
+            >
+              <h3 class="flex items-center gap-2 text-base font-semibold">
+                <ui-icon [name]="card.icon" [size]="18" class="shrink-0" [class]="card.accent" />
+                <span class="truncate">{{ card.policy.lob }}</span>
+              </h3>
+              <p class="text-fg-muted">Premium: {{ card.policy.premium | money: 'full' }}</p>
+              <p class="text-fg-muted">
+                Eff.Date:
+                @if (card.policy.effective; as effective) {
+                  {{ effective | date: 'M/d/yyyy' }}
+                } @else {
+                  <span aria-hidden="true">---</span><span class="sr-only">not set</span>
+                }
+              </p>
+            </li>
+          } @empty {
+            <li class="w-full"><ui-empty-state title="No policies yet" icon="file-input" /></li>
+          }
+        </ul>
+      } @else {
+        <ui-skeleton>
+          <div class="flex gap-4 overflow-hidden pb-1">
+            @for (card of [1, 2, 3, 4, 5]; track card) {
+              <div class="ghost h-24 w-64 shrink-0 rounded-lg"></div>
+            }
+          </div>
+        </ui-skeleton>
+      }
+    }
+  }
+</ui-card>

@@ -16,7 +16,6 @@ export function toApiError(error: unknown): ApiError {
   }
   const kind = kindOf(error.status);
   const body = readBody(error.error);
-  // Only conflict messages from the API are meant for users; others stay generic.
   const message = kind === 'conflict' && body.message ? body.message : MESSAGES[kind];
   return body.code
     ? { kind, status: error.status, message, code: body.code }
@@ -24,7 +23,6 @@ export function toApiError(error: unknown): ApiError {
 }
 
 function kindOf(status: number): ApiErrorKind {
-  // 0: the browser got no response; 502-504: a proxy or gateway could not reach the API.
   if (status === 0 || status === 502 || status === 503 || status === 504) return 'network';
   if (status === 401) return 'unauthorized';
   if (status === 403) return 'forbidden';

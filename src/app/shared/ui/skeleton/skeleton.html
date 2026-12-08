@@ -1,0 +1,10 @@
+<span class="sr-only" role="status">Loading…</span>
+<div aria-hidden="true" class="contents">
+  <ng-content>
+    <div class="grid gap-3">
+      @for (row of rowList(); track row) {
+        <div class="ghost" [class]="height()" [style.width.%]="row % 3 === 2 ? 70 : 100"></div>
+      }
+    </div>
+  </ng-content>
+</div>

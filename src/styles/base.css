@@ -2,16 +2,12 @@
   html {
     color-scheme: dark;
     -webkit-font-smoothing: antialiased;
+    scrollbar-gutter: stable;
 
-    /*
-     * Space taken by the pinned header (measured by StickyHeader) plus a gap. Keeps
-     * focused elements out from under it, and ViewportScroller reads it as the anchor offset.
-     */
     @variant sticky-header {
       scroll-padding-top: calc(var(--app-header-height, 0px) + 1rem);
     }
 
-    /* Set by ScrollMotion for in-page navigation: "Accounts" glides to "My accounts". */
     &[data-smooth-scroll] {
       @media (prefers-reduced-motion: no-preference) {
         scroll-behavior: smooth;
@@ -64,7 +60,6 @@
   }
 }
 
-/* CDK overlay backdrop for modal dialogs; the default one is too light on a dark page. */
 .app-dialog-backdrop {
   background: rgb(5 8 20 / 72%);
   backdrop-filter: blur(2px);
@@ -72,4 +67,8 @@
 
 @utility tabular {
   font-variant-numeric: tabular-nums;
+}
+
+@utility ghost {
+  @apply animate-pulse rounded-sm bg-fg/8;
 }

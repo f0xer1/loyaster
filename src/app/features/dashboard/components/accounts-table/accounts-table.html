@@ -1,0 +1,168 @@
+@let current = state();
+@switch (current.status) {
+  @case ('error') {
+    <ui-error-state [error]="current.error" (retry)="retry.emit()" />
+  }
+  @default {
+    @if (rows(); as items) {
+      @if (items.length) {
+        <div
+          role="region"
+          tabindex="0"
+          [attr.aria-label]="caption()"
+          [attr.aria-busy]="current.status === 'loading'"
+          class="@container max-h-[40rem] overflow-auto transition-opacity"
+          [class.opacity-60]="current.status === 'loading'"
+        >
+          <table class="w-full border-collapse whitespace-nowrap">
+            <caption class="sr-only">
+              {{
+                caption()
+              }}
+            </caption>
+            <thead>
+              <tr>
+                @for (column of columns; track column.id) {
+                  @let sorted = direction(column);
+                  <th
+                    scope="col"
+                    class="sticky top-0 z-10 bg-surface px-2 py-2 text-2xs font-medium tracking-wide text-fg-muted uppercase shadow-[inset_0_-1px_0_var(--color-line)] first:left-0 first:z-20"
+                    [class.text-right]="column.numeric"
+                    [class.text-left]="!column.numeric"
+                    [attr.aria-sort]="sorted"
+                  >
+                    @if (column.sortKey && sorted) {
+                      <ui-sort-button
+                        [label]="column.label"
+                        [direction]="sorted"
+                        (sortToggle)="sortChange.emit(column.sortKey)"
+                      >
+                        {{ column.label }}
+                      </ui-sort-button>
+                    } @else {
+                      {{ column.label }}
+                    }
+                  </th>
+                }
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 bg-surface px-2 py-2 shadow-[inset_0_-1px_0_var(--color-line)]"
+                >
+                  <span class="sr-only">Actions</span>
+                </th>
+              </tr>
+            </thead>
+            @for (group of groups(); track group.id) {
+              <tbody [attr.aria-label]="group.label || null">
+                @if (group.label) {
+                  <tr>
+                    <th
+                      scope="rowgroup"
+                      [attr.colspan]="columns.length + 1"
+                      class="h-9 border-b border-line bg-surface-raised px-2 text-left text-xs font-semibold"
+                    >
+                      <span class="sticky left-2">
+                        {{ group.label }}
+                        <span class="font-normal text-fg-muted">({{ group.rows.length }})</span>
+                      </span>
+                    </th>
+                  </tr>
+                }
+                @for (row of group.rows; track row.id) {
+                  <tr uiRowLink class="group">
+                    @for (column of columns; track column.id) {
+                      <td
+                        class="h-12 border-b border-line px-2 tabular group-focus-within:bg-row-hover group-hover:bg-row-hover first:sticky first:left-0 first:bg-surface first:group-focus-within:bg-surface-raised first:group-hover:bg-surface-raised"
+                        [class.text-right]="column.numeric"
+                      >
+                        @switch (column.kind) {
+                          @case ('account') {
+                            <a
+                              [routerLink]="['/accounts', row.id]"
+                              class="grid leading-tight text-fg no-underline hover:text-link"
+                            >
+                              <span class="font-medium">{{ row.name }}</span>
+                              <span class="text-xs text-fg-muted">{{ row.segment }}</span>
+                            </a>
+                          }
+                          @case ('text') {
+                            {{ column.id === 'line' ? row.line : row.broker }}
+                          }
+                          @case ('date') {
+                            {{ row.renewalDate | shortDate }}
+                          }
+                          @case ('accent-money') {
+                            <span class="font-bold text-link">{{ row.premium | money }}</span>
+                          }
+                          @case ('money') {
+                            {{ row.ratedPremium | money }}
+                          }
+                          @case ('loss-ratio') {
+                            <ui-badge [tone]="lossRatioTone(row.lossRatio) ?? 'neutral'">
+                              {{ row.lossRatio | percentValue }}
+                            </ui-badge>
+                          }
+                          @case ('appetite') {
+                            <ui-badge>{{ row.appetite }}</ui-badge>
+                          }
+                          @case ('status') {
+                            <ui-status-dot [tone]="row.status === 'Active' ? 'success' : 'info'">
+                              {{ row.status }}
+                            </ui-status-dot>
+                          }
+                          @case ('triage') {
+                            <ui-badge tone="outline">{{ row.triage }}</ui-badge>
+                          }
+                          @case ('winnability') {
+                            <ui-winnability-badge [level]="row.winnability" [compact]="true" />
+                          }
+                        }
+                      </td>
+                    }
+                    <td
+                      class="h-12 border-b border-line px-2 text-right group-focus-within:bg-row-hover group-hover:bg-row-hover"
+                    >
+                      <button
+                        type="button"
+                        uiIconButton
+                        [cdkMenuTriggerFor]="rowMenu"
+                        [attr.aria-label]="'Actions for ' + row.name"
+                      >
+                        <ui-icon name="more" />
+                      </button>
+                      <ng-template #rowMenu>
+                        <div uiMenu>
+                          <a uiMenuItem [routerLink]="['/accounts', row.id]">
+                            <ui-icon name="eye" [size]="14" /> Open account
+                          </a>
+                          <a uiMenuItem [routerLink]="['/accounts', row.id, 'policies', 'new']">
+                            <ui-icon name="plus" [size]="14" /> Add policy
+                          </a>
+                        </div>
+                      </ng-template>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            }
+          </table>
+        </div>
+      } @else {
+        <ui-empty-state
+          title="No accounts match"
+          message="Try another search term or clear the filters."
+        >
+          <button
+            type="button"
+            class="mt-2 font-semibold text-link hover:underline"
+            (click)="resetFilters.emit()"
+          >
+            Clear filters
+          </button>
+        </ui-empty-state>
+      }
+    } @else {
+      <ui-table-skeleton [rows]="pageSize()" class="max-h-[40rem] overflow-hidden" />
+    }
+  }
+}

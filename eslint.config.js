@@ -4,19 +4,6 @@ const { defineConfig } = require('eslint/config');
 const tseslint = require('typescript-eslint');
 const angular = require('angular-eslint');
 
-/**
- * Module boundaries (see docs/adr/0009-module-boundaries.md).
- *
- *   core      -> shared (models, utils)
- *   shared    -> shared
- *   shell     -> core, shared
- *   features  -> core, shared, own feature only
- *   ui        -> never data-access, never HttpClient, never core
- *
- * Type-only imports from data-access are allowed in ui (input types).
- * ESLint applies only the last matching config object for a rule, so every zone
- * lists its complete set of restrictions.
- */
 const FEATURES = ['dashboard', 'account'];
 
 const deepRelative = {
@@ -34,7 +21,7 @@ const otherFeatures = (own) =>
   }));
 const presentational = [
   {
-    group: ['**/data-access/**', '@core/**'],
+    group: ['**/services/**', '**/store/**', '**/resolvers/**', '@core/**'],
     allowTypeImports: true,
     message: 'Presentational components receive data through input() and emit output().',
   },
@@ -98,7 +85,6 @@ module.exports = defineConfig([
         { accessibility: 'no-public', overrides: { constructors: 'off' } },
       ],
       '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
-      // Angular's Validators.required and friends are static methods passed by reference.
       '@typescript-eslint/unbound-method': ['error', { ignoreStatic: true }],
       '@typescript-eslint/no-extraneous-class': ['error', { allowWithDecorator: true }],
       '@typescript-eslint/consistent-type-imports': ['error', { fixStyle: 'inline-type-imports' }],
@@ -143,7 +129,7 @@ module.exports = defineConfig([
       rules: { '@typescript-eslint/no-restricted-imports': restrict(otherFeatures(feature)) },
     },
     {
-      files: [`src/app/features/${feature}/ui/**/*.ts`],
+      files: [`src/app/features/${feature}/components/**/*.ts`],
       rules: {
         '@typescript-eslint/no-restricted-imports': restrict(
           [...otherFeatures(feature), ...presentational],
@@ -152,11 +138,18 @@ module.exports = defineConfig([
       },
     },
     {
-      files: [`src/app/features/${feature}/data-access/**/*.ts`],
+      files: [
+        `src/app/features/${feature}/services/**/*.ts`,
+        `src/app/features/${feature}/store/**/*.ts`,
+        `src/app/features/${feature}/resolvers/**/*.ts`,
+      ],
       rules: {
         '@typescript-eslint/no-restricted-imports': restrict([
           ...otherFeatures(feature),
-          { group: ['../ui/**', '**/ui/**'], message: 'data-access must not depend on UI.' },
+          {
+            group: ['**/components/**', '**/pages/**', '**/dialogs/**'],
+            message: 'Data access must not depend on UI.',
+          },
         ]),
       },
     },

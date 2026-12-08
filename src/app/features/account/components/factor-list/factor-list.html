@@ -1,0 +1,31 @@
+<ui-card tone="raised">
+  <h3 class="mb-2 flex items-center gap-2 text-base" [class]="toneText()">
+    <ui-icon [name]="tone() === 'success' ? 'trend-up' : 'trend-down'" />
+    {{ heading() }}
+  </h3>
+  <ol class="grid gap-4">
+    @for (factor of rows(); track factor.name; let index = $index) {
+      <li class="grid grid-cols-[1.75rem_minmax(0,1fr)] items-center gap-x-3 gap-y-1">
+        <b
+          aria-hidden="true"
+          class="row-span-2 grid size-7 place-items-center rounded-full border text-xs font-normal"
+          [class]="toneText()"
+        >
+          {{ index + 1 }}
+        </b>
+        <span>{{ factor.name }}</span>
+        <span class="grid grid-cols-[minmax(0,1fr)_3rem] items-center gap-3">
+          <ui-bar
+            [value]="factor.width"
+            [tone]="tone()"
+            [thin]="true"
+            [label]="factor.name + ': ' + factor.text"
+          />
+          <span class="text-right text-xs text-fg-muted">{{ factor.text }}</span>
+        </span>
+      </li>
+    } @empty {
+      <li class="text-fg-muted">No factors.</li>
+    }
+  </ol>
+</ui-card>

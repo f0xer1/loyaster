@@ -1,21 +1,15 @@
 import { expect, test } from '@playwright/test';
 
-/**
- * Dashboard to policy: URL state survives a reload, the account opens from the table,
- * and a new policy goes through the async check and lands in the table.
- */
 test('filters accounts, opens an account and adds a policy', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveURL(/\/dashboard$/);
   await expect(page.getByText(/Hi Arthur, welcome! You have 12 open tasks/)).toBeVisible();
 
-  // Work queue tab is kept in the URL.
   await page.getByRole('tab', { name: 'Pending Review (8)' }).click();
   await expect(page).toHaveURL(/tab=pending/);
   const queuePanel = page.getByRole('tabpanel');
   await expect(queuePanel.getByRole('row')).toHaveCount(9);
 
-  // Filter and sort "My accounts".
   await page.getByRole('button', { name: 'Filter' }).click();
   await page.getByRole('checkbox', { name: 'Under review' }).check();
   await page.getByRole('button', { name: 'Apply' }).click();
@@ -34,7 +28,6 @@ test('filters accounts, opens an account and adds a policy', async ({ page }) =>
     page.getByRole('button', { name: 'Premium, sorted ascending', exact: true }),
   ).toBeVisible();
 
-  // Reload keeps tab, filter and sort.
   await page.reload();
   await expect(page.getByRole('tab', { name: /Pending Review/ })).toHaveAttribute(
     'aria-selected',
@@ -45,7 +38,6 @@ test('filters accounts, opens an account and adds a policy', async ({ page }) =>
     page.getByRole('button', { name: 'Premium, sorted ascending', exact: true }),
   ).toBeVisible();
 
-  // Reset, search and open the account.
   await page.getByRole('button', { name: 'Reset' }).click();
   await page.getByRole('searchbox', { name: 'Search accounts' }).fill('Maritime');
   await expect(page).toHaveURL(/q=Maritime/);
@@ -60,18 +52,15 @@ test('filters accounts, opens an account and adds a policy', async ({ page }) =>
   await expect(total).toHaveText(/TOTAL \(\d+\)/);
   const countBefore = Number(/\d+/.exec((await total.textContent()) ?? '')?.[0]);
 
-  // Open the form; focus starts in the first field.
   await page.getByRole('button', { name: 'Add policy' }).first().click();
   const dialog = page.getByRole('dialog', { name: 'Add policy' });
   await expect(dialog).toBeVisible();
   await expect(dialog.getByLabel('Line of business')).toBeFocused();
 
-  // A taken number is reported inline.
   const policyNo = dialog.getByLabel('Policy number');
   await policyNo.fill('17030212');
   await expect(dialog.getByText('This policy number is already in use.')).toBeVisible();
 
-  // A free number saves.
   const number = `E2E-${Date.now().toString(36).slice(-6).toUpperCase()}`;
   await policyNo.fill(number);
   await dialog.getByLabel('Line of business').selectOption('Cyber Liability');

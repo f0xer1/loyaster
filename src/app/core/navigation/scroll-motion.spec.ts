@@ -27,7 +27,6 @@ describe('ScrollMotion', () => {
     await router.navigateByUrl('/accounts/103');
     expect(smooth()).toBe(false);
 
-    // The link to the URL already shown: the router skips it but still scrolls.
     await router.navigateByUrl('/accounts/103');
     expect(smooth()).toBe(true);
   });

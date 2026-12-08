@@ -7,7 +7,6 @@ export interface WinnabilityReport {
   readonly marketAvg: number;
   readonly topCompetitor: number;
   readonly history: readonly TrendPoint[];
-  /** Positive impact increases winnability, negative decreases it. */
   readonly factors: readonly { readonly name: string; readonly impact: number }[];
 }
 
