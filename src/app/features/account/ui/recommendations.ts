@@ -54,7 +54,6 @@ import { Badge, Button, Card, ErrorState, Icon, Skeleton } from '@shared/ui';
 })
 export class Recommendations {
   readonly state = input.required<LoadState<readonly Recommendation[]>>();
-  /** Viewers see the list without the Apply buttons. */
   readonly canApply = input(false);
   readonly apply = output<Recommendation>();
 

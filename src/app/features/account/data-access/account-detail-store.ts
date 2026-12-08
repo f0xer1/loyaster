@@ -9,24 +9,18 @@ import { toLoadState } from '@shared/utils/to-load-state';
 import { filter, type Observable, switchMap } from 'rxjs';
 import { AccountApi } from './account-api';
 
-/** The reply being written. Only one is open at a time, like in a mail client. */
 export interface ReplyDraft {
   readonly messageId: number;
   readonly status: 'editing' | 'sending' | 'error';
   readonly error?: string;
 }
 
-/**
- * Side blocks of the account page. Each block has its own pipeline, so a failure in
- * one of them shows an error there and leaves the others working.
- */
 @Injectable()
 export class AccountDetailStore {
   readonly #api = inject(AccountApi);
   readonly #toasts = inject(ToastService);
   readonly #accountId = signal<number | null>(null);
   readonly #applied = signal<ReadonlySet<number>>(new Set());
-  /** Messages the server returned after a reply; they replace the loaded copies. */
   readonly #replied = signal<ReadonlyMap<number, Message>>(new Map());
   readonly #reply = signal<ReplyDraft | null>(null);
   readonly reply = this.#reply.asReadonly();
@@ -37,7 +31,7 @@ export class AccountDetailStore {
     this.#api.recommendations(id),
   );
 
-  /** Server data with optimistic "applied" flags on top. */
+  // Server data with optimistic "applied" flags on top.
   readonly recommendations = computed<LoadState<readonly Recommendation[]>>(() => {
     const state = this.#recommendations();
     if (state.status !== 'success') return state;
@@ -76,10 +70,7 @@ export class AccountDetailStore {
     if (this.#reply()?.status !== 'sending') this.#reply.set(null);
   }
 
-  /**
-   * Not optimistic: the form stays open with the text until the server answers, so a
-   * failure costs nothing to retry.
-   */
+  // Not optimistic: the form keeps the text until the server answers.
   sendReply(message: Message, body: string): void {
     this.#reply.set({ messageId: message.id, status: 'sending' });
     this.#api.reply(message.id, body).subscribe({
@@ -111,7 +102,7 @@ export class AccountDetailStore {
     });
   }
 
-  /** Reloads when the account changes; switchMap drops the answer for the previous one. */
+  // switchMap drops the answer for the previous account.
   #perAccount<T>(load: (accountId: number) => Observable<T>) {
     const loading: LoadState<T> = { status: 'loading' };
     return toSignal(

@@ -20,10 +20,6 @@ import {
   toQueryParams,
 } from './accounts-query';
 
-/**
- * "My accounts" on the dashboard. The URL is the source of truth: this store reads the
- * query from it and writes changes back through the router, never into its own state.
- */
 const LOADING: LoadState<Page<AccountRow>> = { status: 'loading' };
 
 @Injectable()
@@ -58,8 +54,7 @@ export class AccountsStore {
     () => this.query().status.length + this.query().appetite.length,
   );
   constructor() {
-    // A page past the end (an old link, or fewer results than before) moves to the last
-    // page and drops invalid parameters, instead of showing "No accounts match".
+    // A page past the end moves to the last page instead of showing "No accounts match".
     effect(() => {
       const page = dataOf(this.state());
       if (page && !page.items.length && page.total > 0 && this.query().page > 1) {
@@ -68,12 +63,10 @@ export class AccountsStore {
     });
   }
 
-  /** "11–20 of 26" */
   readonly rangeLabel = computed(() => {
     const { page, size } = this.query();
     const total = this.total();
     const from = (page - 1) * size + 1;
-    // An empty result, or a page past the end while it moves to the last one.
     if (from > total) return `0 of ${total}`;
     return `${from}–${Math.min(page * size, total)} of ${total}`;
   });
@@ -89,12 +82,10 @@ export class AccountsStore {
     });
   }
 
-  /** Ascending, then descending, then back to the default order. */
   sortBy(key: AccountSortKey): void {
     this.patchQuery(nextSort(this.query(), key));
   }
 
-  /** From the Sort menu: a field and an order, or null for the default order. */
   setSort(sort: AccountSortKey | null, order: SortOrder): void {
     this.patchQuery({ sort, order: sort ? order : 'asc' });
   }

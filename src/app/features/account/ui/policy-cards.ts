@@ -5,7 +5,6 @@ import { ShortDatePipe } from '@shared/pipes/short-date-pipe';
 import { Card, EmptyState, ErrorState, Skeleton } from '@shared/ui';
 import { type PolicyRow } from '../data-access/policy-math';
 
-/** Horizontal strip with one card per policy; scrolls sideways on narrow screens. */
 @Component({
   selector: 'app-policy-cards',
   imports: [Card, EmptyState, ErrorState, Skeleton, MoneyPipe, ShortDatePipe],

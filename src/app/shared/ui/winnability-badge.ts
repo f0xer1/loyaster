@@ -4,7 +4,6 @@ import { winnabilityScale } from '@shared/utils/tone';
 
 const STEPS = [1, 2, 3, 4] as const;
 
-/** Four dots filled up to the level. Exposed to assistive tech as one image with a label. */
 @Component({
   selector: 'ui-winnability-badge',
   host: {
@@ -34,10 +33,7 @@ const STEPS = [1, 2, 3, 4] as const;
 export class WinnabilityBadge {
   readonly level = input.required<WinnabilityLevel>();
   readonly showLabel = input(true);
-  /**
-   * Shows the text label only when the nearest `@container` (the table's scroll area) is
-   * at least 86rem wide; narrower, the dots alone keep every column in view.
-   */
+  /** Text label only from 86rem of container width; narrower, dots alone keep every column in view. */
   readonly compact = input(false);
 
   protected readonly steps = STEPS;

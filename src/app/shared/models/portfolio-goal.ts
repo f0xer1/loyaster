@@ -8,7 +8,6 @@ interface GoalBase {
   readonly target: readonly [number, number];
 }
 
-/** A value on a scale split into coloured bands, e.g. loss ratio or retention. */
 export interface RangeGoal extends GoalBase {
   readonly kind: 'range';
   readonly unit: '%';
@@ -18,7 +17,6 @@ export interface RangeGoal extends GoalBase {
   readonly bands: readonly { readonly upTo: number; readonly tone: Tone }[];
 }
 
-/** Progress towards an amount, e.g. new business or GWP. */
 export interface ProgressGoal extends GoalBase {
   readonly kind: 'progress';
   readonly unit: '$';

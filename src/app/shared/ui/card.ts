@@ -9,10 +9,6 @@ const TONES: Record<CardTone, string> = {
   highlight: 'border-2 border-primary bg-surface',
 };
 
-/**
- * Section container. With a heading it renders a labelled <section>; actions go into
- * the [cardActions] slot next to the heading.
- */
 @Component({
   selector: 'ui-card',
   host: {

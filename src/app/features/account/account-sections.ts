@@ -2,7 +2,6 @@ import { type Account } from '@shared/models/account';
 import { formatFileSize } from '@shared/utils/format';
 import { type DetailsSection } from './ui/details-nav';
 
-/** Navigation inside "Decision support"; only Winnability has content in this demo. */
 const DECISION_SUPPORT = [
   { id: 'winnability', label: 'Winnability' },
   { id: 'exposure-review', label: 'Exposure Review & Suggested Coverage' },
@@ -10,10 +9,6 @@ const DECISION_SUPPORT = [
   { id: 'broker-analytics', label: 'Broker Analytics' },
 ] as const;
 
-/**
- * Sections of the "Account Details" accordion. The risk and document lists come with the
- * account from the API, so their counts are the number of items it returns.
- */
 export function detailsSections(account: Account): DetailsSection[] {
   return [
     { id: 'decision-support', label: 'Decision support', items: DECISION_SUPPORT },

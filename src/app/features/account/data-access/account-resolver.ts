@@ -9,11 +9,7 @@ import { AccountApi } from './account-api';
 import { AccountDetailStore } from './account-detail-store';
 import { PoliciesStore } from './policies-store';
 
-/**
- * Loads the account before the page is shown, so the page never renders half empty.
- * The other blocks start loading at the same time instead of after it; the page shows
- * their skeletons until they arrive. Unknown or invalid ids go back to the dashboard.
- */
+// Other blocks start loading in parallel; the page shows their skeletons until they arrive.
 export const accountResolver: ResolveFn<Account> = (route) => {
   const router = inject(Router);
   const toasts = inject(ToastService);
@@ -49,7 +45,7 @@ export const accountResolver: ResolveFn<Account> = (route) => {
     );
 };
 
-/** Browser tab title from the same cached request: no second HTTP call. */
+// Same cached request as the resolver: no second HTTP call.
 export const accountTitleResolver: ResolveFn<string> = (route) =>
   inject(AccountApi)
     .detail(Number(route.paramMap.get('id')))

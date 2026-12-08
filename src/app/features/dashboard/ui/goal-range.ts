@@ -10,7 +10,6 @@ const BAND: Record<Tone, string> = {
   info: 'bg-info',
 };
 
-/** Value on a scale split into coloured bands, with the target above and the value below. */
 @Component({
   selector: 'app-goal-range',
   host: { class: 'block' },

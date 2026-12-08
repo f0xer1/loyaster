@@ -10,7 +10,7 @@ import { WorkQueueApi } from './work-queue-api';
 export interface QueueTabView {
   readonly id: WorkQueueTab;
   readonly label: string;
-  /** Null until the items have loaded, so the tabs do not show a misleading (0). */
+  /** Null until loaded, so the tabs do not show a misleading (0). */
   readonly count: number | null;
 }
 
@@ -20,10 +20,7 @@ export function parseTab(raw: string | null): WorkQueueTab {
   return WORK_QUEUE_TABS.find((tab) => tab.id === raw)?.id ?? DEFAULT_TAB;
 }
 
-/**
- * Work Queue: one request for all items; tabs and counters are derived on the client
- * (23 rows). The selected tab lives in the URL, read here independently of AccountsStore.
- */
+/** One request for all items (23 rows); tabs and counters are derived on the client. */
 @Injectable()
 export class WorkQueueStore {
   readonly #api = inject(WorkQueueApi);
@@ -56,7 +53,6 @@ export class WorkQueueStore {
     }));
   });
 
-  /** The table state for the selected tab: same status, rows filtered. */
   readonly tabState = computed<LoadState<readonly WorkItem[]>>(() => {
     const state = this.state();
     const tab = this.tab();

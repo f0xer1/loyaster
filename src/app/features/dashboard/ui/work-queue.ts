@@ -5,7 +5,6 @@ import { type QueueTabView } from '../data-access/work-queue-store';
 import { QueueTabs } from './queue-tabs';
 import { WorkQueueTable } from './work-queue-table';
 
-/** Tabs plus the tab panel with the table; keeps the tab/panel ids wired together. */
 @Component({
   selector: 'app-work-queue',
   imports: [QueueTabs, WorkQueueTable],

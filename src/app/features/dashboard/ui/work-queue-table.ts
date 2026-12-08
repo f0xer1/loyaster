@@ -51,8 +51,7 @@ const STATUS_TONE: Record<WorkItemStatus, Tone> = {
       @default {
         @if (rows(); as items) {
           @if (items.length) {
-            <!-- On wide screens the card is as tall as its neighbours: the list fills it and
-                 scrolls (contain-size keeps the list from making the row taller). -->
+            <!-- xl: the list fills the card and scrolls; contain-size stops it making the row taller. -->
             <div
               class="max-h-96 overflow-auto xl:max-h-none xl:flex-1 xl:contain-size"
               [attr.aria-busy]="current.status === 'loading'"
@@ -156,7 +155,6 @@ const STATUS_TONE: Record<WorkItemStatus, Tone> = {
 })
 export class WorkQueueTable {
   readonly state = input.required<LoadState<readonly WorkItem[]>>();
-  /** Shown as the avatar for items whose originator is "Me". */
   readonly currentUser = input('');
   readonly caption = input.required<string>();
   readonly retry = output();

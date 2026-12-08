@@ -94,7 +94,6 @@ export class MessageCard {
   readonly message = input.required<Message>();
   readonly compact = input(false);
   readonly canReply = input(false);
-  /** The open reply, when it belongs to this message. */
   readonly draft = input<ReplyDraft | null>(null);
   readonly replyStart = output();
   readonly replySend = output<string>();
@@ -103,7 +102,7 @@ export class MessageCard {
   protected readonly badge = computed(() => STATE_BADGE[this.message().state]);
   private readonly replyButton = viewChild<ElementRef<HTMLButtonElement>>('replyButton');
 
-  /** Closing the form puts focus back on the Reply button that opened it. */
+  // Return focus to the Reply button that opened the form.
   protected cancel(): void {
     this.replyCancel.emit();
     this.replyButton()?.nativeElement.focus();

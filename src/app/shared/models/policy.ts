@@ -26,9 +26,8 @@ export interface Policy {
   readonly expiringPremium: number;
   readonly renewalToTech: number;
   readonly renewalTech: number;
-  /** Renewal premium. */
   readonly premium: number;
-  /** Percent, 0..100; null when there is no loss history yet. */
+  /** Percent, 0..100; null without loss history. */
   readonly lossRatio: number | null;
 }
 

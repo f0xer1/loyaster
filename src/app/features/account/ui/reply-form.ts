@@ -14,10 +14,6 @@ import { Button, Icon, InputDirective } from '@shared/ui';
 
 export const MAX_REPLY_LENGTH = 2000;
 
-/**
- * Inline reply under a message. Keeps the text while the reply is sent and after a
- * failure, so the user can retry without typing it again.
- */
 @Component({
   selector: 'app-reply-form',
   imports: [ReactiveFormsModule, Button, Icon, InputDirective],
@@ -74,7 +70,6 @@ export class ReplyForm {
   readonly fieldId = input.required<string>();
   readonly recipient = input.required<string>();
   readonly sending = input(false);
-  /** Why the last attempt failed, from the server. */
   readonly failure = input<string | null>(null);
   readonly send = output<string>();
   readonly cancelled = output();
@@ -92,7 +87,6 @@ export class ReplyForm {
   readonly #submitted = signal(false);
   private readonly field = viewChild.required<ElementRef<HTMLTextAreaElement>>('field');
 
-  /** Shown after the first submit, then live while the user fixes it. */
   protected readonly error = computed(() => {
     this.#value();
     if (!this.#submitted()) return null;

@@ -3,10 +3,7 @@ import { Icon } from './icon';
 
 export type SortDirection = 'ascending' | 'descending' | 'none';
 
-/**
- * Button inside a sortable <th>. The header cell itself carries aria-sort; the button
- * name says the current state, e.g. "Premium, sorted descending".
- */
+/** The <th> carries aria-sort; the button name states the current sort. */
 @Component({
   selector: 'ui-sort-button',
   imports: [Icon],

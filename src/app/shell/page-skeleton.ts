@@ -3,12 +3,7 @@ import { Router } from '@angular/router';
 import { pathOf } from '@core/navigation/url-path';
 import { Skeleton } from '@shared/ui';
 
-/**
- * Covers the page while the router waits for the next one (lazy code, the account
- * resolver), shaped like a page: a header, a row of cards and a block. It fades in after
- * 150 ms, so quick navigations never flash it, and it ignores navigations that keep the
- * page (filters, sort, the policy dialog).
- */
+/** Fades in after 150 ms so quick navigations never flash it. */
 @Component({
   selector: 'app-page-skeleton',
   imports: [Skeleton],
@@ -36,7 +31,6 @@ export class PageSkeleton {
   protected readonly cards = [1, 2, 3, 4];
 }
 
-/** True while a navigation to another page is pending. */
 export function pendingPage() {
   const router = inject(Router);
   return computed(() => {

@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 
-/** Loading placeholder. Screen readers hear "Loading…" once, not the shapes. */
+/** Screen readers hear "Loading…" once, not the shapes. */
 @Component({
   selector: 'ui-skeleton',
   host: { 'aria-busy': 'true', class: 'block' },

@@ -14,7 +14,6 @@ import { ACCOUNT_GROUPINGS, groupChoice, groupFromChoice } from './accounts-grou
 
 const DEFAULT_SORT = 'default';
 
-/** The same sortable columns as the table headers, plus the order. */
 const SORT_CHOICES: readonly ChoiceGroup[] = [
   {
     label: 'Sort by',
@@ -39,10 +38,6 @@ export interface SortChoice {
   readonly order: SortOrder;
 }
 
-/**
- * Search, filter, sort, group and reset for "My accounts", and "+ New". Emits intents;
- * the page writes the URL.
- */
 @Component({
   selector: 'app-accounts-toolbar',
   imports: [AccountsFilter, Button, ChoiceMenu, Icon, SearchField],
@@ -97,7 +92,6 @@ export class AccountsToolbar {
   protected readonly groupChoice = groupChoice;
   protected readonly groupFromChoice = groupFromChoice;
 
-  /** The order only shows while a field is chosen. */
   protected readonly sortSelection = computed(() => {
     const { sort, order } = this.sort();
     return sort ? [sort, order] : [DEFAULT_SORT];
@@ -110,7 +104,6 @@ export class AccountsToolbar {
     this.sortChange.emit({ sort, order: selection.includes('desc') ? 'desc' : 'asc' });
   }
 
-  /** Fires 300 ms after the user stops typing; outputFromObservable unsubscribes on destroy. */
   readonly searchChange = outputFromObservable(
     this.typed$.pipe(
       map((value) => value.trim()),

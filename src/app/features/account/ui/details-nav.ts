@@ -4,11 +4,9 @@ import { Icon } from '@shared/ui';
 export interface DetailsSection {
   readonly id: string;
   readonly label: string;
-  /** The count shown is the number of items. */
   readonly items: readonly { readonly id: string; readonly label: string }[];
 }
 
-/** Accordion of detail sections. Selecting an item emits its id; the page decides where to go. */
 @Component({
   selector: 'app-details-nav',
   imports: [Icon],

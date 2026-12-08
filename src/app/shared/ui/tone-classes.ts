@@ -1,6 +1,5 @@
 import { type Tone } from '@shared/models/tone';
 
-/** Tailwind classes per tone, kept in one place so every badge and dot agrees. */
 export const TONE_TEXT: Record<Tone, string> = {
   success: 'text-success',
   warning: 'text-warning',

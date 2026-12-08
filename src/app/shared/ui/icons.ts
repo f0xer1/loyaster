@@ -1,5 +1,4 @@
-// Generated from lucide-static 1.89.0 (ISC licence, https://lucide.dev). Only the
-// icons used by the app are included; each icon is a list of SVG shapes on a 24x24 grid.
+// Generated from lucide-static 1.89.0 (ISC licence, https://lucide.dev); used icons only.
 
 export type IconShape =
   | { readonly tag: 'path'; readonly d: string }

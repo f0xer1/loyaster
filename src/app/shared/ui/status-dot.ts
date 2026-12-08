@@ -2,7 +2,6 @@ import { Component, computed, input } from '@angular/core';
 import { type Tone } from '@shared/models/tone';
 import { TONE_SOLID } from './tone-classes';
 
-/** Coloured dot followed by the status text. */
 @Component({
   selector: 'ui-status-dot',
   host: { class: 'inline-flex items-center gap-2 whitespace-nowrap' },

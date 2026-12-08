@@ -1,7 +1,6 @@
 import { Component, input, output } from '@angular/core';
 import { Icon } from './icon';
 
-/** Small rounded search box for card toolbars. Emits every keystroke; callers debounce. */
 @Component({
   selector: 'ui-search-field',
   imports: [Icon],
@@ -24,7 +23,6 @@ import { Icon } from './icon';
   `,
 })
 export class SearchField {
-  /** Accessible name, e.g. "Search accounts". */
   readonly label = input.required<string>();
   readonly value = input('');
   readonly valueChange = output<string>();

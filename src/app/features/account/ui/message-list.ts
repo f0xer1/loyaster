@@ -13,10 +13,6 @@ import {
   type MessageGroupBy,
 } from './message-groups';
 
-/**
- * Search, filter and group on the client: the account has a handful of messages. By
- * default new messages come first and in full, the rest compact, as in the mockup.
- */
 @Component({
   selector: 'app-message-list',
   imports: [ChoiceMenu, EmptyState, ErrorState, SearchField, Skeleton, MessageCard],
@@ -37,7 +33,6 @@ export class MessageList {
   protected readonly filters = signal<readonly MessageFilterValue[]>([]);
   protected readonly groupBy = signal<MessageGroupBy>('state');
 
-  /** Undefined until the messages load. */
   protected readonly groups = computed(() => {
     const all = dataOf(this.state());
     if (!all) return undefined;

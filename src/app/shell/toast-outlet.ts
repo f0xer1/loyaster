@@ -2,10 +2,6 @@ import { Component, inject } from '@angular/core';
 import { Icon } from '@shared/ui/icon';
 import { type Toast, ToastService } from '@core/toast/toast-service';
 
-/**
- * Renders toasts. Errors use role="alert" (announced immediately), others
- * role="status". Hovering or focusing the stack pauses auto-dismiss.
- */
 @Component({
   selector: 'app-toast-outlet',
   imports: [Icon],

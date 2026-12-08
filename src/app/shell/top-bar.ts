@@ -27,8 +27,7 @@ import { UserMenu } from './user-menu';
             class="h-9 w-56 rounded-full border border-line bg-surface pr-4 pl-9 placeholder:text-fg-muted disabled:cursor-not-allowed lg:w-72 xl:w-96"
           />
         </label>
-        <!-- The menu brings the CDK overlay; it loads right after the first paint, so the
-             initial bundle stays small. The placeholder has the same size: no layout shift. -->
+        <!-- Deferred to keep the CDK overlay out of the initial bundle; same-size placeholder avoids layout shift. -->
         @defer (on idle) {
           <app-user-menu
             [me]="session.me()"

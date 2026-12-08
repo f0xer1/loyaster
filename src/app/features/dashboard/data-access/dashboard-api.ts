@@ -5,7 +5,6 @@ import { type NewsItem } from '@shared/models/account';
 import { type PortfolioGoal } from '@shared/models/portfolio-goal';
 import { type Observable } from 'rxjs';
 
-/** Read-only side blocks of the dashboard; no store needed, the page reads them once. */
 @Injectable({ providedIn: 'root' })
 export class DashboardApi {
   readonly #http = inject(HttpClient);

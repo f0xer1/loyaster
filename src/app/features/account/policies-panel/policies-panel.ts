@@ -11,11 +11,7 @@ import {
   policyFilters,
 } from './policy-view';
 
-/**
- * Toolbar and table of the account's policies. Search, filter and grouping are view
- * state of this card only, so they live here, not in the store or the URL. The TOTAL
- * row sums the rows shown; cards and exposure above keep using every policy.
- */
+// TOTAL sums the rows shown; cards and exposure keep using every policy.
 @Component({
   selector: 'app-policies-panel',
   imports: [ChoiceMenu, SearchField, PoliciesTable],

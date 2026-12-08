@@ -46,7 +46,6 @@ export const FIELD_LABELS: Record<keyof PolicyFormControls, string> = {
   lossRatio: 'Loss ratio, %',
 };
 
-/** Dates are required only for active policies; a pending one has none yet. */
 export const datesRequiredWhenActive: ValidatorFn = (group: AbstractControl) => {
   const { status, effective, expiration } = (group as PolicyForm).getRawValue();
   if (status !== 'Active') return null;
@@ -65,7 +64,6 @@ export const expirationAfterEffective: ValidatorFn = (
 
 export type PolicyFormValue = ReturnType<PolicyForm['getRawValue']>;
 
-/** Form values for a new policy, or for editing an existing one. */
 export function formValueOf(policy?: Policy): PolicyFormValue {
   return {
     lob: policy?.lob ?? LINES_OF_BUSINESS[0],
@@ -129,7 +127,7 @@ export function toDraft(form: PolicyForm, accountId: number): PolicyDraft {
   };
 }
 
-/** First message for a control, or null. Group errors are attached to the date fields. */
+// Group errors are shown on the date fields.
 export function errorMessage(form: PolicyForm, name: keyof PolicyFormControls): string | null {
   const control = form.controls[name];
   const errors = control.errors;

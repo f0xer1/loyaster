@@ -18,7 +18,6 @@ const SIZES: Record<ButtonSize, string> = {
   md: 'h-8 px-4 text-sm',
 };
 
-/** Styles a native <button> or <a>; the element keeps its own semantics. */
 @Directive({
   selector: 'button[uiButton], a[uiButton]',
   host: { '[class]': 'classes()' },
@@ -32,7 +31,6 @@ export class Button {
   );
 }
 
-/** Square icon-only button. Always give it an aria-label. */
 @Directive({
   selector: 'button[uiIconButton], a[uiIconButton]',
   host: {

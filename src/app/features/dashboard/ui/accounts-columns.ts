@@ -16,12 +16,10 @@ export interface AccountColumn {
   readonly id: string;
   readonly label: string;
   readonly kind: AccountColumnKind;
-  /** Null for columns the API cannot sort by. */
   readonly sortKey: AccountSortKey | null;
   readonly numeric?: boolean;
 }
 
-/** Adding or reordering a column touches this list only; the template switches on `kind`. */
 export const ACCOUNT_COLUMNS: readonly AccountColumn[] = [
   { id: 'name', label: 'Account name/type', kind: 'account', sortKey: 'name' },
   { id: 'line', label: 'Line', kind: 'text', sortKey: 'line' },

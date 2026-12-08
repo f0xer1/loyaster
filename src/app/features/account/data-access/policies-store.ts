@@ -9,11 +9,7 @@ import { AccountApi } from './account-api';
 import { PoliciesApi } from './policies-api';
 import { computeExposure, type PolicyRow, toRow } from './policy-math';
 
-/**
- * Policies of one account. Rows, exposure and cards are derived (the table's TOTAL is
- * computed from the rows it shows), so an optimistic row changes them at once and a
- * rollback restores them without extra code.
- */
+// Rows, exposure and cards are derived, so optimistic changes and rollbacks propagate.
 @Injectable()
 export class PoliciesStore {
   readonly #api = inject(PoliciesApi);
@@ -30,14 +26,12 @@ export class PoliciesStore {
 
   readonly state = this.#state.asReadonly();
   readonly saving = this.#saving.asReadonly();
-  /** Last saved row, highlighted in the table. */
   readonly highlightId = this.#highlightId.asReadonly();
 
   readonly #policies = computed(() => dataOf(this.#state()) ?? []);
   readonly rows = computed<PolicyRow[]>(() =>
     this.#policies().map((policy) => toRow(policy, this.#pendingIds().has(policy.id))),
   );
-  /** Same status as the policies, with derived rows for the table. */
   readonly rowsState = computed<LoadState<readonly PolicyRow[]>>(() => {
     const state = this.#state();
     switch (state.status) {
@@ -76,10 +70,7 @@ export class PoliciesStore {
     return this.#policies().find((policy) => policy.id === id);
   }
 
-  /**
-   * Applies the change at once, then confirms it with the server. On failure only this
-   * change is undone, and the error is rethrown so the form can stay open.
-   */
+  // Optimistic: on failure only this change is undone; rethrows so the form stays open.
   save(draft: PolicyDraft, id?: number): Observable<Policy> {
     return defer(() => {
       const original = id === undefined ? undefined : this.policy(id);
@@ -111,7 +102,6 @@ export class PoliciesStore {
     });
   }
 
-  /** Inserts the policy, or replaces the one with `replaceId`. */
   #put(policy: Policy, replaceId?: number): void {
     this.#updateList((list) =>
       list.some((item) => item.id === replaceId)

@@ -54,7 +54,7 @@ export class App {
   protected readonly pendingPage = pendingPage();
   private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
 
-  /** Moves focus without touching the URL: a `#main` fragment would be a router navigation. */
+  /** A `#main` fragment would be a router navigation, so focus is moved directly. */
   protected skipToMain(event: Event): void {
     event.preventDefault();
     this.main().nativeElement.focus();

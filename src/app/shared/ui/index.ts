@@ -1,4 +1,4 @@
-// The only barrel in the app: pages import presentational atoms from one place.
+// The only barrel in the app.
 export { Avatar } from './avatar';
 export { Badge, type BadgeTone } from './badge';
 export { Bar } from './bar';

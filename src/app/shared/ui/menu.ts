@@ -4,7 +4,6 @@ import { Directive } from '@angular/core';
 const ITEM =
   'flex w-full items-center gap-2 rounded-sm px-3 py-2 text-left text-fg no-underline hover:bg-row-hover focus:bg-row-hover focus:outline-none aria-disabled:cursor-not-allowed aria-disabled:text-fg-muted';
 
-/** Panel of a CDK menu, styled once for every row and toolbar menu. */
 @Directive({
   selector: '[uiMenu]',
   hostDirectives: [CdkMenu],
@@ -15,7 +14,6 @@ const ITEM =
 })
 export class Menu {}
 
-/** Item of a `uiMenu`: a link or a button. `triggered` fires on click, Enter and Space. */
 @Directive({
   selector: '[uiMenuItem]',
   hostDirectives: [
@@ -29,7 +27,6 @@ export class Menu {}
 })
 export class MenuItem {}
 
-/** Checkbox item of a `uiMenu` (`role="menuitemcheckbox"`, `aria-checked`). */
 @Directive({
   selector: '[uiMenuItemCheckbox]',
   hostDirectives: [
@@ -43,7 +40,6 @@ export class MenuItem {}
 })
 export class MenuItemCheckbox {}
 
-/** Radio item of a `uiMenu`; radios are exclusive within their `cdkMenuGroup`. */
 @Directive({
   selector: '[uiMenuItemRadio]',
   hostDirectives: [

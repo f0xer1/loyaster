@@ -1,6 +1,5 @@
 import { Component, input } from '@angular/core';
 
-/** Titled page section: a <section> labelled by its <h2>, with an optional [sectionActions] slot. */
 @Component({
   selector: 'ui-page-section',
   host: {

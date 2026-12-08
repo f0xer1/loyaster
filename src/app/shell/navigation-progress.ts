@@ -9,11 +9,7 @@ import {
 } from '@angular/router';
 import { filter, map } from 'rxjs';
 
-/**
- * A thin bar at the top while a navigation waits for lazy code or a resolver, so a click
- * on an account never looks ignored. It appears only after a short delay, which keeps
- * instant query-param navigations (filters, sort, paging) from flashing it.
- */
+/** The 150 ms animation delay keeps instant query-param navigations from flashing the bar. */
 @Component({
   selector: 'app-navigation-progress',
   host: { class: 'pointer-events-none fixed inset-x-0 top-0 z-50 block h-0.5' },

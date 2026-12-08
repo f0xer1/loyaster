@@ -50,7 +50,6 @@ export class ToastService {
   }
 
   private show(tone: ToastTone, message: string, action?: ToastAction): void {
-    // The same message twice in a row (e.g. several requests failing offline) shows once.
     if (this.#toasts().some((toast) => toast.message === message)) return;
 
     const toast: Toast = action

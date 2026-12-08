@@ -4,7 +4,6 @@ import { formatMoney, formatPercent } from '@shared/utils/format';
 
 export type HistoryMetric = 'loss-ratio' | 'premium';
 
-/** What the history dialog shows for one metric of one account. */
 export interface MetricHistory {
   readonly title: string;
   readonly summary: string;

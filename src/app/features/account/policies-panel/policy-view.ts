@@ -6,7 +6,6 @@ export type PolicyGroupBy = 'none' | 'status' | 'line';
 
 export interface PolicyGroup {
   readonly id: string;
-  /** Empty when the rows are not grouped. */
   readonly label: string;
   readonly rows: readonly PolicyRow[];
 }
@@ -25,7 +24,6 @@ export const POLICY_GROUPINGS: readonly ChoiceGroup<PolicyGroupBy>[] = [
   },
 ];
 
-/** Filter choices: the two statuses, and the lines this account actually has. */
 export function policyFilters(rows: readonly PolicyRow[]): ChoiceGroup[] {
   const lines = [...new Set(rows.map((row) => row.lob))].sort((a, b) => a.localeCompare(b));
   return [
@@ -37,10 +35,6 @@ export function policyFilters(rows: readonly PolicyRow[]): ChoiceGroup[] {
   ];
 }
 
-/**
- * Search by line or policy number. Choices within Status or within Line are
- * alternatives; Status and Line together must both match.
- */
 export function filterPolicies(
   rows: readonly PolicyRow[],
   term: string,
@@ -59,7 +53,6 @@ export function filterPolicies(
   );
 }
 
-/** Groups keep the table order inside; empty groups are left out. */
 export function groupPolicies(
   rows: readonly PolicyRow[],
   groupBy: PolicyGroupBy,

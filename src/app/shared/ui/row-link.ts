@@ -2,12 +2,7 @@ import { Directive, ElementRef, inject } from '@angular/core';
 
 const INTERACTIVE = 'a, button, input, select, textarea, label, [role="menu"], [role="menuitem"]';
 
-/**
- * Makes a whole table row open the row's first link on mouse click. Keyboard and screen
- * reader users still reach the link itself, so the row adds no extra tab stop. Clicks on
- * buttons, menus and links inside the row keep their own behaviour, and selecting text
- * does not navigate.
- */
+/** Mouse-only: keyboard users reach the link itself, so the row adds no tab stop. */
 @Directive({
   selector: 'tr[uiRowLink]',
   host: { class: 'cursor-pointer', '(click)': 'open($event)' },

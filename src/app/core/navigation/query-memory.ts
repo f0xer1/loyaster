@@ -4,11 +4,6 @@ import { NavigationEnd, type Params, Router } from '@angular/router';
 import { filter } from 'rxjs';
 import { pathOf } from './url-path';
 
-/**
- * Remembers the last query params seen on each page path, so links back to a list
- * (the nav, breadcrumbs) return to it as the user left it: same filters, sort and page.
- * The URL stays the source of truth; this only decides which URL a link points to.
- */
 @Injectable({ providedIn: 'root' })
 export class QueryMemory {
   readonly #router = inject(Router);
@@ -25,7 +20,6 @@ export class QueryMemory {
       });
   }
 
-  /** Query params last used on `path` (for example `/dashboard`), or none. */
   forPath(path: string): Params {
     return this.#byPath().get(path) ?? {};
   }

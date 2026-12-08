@@ -6,7 +6,6 @@ import { type Page } from '@shared/models/page';
 import { map, type Observable } from 'rxjs';
 import { type AccountsQuery } from './accounts-query';
 
-/** The only place that knows json-server's query syntax (_sort, _page, X-Total-Count). */
 @Injectable({ providedIn: 'root' })
 export class AccountsApi {
   readonly #http = inject(HttpClient);

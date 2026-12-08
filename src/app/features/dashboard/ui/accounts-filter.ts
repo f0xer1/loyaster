@@ -26,7 +26,6 @@ export interface AccountsFilterValue {
   readonly appetite: readonly Appetite[];
 }
 
-/** Below the button if it fits, otherwise above it. */
 const POSITIONS: ConnectedPosition[] = [
   { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top', offsetY: 6 },
   { originX: 'end', originY: 'bottom', overlayX: 'end', overlayY: 'top', offsetY: 6 },
@@ -34,10 +33,7 @@ const POSITIONS: ConnectedPosition[] = [
   { originX: 'end', originY: 'top', overlayX: 'end', overlayY: 'bottom', offsetY: -6 },
 ];
 
-/**
- * Filter button with a popover. Choices are a draft until Apply, so the table does
- * not reload on every checkbox. Esc or a click outside closes without applying.
- */
+/** Choices are a draft until Apply, so the table does not reload on every checkbox. */
 @Component({
   selector: 'app-accounts-filter',
   imports: [CdkOverlayOrigin, CdkConnectedOverlay, A11yModule, Button, Icon],
@@ -84,7 +80,7 @@ export class AccountsFilter {
     this.close();
   }
 
-  /** Focus goes back to the Filter button, as after closing any popup. */
+  /** Returns focus to the Filter button, as after closing any popup. */
   protected close(): void {
     if (!this.open()) return;
     this.open.set(false);

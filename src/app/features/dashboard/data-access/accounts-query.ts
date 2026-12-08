@@ -6,10 +6,6 @@ import {
   APPETITES,
 } from '@shared/models/account';
 
-/**
- * State of the "My accounts" table. It lives in the URL only; this file is the one
- * place that knows the parameter names, the defaults and what counts as valid.
- */
 export const ACCOUNT_SORT_KEYS = [
   'name',
   'line',
@@ -26,7 +22,6 @@ export const ACCOUNT_SORT_KEYS = [
 
 export type AccountSortKey = (typeof ACCOUNT_SORT_KEYS)[number];
 
-/** Fields the rows of a page can be grouped by. */
 export const ACCOUNT_GROUP_KEYS = ['status', 'line', 'appetite'] as const;
 export type AccountGroupKey = (typeof ACCOUNT_GROUP_KEYS)[number];
 export type SortOrder = 'asc' | 'desc';
@@ -68,10 +63,7 @@ export function parseAccountsQuery(params: ParamMap): AccountsQuery {
   };
 }
 
-/**
- * `group` arranges the rows of the page already loaded, so it is read on its own and
- * changing it never refetches or resets the page.
- */
+/** Read separately: grouping the loaded page never refetches or resets it. */
 export function parseAccountsGroup(params: ParamMap): AccountGroupKey | null {
   const group = params.get('group');
   return ACCOUNT_GROUP_KEYS.find((key) => key === group) ?? null;
@@ -79,10 +71,7 @@ export function parseAccountsGroup(params: ParamMap): AccountGroupKey | null {
 
 export type AccountsQueryParams = Record<keyof AccountsQuery, string | null>;
 
-/**
- * Query params for router.navigate with queryParamsHandling 'merge'. Defaults become
- * null, which removes them, so a fresh dashboard keeps a clean URL.
- */
+/** Defaults become null so 'merge' removes them and the URL stays clean. */
 export function toQueryParams(query: AccountsQuery): AccountsQueryParams {
   const d = DEFAULT_ACCOUNTS_QUERY;
   return {
@@ -100,13 +89,11 @@ export function isSameQuery(a: AccountsQuery, b: AccountsQuery): boolean {
   return JSON.stringify(a) === JSON.stringify(b);
 }
 
-/** Changing anything but the page sends the user back to page 1. */
 export function applyPatch(query: AccountsQuery, patch: Partial<AccountsQuery>): AccountsQuery {
   const next = { ...query, ...patch };
   return 'page' in patch ? next : { ...next, page: 1 };
 }
 
-/** Header click cycles a column: ascending, descending, then back to unsorted. */
 export function nextSort(
   query: AccountsQuery,
   key: AccountSortKey,
@@ -116,7 +103,6 @@ export function nextSort(
   return { sort: null, order: 'asc' };
 }
 
-/** Comma-separated list, filtered to known values and kept in their canonical order. */
 function pickList<T extends string>(raw: string | null, allowed: readonly T[]): T[] {
   const values = new Set((raw ?? '').split(','));
   return allowed.filter((value) => values.has(value));

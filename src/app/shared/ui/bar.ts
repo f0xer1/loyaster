@@ -8,7 +8,6 @@ const FILL: Record<Tone, string> = {
   info: 'from-primary/10 to-primary',
 };
 
-/** Horizontal bar for a share or progress. `label` is the full text description. */
 @Component({
   selector: 'ui-bar',
   host: { role: 'img', '[attr.aria-label]': 'label()', class: 'block' },

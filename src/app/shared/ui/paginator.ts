@@ -52,7 +52,6 @@ export class Paginator {
   readonly label = input.required<string>();
   readonly page = input.required<number>();
   readonly pageCount = input.required<number>();
-  /** e.g. "11–20 of 26" */
   readonly range = input.required<string>();
   readonly size = input(10);
   readonly sizes = input<readonly number[]>([]);

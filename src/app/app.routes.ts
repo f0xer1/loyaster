@@ -10,7 +10,6 @@ export const routes: Routes = [
     loadChildren: () => import('@features/dashboard/dashboard.routes'),
   },
   {
-    // The accounts list is "My accounts" on the dashboard; a bare /accounts goes there.
     path: 'accounts',
     pathMatch: 'full',
     redirectTo: ({ queryParams }) =>

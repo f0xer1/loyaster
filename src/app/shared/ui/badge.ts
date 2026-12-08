@@ -11,7 +11,7 @@ const TONES: Record<BadgeTone, string> = {
   strong: 'bg-info-strong text-fg font-medium',
 };
 
-/** Pill with text. Colour is never the only carrier: the text says the same. */
+/** Colour is never the only carrier: the text says the same. */
 @Component({
   selector: 'ui-badge',
   host: { '[class]': 'classes()' },

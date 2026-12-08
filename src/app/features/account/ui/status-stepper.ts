@@ -2,7 +2,6 @@ import { Component, computed, input } from '@angular/core';
 import { LIFECYCLE_STEPS, type LifecycleStep } from '@shared/models/account';
 import { Icon } from '@shared/ui';
 
-/** Account lifecycle. Steps up to the current one are done; the rest are not started. */
 @Component({
   selector: 'app-status-stepper',
   imports: [Icon],

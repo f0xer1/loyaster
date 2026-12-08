@@ -6,7 +6,6 @@ import { type MetricHistory } from './metric-history';
 
 export const METRIC_HISTORY_TITLE_ID = 'metric-history-title';
 
-/** Chart of one metric over the years, with the same numbers as a table. */
 @Component({
   selector: 'app-metric-history-dialog',
   imports: [TrendChart, Icon, IconButton],

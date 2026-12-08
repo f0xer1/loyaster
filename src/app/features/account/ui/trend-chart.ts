@@ -5,7 +5,6 @@ const WIDTH = 300;
 const HEIGHT = 60;
 const PAD = 5;
 
-/** Sparkline in plain SVG; no chart library for one line. */
 @Component({
   selector: 'app-trend-chart',
   host: { class: 'block' },
@@ -37,9 +36,7 @@ const PAD = 5;
 })
 export class TrendChart {
   readonly points = input.required<readonly TrendPoint[]>();
-  /** What the values are, for the accessible description. */
   readonly label = input('Trend');
-  /** Formats values in the accessible description. */
   readonly format = input<(value: number) => string>((value) => `${value} percent`);
   readonly tall = input(false);
 

@@ -4,7 +4,7 @@ import { API_BASE_URL, SILENT_ERROR } from '@core/http/api-config';
 import { type Policy, type PolicyDraft } from '@shared/models/policy';
 import { map, type Observable } from 'rxjs';
 
-/** Writes are SILENT_ERROR: the store rolls back and reports the failure itself. */
+// Writes are SILENT_ERROR: the store rolls back and reports the failure itself.
 const SILENT = { context: new HttpContext().set(SILENT_ERROR, true) };
 
 @Injectable({ providedIn: 'root' })

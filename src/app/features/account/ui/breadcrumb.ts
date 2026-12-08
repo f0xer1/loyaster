@@ -3,7 +3,6 @@ import { type Params, RouterLink } from '@angular/router';
 
 export interface Crumb {
   readonly label: string;
-  /** Missing for the current page. */
   readonly link?: string;
   readonly queryParams?: Params;
   readonly fragment?: string;

@@ -12,11 +12,7 @@ export class AccountApi {
   readonly #baseUrl = inject(API_BASE_URL);
   readonly #details = new Map<number, Observable<Account>>();
 
-  /**
-   * One request per account for the resolver, the title and the page: the first caller
-   * starts it, later callers get the cached result. A failed request is not cached.
-   * The resolver reports failures itself, so the global toast is skipped.
-   */
+  // Shared by resolver, title and page; failures are not cached. Resolver reports errors itself.
   detail(id: number): Observable<Account> {
     let detail$ = this.#details.get(id);
     if (!detail$) {
@@ -33,7 +29,7 @@ export class AccountApi {
     return detail$;
   }
 
-  /** Called after a policy change, so the next visit shows fresh premium figures. */
+  // After a policy change, so the next visit shows fresh premium figures.
   invalidate(id: number): void {
     this.#details.delete(id);
   }
@@ -62,7 +58,6 @@ export class AccountApi {
     });
   }
 
-  /** Returns the whole message: the reply is appended and the state becomes "responded". */
   reply(messageId: number, body: string): Observable<Message> {
     return this.#http.post<Message>(
       `${this.#baseUrl}/messages/${messageId}/replies`,

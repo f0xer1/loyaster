@@ -55,7 +55,6 @@ import { WinnabilityPanel } from './ui/winnability-panel';
   templateUrl: './account-page.html',
 })
 export class AccountPage {
-  /** From accountResolver, bound by withComponentInputBinding. */
   readonly account = input.required<Account>();
   protected readonly policies = inject(PoliciesStore);
   protected readonly detail = inject(AccountDetailStore);
@@ -69,7 +68,6 @@ export class AccountPage {
 
   protected readonly sections = computed(() => detailsSections(this.account()));
 
-  /** Both lead back to the dashboard as it was left: same filters, sort and page. */
   protected readonly crumbs = computed<Crumb[]>(() => {
     const queryParams = this.#queryMemory.forPath('/dashboard');
     return [
@@ -79,10 +77,10 @@ export class AccountPage {
     ];
   });
 
-  /** The form is a child route, so the dialog has a URL and survives a reload. */
+  // Child route, so the dialog has a URL and survives a reload.
   protected openPolicyForm(policyId?: number): void {
     const path = policyId === undefined ? ['policies', 'new'] : ['policies', policyId, 'edit'];
-    // The dialog opens over the page, so the page keeps its scroll position.
+    // Dialog opens over the page, so keep its scroll position.
     void this.#router.navigate(path, { relativeTo: this.#route, scroll: 'manual' });
   }
 
@@ -108,7 +106,7 @@ export class AccountPage {
     });
   }
 
-  /** Same scroller as the router's anchor scrolling: stops below the sticky header and moves focus. */
+  // Router's anchor scroller: stops below the sticky header and moves focus.
   protected scrollTo(id: string): void {
     this.#scroller.scrollToAnchor(id, { behavior: scrollBehavior() });
   }

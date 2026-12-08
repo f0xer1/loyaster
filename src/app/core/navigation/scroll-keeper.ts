@@ -19,18 +19,11 @@ import {
 const HOLD_MS = 5000;
 const USER_INPUT = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
 
-/** Space above an anchor: the sticky header plus a gap, as set in CSS (`scroll-padding-top`). */
 export function anchorOffset(root: HTMLElement): number {
   return Number.parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
 }
 
-/**
- * The router scrolls once, right after the new page renders. Data that arrives later
- * (skeletons replaced by tables, cards above the target filling in) then moves the
- * target away, or the page is still too short to reach a position restored by Back.
- * Until the user scrolls, types or clicks, this re-applies the same target every time
- * the page changes size. Navigations with `scroll: 'manual'` cancel it.
- */
+/** The router scrolls once after render; late data then moves the target, so re-apply it on resize until user input. */
 @Injectable({ providedIn: 'root' })
 export class ScrollKeeper {
   readonly #document = inject(DOCUMENT);
@@ -57,7 +50,6 @@ export class ScrollKeeper {
       .subscribe();
   }
 
-  /** What to re-apply for this scroll event, or null when growth cannot move the target. */
   #reapplyFor(event: Scroll): (() => void) | null {
     // The same page is already loaded, and re-applying would cut ScrollMotion's animation.
     if (event.scrollBehavior === 'manual' || this.#motion.samePage) return null;

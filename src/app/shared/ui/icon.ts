@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { type IconName, ICONS } from './icons';
 
-/** Decorative SVG icon. Give the surrounding control an accessible name instead. */
+/** Decorative: give the surrounding control an accessible name. */
 @Component({
   selector: 'ui-icon',
   host: { 'aria-hidden': 'true', class: 'inline-flex shrink-0' },

@@ -2,10 +2,7 @@ import { Component, type ElementRef, input, output, viewChildren } from '@angula
 import { type WorkQueueTab } from '@shared/models/work-item';
 import { type QueueTabView } from '../data-access/work-queue-store';
 
-/**
- * WAI-ARIA tabs with a roving tabindex: Tab enters the selected tab only, arrows,
- * Home and End move between tabs and select them (automatic activation).
- */
+/** WAI-ARIA tabs: roving tabindex, automatic activation on arrows/Home/End. */
 @Component({
   selector: 'app-queue-tabs',
   host: {
@@ -44,7 +41,6 @@ export class QueueTabs {
   readonly tabs = input.required<readonly QueueTabView[]>();
   readonly selected = input.required<WorkQueueTab>();
   readonly label = input.required<string>();
-  /** id of the tabpanel element these tabs control. */
   readonly panelId = input.required<string>();
   readonly selectedChange = output<WorkQueueTab>();
 

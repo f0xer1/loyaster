@@ -3,7 +3,6 @@ import { type ApiError } from '@shared/models/api-error';
 import { Button } from './button';
 import { Icon } from './icon';
 
-/** Inline failure of one block, with a retry. Other blocks on the page keep working. */
 @Component({
   selector: 'ui-error-state',
   imports: [Icon, Button],

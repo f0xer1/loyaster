@@ -1,6 +1,5 @@
 import { Component, Directive, input } from '@angular/core';
 
-/** Native input, select or textarea in the app's style. Validity comes from aria-invalid. */
 @Directive({
   selector: 'input[uiInput], select[uiInput], textarea[uiInput]',
   host: {
@@ -10,10 +9,7 @@ import { Component, Directive, input } from '@angular/core';
 })
 export class InputDirective {}
 
-/**
- * Label, control and message. The control is projected; give it `id` = fieldId and
- * `aria-describedby` = fieldId + '-message' so the message is read with the field.
- */
+/** Give the projected control `id` = fieldId and `aria-describedby` = fieldId + '-message'. */
 @Component({
   selector: 'ui-form-field',
   host: { class: 'grid content-start gap-1.5' },

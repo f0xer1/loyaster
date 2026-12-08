@@ -41,18 +41,13 @@ const MONEY_FIELDS = [
   'premium',
 ] as const satisfies readonly FieldName[];
 
-/**
- * Routed component for /policies/new and /policies/:policyId/edit. It renders nothing
- * itself: it opens a CDK dialog with the form, and closing the dialog navigates back,
- * so the dialog state is in the URL like the rest of the app.
- */
+// Routed so the dialog state is in the URL; closing the dialog navigates back.
 @Component({
   selector: 'app-policy-form-dialog',
   imports: [ReactiveFormsModule, Button, FormField, Icon, IconButton, InputDirective],
   templateUrl: './policy-form-dialog.html',
 })
 export class PolicyFormDialog {
-  /** Route param of the edit route; undefined when adding. */
   readonly policyId = input<string>();
 
   readonly #dialog = inject(Dialog);
@@ -67,12 +62,11 @@ export class PolicyFormDialog {
   #policy?: Policy;
 
   protected readonly form = createPolicyForm(inject(NonNullableFormBuilder));
-  /** Reactive forms are not signals: this makes status changes (async checks) re-render. */
+  // Reactive forms are not signals: this re-renders on status changes (async checks).
   protected readonly status = toSignal(this.form.statusChanges, {
     initialValue: this.form.status,
   });
   protected readonly submitted = signal(false);
-  /** Reason the last save failed, shown above the buttons; the form keeps its values. */
   protected readonly saveError = signal<string | null>(null);
   protected readonly saving = this.#store.saving;
   protected readonly editing = computed(() => this.policyId() !== undefined);
@@ -92,7 +86,7 @@ export class PolicyFormDialog {
       ),
     );
 
-    // Opens once the policies are loaded (a reload of the edit URL starts empty).
+    // Wait for policies: a reload of the edit URL starts empty.
     effect(() => {
       const state = this.#store.state();
       if (this.#ref || state.status === 'loading') return;
@@ -109,7 +103,6 @@ export class PolicyFormDialog {
     this.#destroyRef.onDestroy(() => this.#ref?.close());
   }
 
-  /** Message to show under a field: only after the user has been there or tried to save. */
   protected error(name: FieldName): string | null {
     const control = this.form.controls[name];
     const visible = control.touched || control.dirty || this.submitted();
@@ -175,14 +168,12 @@ export class PolicyFormDialog {
       backdropClass: 'app-dialog-backdrop',
       panelClass: 'policy-form-panel',
     });
-    // Esc, the close button, Cancel and a successful save all end here.
     this.#ref.closed.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe(() => {
       this.#ref = undefined;
       this.#leave();
     });
   }
 
-  /** Pending policies have no dates yet: the fields are cleared and disabled. */
   #syncDates(): void {
     const { effective, expiration, status } = this.form.controls;
     for (const control of [effective, expiration]) {
@@ -197,7 +188,7 @@ export class PolicyFormDialog {
   }
 
   #focusFirstInvalid(): void {
-    // After the error messages render, so the invalid field is announced with its message.
+    // After errors render, so the field is announced with its message.
     setTimeout(() => {
       this.formElement()
         ?.nativeElement.querySelector<HTMLElement>('[aria-invalid="true"]')

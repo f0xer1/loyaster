@@ -2,7 +2,6 @@ import { type Message, type MessageState } from '@shared/models/message';
 import { type ChoiceGroup } from '@shared/ui';
 
 export type MessageGroupBy = 'state' | 'sender' | 'none';
-/** A message state, or "attachments" for messages that carry files. */
 export type MessageFilterValue = MessageState | 'attachments';
 
 export interface MessageGroup {
@@ -34,10 +33,6 @@ export const MESSAGE_GROUPINGS: readonly ChoiceGroup<MessageGroupBy>[] = [
   },
 ];
 
-/**
- * Text search over subject, sender and body, then the filters: states are alternatives
- * (any of them), "attachments" narrows further.
- */
 export function filterMessages(
   messages: readonly Message[],
   term: string,
@@ -57,7 +52,6 @@ export function filterMessages(
   );
 }
 
-/** Groups keep the API order inside; empty groups are left out. */
 export function groupMessages(
   messages: readonly Message[],
   groupBy: MessageGroupBy,

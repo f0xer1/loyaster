@@ -57,9 +57,7 @@ import { ACCOUNT_COLUMNS, type AccountColumn } from './accounts-columns';
 export class AccountsTable {
   readonly state = input.required<LoadState<Page<AccountRow>>>();
   readonly sort = input.required<Pick<AccountsQuery, 'sort' | 'order'>>();
-  /** Groups the rows of the page; null keeps one list. */
   readonly groupBy = input<AccountGroupKey | null>(null);
-  /** Read by screen readers before the table, e.g. "My accounts, page 2 of 3". */
   readonly caption = input.required<string>();
   readonly sortChange = output<AccountSortKey>();
   readonly retry = output();

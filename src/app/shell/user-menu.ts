@@ -3,7 +3,6 @@ import { Component, input, output } from '@angular/core';
 import { type Me } from '@shared/models/me';
 import { type Role, ROLES } from '@shared/models/role';
 
-/** Avatar button with the mock role switcher (underwriter can edit, viewer cannot). */
 @Component({
   selector: 'app-user-menu',
   imports: [CdkMenuTrigger, CdkMenu, CdkMenuItemRadio],

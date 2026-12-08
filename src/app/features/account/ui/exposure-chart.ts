@@ -5,7 +5,7 @@ import { type ExposureSlice } from '../data-access/policy-math';
 
 const SHOWN = 3;
 
-/** Three largest lines and "Other"; one image with the full description for screen readers. */
+// One image with the full description for screen readers.
 @Component({
   selector: 'app-exposure-chart',
   imports: [Bar],

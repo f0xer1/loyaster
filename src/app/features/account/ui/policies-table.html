@@ -100,7 +100,6 @@
                     </td>
                     @for (date of [row.effective, row.expiration]; track $index) {
                       <td class="px-3" [class.text-fg-muted]="date === null">
-                        <!-- A pending policy has no dates yet: say so, as the mockup does. -->
                         {{
                           date === null && row.status === 'Pending' ? 'Pending' : (date | shortDate)
                         }}

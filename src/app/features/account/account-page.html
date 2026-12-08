@@ -65,7 +65,6 @@
     <ui-badge sectionActions tone="strong">{{ count }} new</ui-badge>
   }
   <ui-card>
-    <!-- Below the fold: the block's code loads when it scrolls into view. -->
     @defer (on viewport) {
       <app-message-list
         [state]="detail.messages()"
@@ -100,5 +99,4 @@
   </ui-card>
 </ui-page-section>
 
-<!-- Policy form dialog (child route). -->
 <router-outlet />

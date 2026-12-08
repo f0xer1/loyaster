@@ -11,16 +11,10 @@ export interface Choice<T extends string = string> {
 }
 
 export interface ChoiceGroup<T extends string = string> {
-  /** Names the group for screen readers; shown as a heading when there are several. */
   readonly label: string;
   readonly choices: readonly Choice<T>[];
 }
 
-/**
- * Toolbar button with a menu of choices: checkboxes (`multiple`, e.g. a filter) or radios
- * (e.g. group by), one radio per group (e.g. sort field and order). Holds no state: it
- * shows `selected` and emits the next selection.
- */
 @Component({
   selector: 'ui-choice-menu',
   imports: [CdkMenuTrigger, CdkMenuGroup, Button, Icon, Menu, MenuItemCheckbox, MenuItemRadio],
@@ -103,7 +97,6 @@ export class ChoiceMenu {
   readonly multiple = input(false);
   readonly selectedChange = output<readonly string[]>();
 
-  /** Labels of the chosen radios, e.g. "Premium, Descending". */
   protected readonly selectedLabel = computed(() => {
     const selected = this.selected();
     return this.groups()
@@ -123,7 +116,6 @@ export class ChoiceMenu {
     return chosen ? `${this.label()}: ${chosen}` : this.label();
   });
 
-  /** Replaces the choice of this group and keeps the other groups' choices. */
   protected choose(group: ChoiceGroup, value: string): void {
     const others = this.selected().filter(
       (selected) => !group.choices.some((choice) => choice.value === selected),

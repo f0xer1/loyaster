@@ -4,11 +4,7 @@ import { normalizePolicyNo } from './policy-form-model';
 
 export const UNIQUE_CHECK_DEBOUNCE_MS = 300;
 
-/**
- * Asks the API whether the policy number is free. Angular unsubscribes from the previous
- * check on every keystroke, so the timer acts as a debounce and switchMap drops stale
- * answers. A failed check blocks submit instead of letting a duplicate through.
- */
+// Angular drops the previous check per keystroke, so the timer debounces; a failed check blocks submit.
 export function uniquePolicyNoValidator(
   isUnique: (policyNo: string, excludeId?: number) => Observable<boolean>,
   excludeId?: () => number | undefined,

@@ -5,18 +5,9 @@ import { NavigationEnd, NavigationSkipped, Router } from '@angular/router';
 import { filter } from 'rxjs';
 import { pathOf } from './url-path';
 
-/** Set on the root while the router's next scroll should animate; base.css reads it. */
 export const SMOOTH_SCROLL_ATTR = 'data-smooth-scroll';
 
-/**
- * Animates the router's scroll when the page stays the same: "Accounts" on the dashboard
- * glides to "My accounts", "Dashboard" glides back to the top. A new page still jumps:
- * it is still loading, and an animation from the old position would only show that.
- *
- * The router scrolls to anchors and to the top without a `behavior`, so the root's
- * `scroll-behavior` decides. Restoring a position on Back passes `instant` and is not
- * affected, nor is `ScrollKeeper`. Reduced motion turns the animation off in CSS.
- */
+/** The router scrolls without a `behavior`, so the root's `scroll-behavior` (set here) decides. */
 @Injectable({ providedIn: 'root' })
 export class ScrollMotion {
   readonly #router = inject(Router);
@@ -24,7 +15,6 @@ export class ScrollMotion {
   #path: string | null = null;
   #samePage = false;
 
-  /** True when the last navigation kept the page: only the query or fragment changed. */
   get samePage(): boolean {
     return this.#samePage;
   }
