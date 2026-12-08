@@ -1,25 +1,23 @@
-<ui-card padding="none" class="overflow-hidden">
+<ui-card>
   @let current = state();
   @switch (current.status) {
     @case ('error') {
-      <div class="p-5"><ui-error-state [error]="current.error" /></div>
+      <ui-error-state [error]="current.error" />
     }
     @default {
       @if (cards(); as list) {
-        <ul class="flex gap-4 overflow-x-auto px-5 py-5 sm:px-9">
+        <ul class="flex gap-4 overflow-x-auto pb-1">
           @for (card of list; track card.policy.id) {
             <li
-              class="w-80 shrink-0 rounded-xl bg-surface-raised px-6 py-6"
+              class="max-w-80 min-w-64 flex-1 shrink-0 rounded-lg bg-surface-raised p-4"
               [class.opacity-60]="card.policy.pending"
             >
-              <h3 class="flex items-center gap-2 text-xl">
-                <ui-icon [name]="card.icon" [size]="24" class="shrink-0" [class]="card.accent" />
+              <h3 class="flex items-center gap-2 text-base font-semibold">
+                <ui-icon [name]="card.icon" [size]="18" class="shrink-0" [class]="card.accent" />
                 <span class="truncate">{{ card.policy.lob }}</span>
               </h3>
-              <p class="text-lg leading-7 text-fg-muted">
-                Premium: {{ card.policy.premium | money: 'full' }}
-              </p>
-              <p class="text-lg leading-7 text-fg-muted">
+              <p class="text-fg-muted">Premium: {{ card.policy.premium | money: 'full' }}</p>
+              <p class="text-fg-muted">
                 Eff.Date:
                 @if (card.policy.effective; as effective) {
                   {{ effective | date: 'M/d/yyyy' }}
@@ -34,9 +32,9 @@
         </ul>
       } @else {
         <ui-skeleton>
-          <div class="flex gap-4 overflow-hidden px-5 py-5 sm:px-9">
+          <div class="flex gap-4 overflow-hidden pb-1">
             @for (card of [1, 2, 3, 4, 5]; track card) {
-              <div class="ghost h-34 w-80 shrink-0 rounded-xl"></div>
+              <div class="ghost h-24 w-64 shrink-0 rounded-lg"></div>
             }
           </div>
         </ui-skeleton>

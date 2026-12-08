@@ -133,19 +133,22 @@ Full table: [ADR 0006](docs/adr/0006-data-fetching-and-caching.md).
 
 ## AI tools
 
-> _Author: replace this section with your own words before submitting._
+I built this project with AI as the main tool, and I led the work myself.
 
-- **Planning.** Claude (claude.ai) helped analyse the brief and mockups and write the design documents: requirements, architecture, ADRs, low-level design and the task plan. Every decision in them was reviewed and chosen by me.
-- **Implementation.** Claude Code generated most of the code from that plan, one task and one commit at a time. I reviewed each diff before the next task.
-- **Verification.** Claude Code drove a browser through Playwright to check layouts at several widths, keyboard flows and error states.
-- **Reviewed by hand:**
-  - the RxJS pipelines in the stores;
-  - the interceptor order;
-  - the URL state flow;
-  - the cache invalidation;
-  - the optimistic save and rollback (run by hand with `FAIL-0001`);
-  - the form validation messages.
-- **Not AI-generated:** the seed data and the choice of trade-offs.
+- **Planning.** I analysed the brief and mockups with Claude and turned them into an
+  architecture and a task plan. The key decisions are mine: Signals over NgRx,
+  route-scoped stores, URL as the state for lists, json-server with custom endpoints.
+- **Delegation.** Claude Code took one task at a time from my plan, under fixed rules:
+  standalone components, strict types, no data in components, module boundaries.
+- **Review and fixes.** I read every diff. I rejected or reworked changes that broke the
+  architecture or missed edge cases, and refined the structure as the project grew.
+- **Pipelines.** I set up a plan → implement → lint/test → review → browser check loop,
+  and a CI workflow that runs format, lint, tests, build and e2e on every PR.
+- **Verification.** Playwright, driven by Claude Code, checked layouts at 768–1920 px,
+  keyboard flows and error states. I checked the RxJS flows, the optimistic save and
+  rollback, and the forms by hand.
+
+AI wrote most of the code. I decided what to build and how, and I own the result.
 
 ## Status
 
@@ -214,7 +217,6 @@ Full table: [ADR 0006](docs/adr/0006-data-fetching-and-caching.md).
 | "Admin" repeated five times in the navigation                                       | Once                                                                                  |                                                   |
 | Work queue tab says "(12)" but shows 6 rows                                         | 12 seeded items; the table scrolls with a sticky header                               | Counters match the data                           |
 | Originator "Me" with initials "MK"                                                  | "Me" uses the current user's initials                                                 |                                                   |
-| A "Policies" heading on both the cards strip and the table                          | The strip is titled "Policy summary"                                                  | Two identical headings confuse screen readers     |
 | Some messages mention real-estate or auto policies on a marine account              | Left as is                                                                            | It is seed data, not logic                        |
 
 ## Trade-offs
