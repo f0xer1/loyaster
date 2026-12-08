@@ -5,6 +5,7 @@
   size="sm"
   cdkOverlayOrigin
   #origin="cdkOverlayOrigin"
+  #trigger
   aria-haspopup="dialog"
   [attr.aria-expanded]="open()"
   [attr.aria-label]="buttonLabel()"
@@ -30,9 +31,9 @@
   [cdkConnectedOverlayPush]="true"
   [cdkConnectedOverlayHasBackdrop]="true"
   cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
-  (backdropClick)="open.set(false)"
+  (backdropClick)="close()"
   (detach)="open.set(false)"
-  (overlayKeydown)="$event.key === 'Escape' && open.set(false)"
+  (overlayKeydown)="$event.key === 'Escape' && close()"
 >
   <form
     role="dialog"
