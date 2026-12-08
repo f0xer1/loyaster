@@ -10,6 +10,13 @@
     @variant sticky-header {
       scroll-padding-top: calc(var(--app-header-height, 0px) + 1rem);
     }
+
+    /* Set by ScrollMotion for in-page navigation: "Accounts" glides to "My accounts". */
+    &[data-smooth-scroll] {
+      @media (prefers-reduced-motion: no-preference) {
+        scroll-behavior: smooth;
+      }
+    }
   }
 
   body {
