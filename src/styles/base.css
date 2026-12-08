@@ -2,6 +2,7 @@
   html {
     color-scheme: dark;
     -webkit-font-smoothing: antialiased;
+    scrollbar-gutter: stable;
 
     /* Keeps focused elements out from under the pinned header (WCAG 2.4.11); also the anchor offset. */
     @variant sticky-header {
