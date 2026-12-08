@@ -1,3 +1,4 @@
+import { Dialog } from '@angular/cdk/dialog';
 import { ViewportScroller } from '@angular/common';
 import { Component, computed, effect, inject, input } from '@angular/core';
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
@@ -8,6 +9,11 @@ import { type Account } from '@shared/models/account';
 import { Badge, Button, Card, Icon, PageSection, Skeleton } from '@shared/ui';
 import { scrollBehavior } from '@shared/utils/motion';
 import { detailsSections } from './account-sections';
+import { type HistoryMetric, metricHistory } from './metric-history/metric-history';
+import {
+  METRIC_HISTORY_TITLE_ID,
+  MetricHistoryDialog,
+} from './metric-history/metric-history-dialog';
 import { AccountDetailStore } from './data-access/account-detail-store';
 import { PoliciesStore } from './data-access/policies-store';
 import { AccountHeader } from './ui/account-header';
@@ -59,6 +65,7 @@ export class AccountPage {
   readonly #route = inject(ActivatedRoute);
   readonly #scroller = inject(ViewportScroller);
   readonly #queryMemory = inject(QueryMemory);
+  readonly #dialog = inject(Dialog);
 
   protected readonly sections = computed(() => detailsSections(this.account()));
 
@@ -97,6 +104,17 @@ export class AccountPage {
 
   protected notInDemo(what: string): void {
     this.#toasts.info(`${what} is not part of this demo.`);
+  }
+
+  protected openHistory(metric: HistoryMetric): void {
+    this.#dialog.open(MetricHistoryDialog, {
+      data: metricHistory(this.account(), metric),
+      ariaLabelledBy: METRIC_HISTORY_TITLE_ID,
+      ariaModal: true,
+      autoFocus: 'first-heading',
+      restoreFocus: true,
+      backdropClass: 'app-dialog-backdrop',
+    });
   }
 
   /** Same scroller as the router's anchor scrolling: stops below the sticky header and moves focus. */

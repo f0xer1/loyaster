@@ -1,3 +1,4 @@
+import { type TrendPoint } from './trend';
 import { type Tone } from './tone';
 
 export type IsoDate = string;
@@ -77,6 +78,10 @@ export interface Account extends AccountRow {
   readonly attention: readonly AttentionItem[];
   readonly compliance: readonly ComplianceItem[];
   readonly risks: readonly RiskItem[];
+  /** Yearly loss ratio in percent, oldest first; the last point is now. */
+  readonly lossRatioHistory: readonly TrendPoint[];
+  /** Yearly written premium in dollars, oldest first; the last point is now. */
+  readonly premiumHistory: readonly TrendPoint[];
   readonly documents: readonly AccountDocument[];
 }
 

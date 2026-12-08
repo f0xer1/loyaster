@@ -153,7 +153,7 @@ Full table: [ADR 0006](docs/adr/0006-data-fetching-and-caching.md).
 - [x] **Account page:**
   - resolver with a cached detail request;
   - header and "Needs attention";
-  - performance metrics with the exposure chart computed from policies;
+  - performance metrics with the exposure chart computed from policies; "View history" and "View trend" open the loss ratio and premium by year as a chart and a table;
   - policy summary cards, account status stepper, compliance list;
   - winnability panel with factors, trend and recommendations ("Apply" is a real `PATCH`);
   - communication list loaded with `@defer (on viewport)`, with attachment names and sizes, reply threads, and an inline reply form (reactive form, `POST /messages/:id/replies`);
