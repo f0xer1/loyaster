@@ -51,7 +51,7 @@ export class DashboardPage {
     () => `My accounts, page ${this.accounts.query().page} of ${this.accounts.pageCount()}`,
   );
 
-  protected runQuickAction(action: QuickAction): void {
+  protected runQuickAction(action: QuickAction | 'New account'): void {
     this.#toasts.info(`${action} is not part of this demo.`);
   }
 }

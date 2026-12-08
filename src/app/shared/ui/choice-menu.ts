@@ -18,7 +18,8 @@ export interface ChoiceGroup<T extends string = string> {
 
 /**
  * Toolbar button with a menu of choices: checkboxes (`multiple`, e.g. a filter) or radios
- * (e.g. group by). Holds no state: it shows `selected` and emits the next selection.
+ * (e.g. group by), one radio per group (e.g. sort field and order). Holds no state: it
+ * shows `selected` and emits the next selection.
  */
 @Component({
   selector: 'ui-choice-menu',
@@ -74,7 +75,7 @@ export interface ChoiceGroup<T extends string = string> {
                   type="button"
                   uiMenuItemRadio
                   [checked]="checked"
-                  (triggered)="selectedChange.emit([choice.value])"
+                  (triggered)="choose(group, choice.value)"
                 >
                   <span
                     aria-hidden="true"
@@ -102,11 +103,14 @@ export class ChoiceMenu {
   readonly multiple = input(false);
   readonly selectedChange = output<readonly string[]>();
 
+  /** Labels of the chosen radios, e.g. "Premium, Descending". */
   protected readonly selectedLabel = computed(() => {
-    const [value] = this.selected();
+    const selected = this.selected();
     return this.groups()
       .flatMap((group) => group.choices)
-      .find((choice) => choice.value === value)?.label;
+      .filter((choice) => selected.includes(choice.value))
+      .map((choice) => choice.label)
+      .join(', ');
   });
 
   /** The visible count and choice are hidden from screen readers; the label says it all. */
@@ -118,6 +122,14 @@ export class ChoiceMenu {
     const chosen = this.selectedLabel();
     return chosen ? `${this.label()}: ${chosen}` : this.label();
   });
+
+  /** Replaces the choice of this group and keeps the other groups' choices. */
+  protected choose(group: ChoiceGroup, value: string): void {
+    const others = this.selected().filter(
+      (selected) => !group.choices.some((choice) => choice.value === selected),
+    );
+    this.selectedChange.emit([...others, value]);
+  }
 
   protected toggle(value: string): void {
     const selected = this.selected();

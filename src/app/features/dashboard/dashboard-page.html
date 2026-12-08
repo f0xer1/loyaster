@@ -38,10 +38,16 @@
       (searchChange)="accounts.patchQuery({ q: $event }, { replaceUrl: true })"
       (filterChange)="accounts.patchQuery($event)"
       (resetFilters)="accounts.resetFilters()"
+      [sort]="accounts.query()"
+      (sortChange)="accounts.setSort($event.sort, $event.order)"
+      [groupBy]="accounts.groupBy()"
+      (groupChange)="accounts.setGroup($event)"
+      (create)="runQuickAction('New account')"
     />
     <app-accounts-table
       [state]="accounts.state()"
       [sort]="accounts.query()"
+      [groupBy]="accounts.groupBy()"
       [caption]="caption()"
       (sortChange)="accounts.sortBy($event)"
       (retry)="accounts.reload()"

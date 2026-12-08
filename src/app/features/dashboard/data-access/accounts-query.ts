@@ -25,6 +25,10 @@ export const ACCOUNT_SORT_KEYS = [
 ] as const;
 
 export type AccountSortKey = (typeof ACCOUNT_SORT_KEYS)[number];
+
+/** Fields the rows of a page can be grouped by. */
+export const ACCOUNT_GROUP_KEYS = ['status', 'line', 'appetite'] as const;
+export type AccountGroupKey = (typeof ACCOUNT_GROUP_KEYS)[number];
 export type SortOrder = 'asc' | 'desc';
 export const PAGE_SIZES = [10, 20, 50] as const;
 
@@ -62,6 +66,15 @@ export function parseAccountsQuery(params: ParamMap): AccountsQuery {
     page: Number.isInteger(page) && page >= 1 ? page : DEFAULT_ACCOUNTS_QUERY.page,
     size: PAGE_SIZES.find((allowed) => allowed === size) ?? DEFAULT_ACCOUNTS_QUERY.size,
   };
+}
+
+/**
+ * `group` arranges the rows of the page already loaded, so it is read on its own and
+ * changing it never refetches or resets the page.
+ */
+export function parseAccountsGroup(params: ParamMap): AccountGroupKey | null {
+  const group = params.get('group');
+  return ACCOUNT_GROUP_KEYS.find((key) => key === group) ?? null;
 }
 
 export type AccountsQueryParams = Record<keyof AccountsQuery, string | null>;

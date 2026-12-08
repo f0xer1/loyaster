@@ -149,7 +149,7 @@ Full table: [ADR 0006](docs/adr/0006-data-fetching-and-caching.md).
 - [x] **Dashboard:**
   - work queue with tabs (roving tabindex, URL state);
   - portfolio goals, quick actions, market intelligence;
-  - "My accounts" with server-side search, status / appetite filters, sort on ten columns, paging and page size, all in the URL.
+  - "My accounts" with server-side search, status / appetite filters, sort on eleven columns (headers or the Sort menu), paging and page size, all in the URL. Group arranges the rows of the page by status, line or appetite (`group` in the URL, no new request). "+ New" is a stub like the quick actions.
 - [x] **Navigation**: the header (greeting and main nav) stays pinned while the page scrolls, on screens at least 768 px wide and 640 px tall. "Accounts" leads to "My accounts" on the dashboard (`/dashboard#my-accounts`) from any page, and is the current item on account pages. See [Navigation and scrolling](#navigation-and-scrolling).
 - [x] **Account page:**
   - resolver with a cached detail request;

@@ -23,7 +23,12 @@ import {
   WinnabilityBadge,
 } from '@shared/ui';
 import { lossRatioTone } from '@shared/utils/tone';
-import { type AccountSortKey, type AccountsQuery } from '../data-access/accounts-query';
+import {
+  type AccountGroupKey,
+  type AccountSortKey,
+  type AccountsQuery,
+} from '../data-access/accounts-query';
+import { groupAccounts } from './accounts-groups';
 import { ACCOUNT_COLUMNS, type AccountColumn } from './accounts-columns';
 
 @Component({
@@ -52,6 +57,8 @@ import { ACCOUNT_COLUMNS, type AccountColumn } from './accounts-columns';
 export class AccountsTable {
   readonly state = input.required<LoadState<Page<AccountRow>>>();
   readonly sort = input.required<Pick<AccountsQuery, 'sort' | 'order'>>();
+  /** Groups the rows of the page; null keeps one list. */
+  readonly groupBy = input<AccountGroupKey | null>(null);
   /** Read by screen readers before the table, e.g. "My accounts, page 2 of 3". */
   readonly caption = input.required<string>();
   readonly sortChange = output<AccountSortKey>();
@@ -60,6 +67,7 @@ export class AccountsTable {
 
   protected readonly columns = ACCOUNT_COLUMNS;
   protected readonly rows = computed(() => dataOf(this.state())?.items);
+  protected readonly groups = computed(() => groupAccounts(this.rows() ?? [], this.groupBy()));
   protected readonly lossRatioTone = lossRatioTone;
 
   protected direction(column: AccountColumn): SortDirection | null {
