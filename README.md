@@ -4,6 +4,7 @@ An underwriter workspace with two screens, a **Dashboard** and an **Account** pa
 
 - **Live demo:** https://loyaster.vercel.app
 - **Repository:** https://github.com/f0xer1/loyaster
+- **Video walkthrough** (5 min, captions and a voice-over generated with the Kokoro TTS model): [docs/demo/loyaster-demo.mp4](docs/demo/loyaster-demo.mp4)
 
 ## Contents
 
