@@ -9,7 +9,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test --watch=false",
     "lint": "ng lint",
-    "e2e": "node -e \"console.log('Playwright is added in a later commit.')\"",
+    "e2e": "playwright test",
     "format": "prettier --write ."
   },
   "private": true,
@@ -32,6 +32,7 @@
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/angular": "^19.6.0",
     "@testing-library/dom": "^10.4.2",

@@ -14,11 +14,5 @@ export const routes: Routes = [
     path: 'accounts',
     loadChildren: () => import('@features/account/account.routes'),
   },
-  // Temporary review page for shared/ui; removed before release.
-  {
-    path: 'kit',
-    title: 'UI kit',
-    loadComponent: () => import('./shell/kit-page').then((m) => m.KitPage),
-  },
   { path: '**', title: 'Page not found', component: NotFoundPage },
 ];

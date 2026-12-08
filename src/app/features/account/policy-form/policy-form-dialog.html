@@ -35,6 +35,7 @@
             uiInput
             id="pf-lob"
             formControlName="lob"
+            aria-required="true"
             aria-describedby="pf-lob-message"
             [attr.aria-invalid]="!!error('lob')"
           >
@@ -54,6 +55,7 @@
             uiInput
             id="pf-policy-no"
             formControlName="policyNo"
+            aria-required="true"
             autocomplete="off"
             class="uppercase"
             aria-describedby="pf-policy-no-message"
@@ -94,6 +96,7 @@
             type="date"
             id="pf-effective"
             formControlName="effective"
+            [attr.aria-required]="form.controls.status.value === 'Active'"
             aria-describedby="pf-effective-message"
             [attr.aria-invalid]="!!error('effective')"
           />
@@ -109,6 +112,7 @@
             type="date"
             id="pf-expiration"
             formControlName="expiration"
+            [attr.aria-required]="form.controls.status.value === 'Active'"
             aria-describedby="pf-expiration-message"
             [attr.aria-invalid]="!!error('expiration')"
           />
@@ -135,6 +139,7 @@
               class="text-right tabular"
               [id]="'pf-' + name"
               [formControlName]="name"
+              [attr.aria-required]="name === 'premium'"
               [attr.aria-describedby]="'pf-' + name + '-message'"
               [attr.aria-invalid]="!!error(name)"
             />
