@@ -48,6 +48,18 @@ export interface ComplianceItem {
   readonly done: boolean;
 }
 
+/** A risk the underwriter assessed on the account. */
+export interface RiskItem {
+  readonly label: string;
+  readonly level: 'Low' | 'Medium' | 'High';
+}
+
+/** A file kept on the account: loss runs, surveys, signed forms. Size in bytes. */
+export interface AccountDocument {
+  readonly name: string;
+  readonly size: number;
+}
+
 /** The same API resource as AccountRow, with the fields only the account page needs. */
 export interface Account extends AccountRow {
   readonly underwriter: string;
@@ -64,6 +76,8 @@ export interface Account extends AccountRow {
   };
   readonly attention: readonly AttentionItem[];
   readonly compliance: readonly ComplianceItem[];
+  readonly risks: readonly RiskItem[];
+  readonly documents: readonly AccountDocument[];
 }
 
 export interface NewsItem {

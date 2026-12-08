@@ -49,6 +49,38 @@
           "label": "Financial Verification",
           "done": true
         }
+      ],
+      "risks": [
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        },
+        {
+          "label": "Concentration of values",
+          "level": "High"
+        },
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        },
+        {
+          "name": "Statement_of_Values.xlsx",
+          "size": 121000
+        }
       ]
     },
     {
@@ -99,6 +131,34 @@
         {
           "label": "Financial Verification",
           "done": false
+        }
+      ],
+      "risks": [
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        },
+        {
+          "label": "Concentration of values",
+          "level": "High"
+        },
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        },
+        {
+          "label": "Port congestion and delays",
+          "level": "Medium"
+        },
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
         }
       ]
     },
@@ -161,6 +221,42 @@
           "label": "Financial Verification",
           "done": true
         }
+      ],
+      "risks": [
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        },
+        {
+          "label": "Port congestion and delays",
+          "level": "Medium"
+        },
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Loss history trend",
+          "level": "Low"
+        },
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        },
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        }
       ]
     },
     {
@@ -212,6 +308,34 @@
           "label": "Financial Verification",
           "done": true
         }
+      ],
+      "risks": [
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        },
+        {
+          "label": "Port congestion and delays",
+          "level": "Medium"
+        },
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        },
+        {
+          "name": "Statement_of_Values.xlsx",
+          "size": 121000
+        }
       ]
     },
     {
@@ -256,6 +380,30 @@
         {
           "label": "Financial Verification",
           "done": true
+        }
+      ],
+      "risks": [
+        {
+          "label": "Port congestion and delays",
+          "level": "Medium"
+        },
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Loss history trend",
+          "level": "Low"
+        },
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
         }
       ]
     },
@@ -308,6 +456,38 @@
           "label": "Financial Verification",
           "done": false
         }
+      ],
+      "risks": [
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Loss history trend",
+          "level": "Low"
+        },
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        },
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        }
       ]
     },
     {
@@ -352,6 +532,46 @@
         {
           "label": "Financial Verification",
           "done": true
+        }
+      ],
+      "risks": [
+        {
+          "label": "Loss history trend",
+          "level": "Low"
+        },
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        },
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        },
+        {
+          "label": "Concentration of values",
+          "level": "High"
+        },
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        },
+        {
+          "name": "Statement_of_Values.xlsx",
+          "size": 121000
         }
       ]
     },
@@ -404,6 +624,26 @@
           "label": "Financial Verification",
           "done": true
         }
+      ],
+      "risks": [
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        },
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        }
       ]
     },
     {
@@ -448,6 +688,34 @@
         {
           "label": "Financial Verification",
           "done": true
+        }
+      ],
+      "risks": [
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        },
+        {
+          "label": "Concentration of values",
+          "level": "High"
+        },
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
         }
       ]
     },
@@ -500,6 +768,42 @@
           "label": "Financial Verification",
           "done": false
         }
+      ],
+      "risks": [
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        },
+        {
+          "label": "Concentration of values",
+          "level": "High"
+        },
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        },
+        {
+          "label": "Port congestion and delays",
+          "level": "Medium"
+        },
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        },
+        {
+          "name": "Statement_of_Values.xlsx",
+          "size": 121000
+        }
       ]
     },
     {
@@ -544,6 +848,38 @@
         {
           "label": "Financial Verification",
           "done": true
+        }
+      ],
+      "risks": [
+        {
+          "label": "Concentration of values",
+          "level": "High"
+        },
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        },
+        {
+          "label": "Port congestion and delays",
+          "level": "Medium"
+        },
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Loss history trend",
+          "level": "Low"
+        },
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
         }
       ]
     },
@@ -596,6 +932,30 @@
           "label": "Financial Verification",
           "done": true
         }
+      ],
+      "risks": [
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        },
+        {
+          "label": "Port congestion and delays",
+          "level": "Medium"
+        },
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        }
       ]
     },
     {
@@ -640,6 +1000,38 @@
         {
           "label": "Financial Verification",
           "done": true
+        }
+      ],
+      "risks": [
+        {
+          "label": "Port congestion and delays",
+          "level": "Medium"
+        },
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Loss history trend",
+          "level": "Low"
+        },
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        },
+        {
+          "name": "Statement_of_Values.xlsx",
+          "size": 121000
         }
       ]
     },
@@ -692,6 +1084,34 @@
           "label": "Financial Verification",
           "done": false
         }
+      ],
+      "risks": [
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Loss history trend",
+          "level": "Low"
+        },
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        },
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        }
       ]
     },
     {
@@ -736,6 +1156,42 @@
         {
           "label": "Financial Verification",
           "done": true
+        }
+      ],
+      "risks": [
+        {
+          "label": "Loss history trend",
+          "level": "Low"
+        },
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        },
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        },
+        {
+          "label": "Concentration of values",
+          "level": "High"
+        },
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
         }
       ]
     },
@@ -788,6 +1244,34 @@
           "label": "Financial Verification",
           "done": true
         }
+      ],
+      "risks": [
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        },
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        },
+        {
+          "name": "Statement_of_Values.xlsx",
+          "size": 121000
+        }
       ]
     },
     {
@@ -832,6 +1316,30 @@
         {
           "label": "Financial Verification",
           "done": true
+        }
+      ],
+      "risks": [
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        },
+        {
+          "label": "Concentration of values",
+          "level": "High"
+        },
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
         }
       ]
     },
@@ -884,6 +1392,38 @@
           "label": "Financial Verification",
           "done": false
         }
+      ],
+      "risks": [
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        },
+        {
+          "label": "Concentration of values",
+          "level": "High"
+        },
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        },
+        {
+          "label": "Port congestion and delays",
+          "level": "Medium"
+        },
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        }
       ]
     },
     {
@@ -928,6 +1468,46 @@
         {
           "label": "Financial Verification",
           "done": true
+        }
+      ],
+      "risks": [
+        {
+          "label": "Concentration of values",
+          "level": "High"
+        },
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        },
+        {
+          "label": "Port congestion and delays",
+          "level": "Medium"
+        },
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Loss history trend",
+          "level": "Low"
+        },
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        },
+        {
+          "name": "Statement_of_Values.xlsx",
+          "size": 121000
         }
       ]
     },
@@ -980,6 +1560,26 @@
           "label": "Financial Verification",
           "done": true
         }
+      ],
+      "risks": [
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        },
+        {
+          "label": "Port congestion and delays",
+          "level": "Medium"
+        },
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        }
       ]
     },
     {
@@ -1024,6 +1624,34 @@
         {
           "label": "Financial Verification",
           "done": true
+        }
+      ],
+      "risks": [
+        {
+          "label": "Port congestion and delays",
+          "level": "Medium"
+        },
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Loss history trend",
+          "level": "Low"
+        },
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
         }
       ]
     },
@@ -1076,6 +1704,42 @@
           "label": "Financial Verification",
           "done": false
         }
+      ],
+      "risks": [
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Loss history trend",
+          "level": "Low"
+        },
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        },
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        },
+        {
+          "name": "Statement_of_Values.xlsx",
+          "size": 121000
+        }
       ]
     },
     {
@@ -1120,6 +1784,38 @@
         {
           "label": "Financial Verification",
           "done": true
+        }
+      ],
+      "risks": [
+        {
+          "label": "Loss history trend",
+          "level": "Low"
+        },
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        },
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        },
+        {
+          "label": "Concentration of values",
+          "level": "High"
+        },
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
         }
       ]
     },
@@ -1172,6 +1868,30 @@
           "label": "Financial Verification",
           "done": true
         }
+      ],
+      "risks": [
+        {
+          "label": "Financial strength of the insured",
+          "level": "Low"
+        },
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        }
       ]
     },
     {
@@ -1216,6 +1936,38 @@
         {
           "label": "Financial Verification",
           "done": true
+        }
+      ],
+      "risks": [
+        {
+          "label": "Regulatory and sanctions exposure",
+          "level": "Medium"
+        },
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        },
+        {
+          "label": "Concentration of values",
+          "level": "High"
+        },
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
+        },
+        {
+          "name": "Marine_Survey_Report.pdf",
+          "size": 2310000
+        },
+        {
+          "name": "Statement_of_Values.xlsx",
+          "size": 121000
         }
       ]
     },
@@ -1267,6 +2019,34 @@
         {
           "label": "Financial Verification",
           "done": false
+        }
+      ],
+      "risks": [
+        {
+          "label": "Contract and liability terms",
+          "level": "Low"
+        },
+        {
+          "label": "Concentration of values",
+          "level": "High"
+        },
+        {
+          "label": "Cargo theft and pilferage",
+          "level": "High"
+        },
+        {
+          "label": "Port congestion and delays",
+          "level": "Medium"
+        },
+        {
+          "label": "Weather and catastrophe exposure",
+          "level": "Medium"
+        }
+      ],
+      "documents": [
+        {
+          "name": "Loss_Runs_2020-2024.pdf",
+          "size": 964000
         }
       ]
     }

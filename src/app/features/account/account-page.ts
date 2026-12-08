@@ -6,7 +6,6 @@ import { QueryMemory } from '@core/navigation/query-memory';
 import { ToastService } from '@core/toast/toast-service';
 import { type Account } from '@shared/models/account';
 import { Badge, Button, Card, Icon, PageSection, Skeleton } from '@shared/ui';
-import { dataOf } from '@shared/models/load-state';
 import { scrollBehavior } from '@shared/utils/motion';
 import { detailsSections } from './account-sections';
 import { AccountDetailStore } from './data-access/account-detail-store';
@@ -61,9 +60,7 @@ export class AccountPage {
   readonly #scroller = inject(ViewportScroller);
   readonly #queryMemory = inject(QueryMemory);
 
-  protected readonly sections = computed(() =>
-    detailsSections(dataOf(this.detail.winnability()), this.account().compliance),
-  );
+  protected readonly sections = computed(() => detailsSections(this.account()));
 
   /** Both lead back to the dashboard as it was left: same filters, sort and page. */
   protected readonly crumbs = computed<Crumb[]>(() => {
@@ -92,8 +89,9 @@ export class AccountPage {
   }
 
   protected openDetails(id: string): void {
-    if (id === 'winnability' || id.startsWith('factor-')) this.scrollTo('winnability');
-    else if (id.startsWith('compliance-')) this.scrollTo('compliance');
+    if (id === 'winnability') this.scrollTo('winnability');
+    else if (id.startsWith('risk-')) this.notInDemo('Risk details');
+    else if (id.startsWith('document-')) this.notInDemo('Opening documents');
     else this.notInDemo('This section');
   }
 
