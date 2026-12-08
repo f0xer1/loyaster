@@ -138,6 +138,7 @@ Full table: [ADR 0006](docs/adr/0006-data-fetching-and-caching.md).
   - work queue with tabs (roving tabindex, URL state);
   - portfolio goals, quick actions, market intelligence;
   - "My accounts" with server-side search, status / appetite filters, sort on ten columns, paging and page size, all in the URL.
+- [x] **Accounts page** (`/accounts`, the "Accounts" tab): the full list with the same URL-driven search, filters, sort and paging as the dashboard table.
 - [x] **Account page:**
   - resolver with a cached detail request;
   - header and "Needs attention";

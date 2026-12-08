@@ -1,0 +1,31 @@
+<h1 class="mb-4 text-2xl font-bold">Accounts</h1>
+
+<ui-card heading="All accounts" [level]="2">
+  <app-accounts-toolbar
+    cardActions
+    [query]="accounts.query().q"
+    [filter]="accounts.filters()"
+    (searchChange)="accounts.patchQuery({ q: $event }, { replaceUrl: true })"
+    (filterChange)="accounts.patchQuery($event)"
+    (resetFilters)="accounts.resetFilters()"
+  />
+  <app-accounts-table
+    [state]="accounts.state()"
+    [sort]="accounts.query()"
+    [caption]="caption()"
+    (sortChange)="accounts.sortBy($event)"
+    (retry)="accounts.reload()"
+    (resetFilters)="accounts.resetFilters()"
+  />
+  <ui-paginator
+    class="pt-4"
+    label="Accounts pagination"
+    [page]="accounts.query().page"
+    [pageCount]="accounts.pageCount()"
+    [range]="accounts.rangeLabel()"
+    [size]="accounts.query().size"
+    [sizes]="pageSizes"
+    (pageChange)="accounts.patchQuery({ page: $event })"
+    (sizeChange)="accounts.patchQuery({ size: $event })"
+  />
+</ui-card>

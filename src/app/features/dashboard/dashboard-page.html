@@ -28,7 +28,7 @@
     <app-accounts-toolbar
       cardActions
       [query]="accounts.query().q"
-      [filter]="filter()"
+      [filter]="accounts.filters()"
       (searchChange)="accounts.patchQuery({ q: $event }, { replaceUrl: true })"
       (filterChange)="accounts.patchQuery($event)"
       (resetFilters)="accounts.resetFilters()"
@@ -37,7 +37,7 @@
       [state]="accounts.state()"
       [sort]="accounts.query()"
       [caption]="caption()"
-      (sortChange)="sortBy($event)"
+      (sortChange)="accounts.sortBy($event)"
       (retry)="accounts.reload()"
       (resetFilters)="accounts.resetFilters()"
     />

@@ -10,13 +10,15 @@ import { AccountsApi } from './accounts-api';
 import {
   type AccountsQuery,
   applyPatch,
+  type AccountSortKey,
   isSameQuery,
+  nextSort,
   parseAccountsQuery,
   toQueryParams,
 } from './accounts-query';
 
 /**
- * "My accounts" table. The URL is the source of truth: this store reads the query
+ * Accounts table, on the dashboard ("My accounts") and on the Accounts page. The URL is the source of truth: this store reads the query
  * from it and writes changes back through the router, never into its own state.
  */
 const LOADING: LoadState<Page<AccountRow>> = { status: 'loading' };
@@ -46,6 +48,10 @@ export class AccountsStore {
   readonly rows = computed(() => dataOf(this.state())?.items ?? []);
   readonly total = computed(() => dataOf(this.state())?.total ?? 0);
   readonly pageCount = computed(() => Math.max(1, Math.ceil(this.total() / this.query().size)));
+  readonly filters = computed<Pick<AccountsQuery, 'status' | 'appetite'>>(() => ({
+    status: this.query().status,
+    appetite: this.query().appetite,
+  }));
   readonly activeFilterCount = computed(
     () => this.query().status.length + this.query().appetite.length,
   );
@@ -66,6 +72,11 @@ export class AccountsStore {
       queryParamsHandling: 'merge',
       replaceUrl: options.replaceUrl ?? false,
     });
+  }
+
+  /** Ascending, then descending, then back to the default order. */
+  sortBy(key: AccountSortKey): void {
+    this.patchQuery(nextSort(this.query(), key));
   }
 
   resetFilters(): void {

@@ -8,8 +8,12 @@ export const routes: Routes = [
     title: 'Dashboard',
     loadChildren: () => import('@features/dashboard/dashboard.routes'),
   },
-  // There is no accounts list screen; the "Accounts" tab lands on the dashboard table.
-  { path: 'accounts', pathMatch: 'full', redirectTo: 'dashboard' },
+  {
+    path: 'accounts',
+    pathMatch: 'full',
+    title: 'Accounts',
+    loadChildren: () => import('@features/dashboard/accounts.routes'),
+  },
   {
     path: 'accounts',
     loadChildren: () => import('@features/account/account.routes'),

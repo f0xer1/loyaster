@@ -62,7 +62,7 @@ export class AccountPage {
 
   protected readonly crumbs = computed<Crumb[]>(() => [
     { label: 'Dashboard', link: '/dashboard' },
-    { label: 'Accounts', link: '/dashboard' },
+    { label: 'Accounts', link: '/accounts' },
     { label: this.account().name },
   ]);
 
