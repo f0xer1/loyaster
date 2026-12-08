@@ -2,7 +2,7 @@
 
 An underwriter workspace with two screens, a **Dashboard** and an **Account** page, backed by a mock REST API.
 
-- **Live demo:** _deployment pending_
+- **Live demo:** https://loyaster.vercel.app
 - **Repository:** https://github.com/f0xer1/loyaster
 
 ## Contents
