@@ -9,7 +9,7 @@
         <ul class="flex gap-4 overflow-x-auto pb-1">
           @for (card of list; track card.policy.id) {
             <li
-              class="max-w-80 min-w-64 flex-1 shrink-0 rounded-lg bg-surface-raised p-4"
+              class="relative max-w-80 min-w-64 flex-1 shrink-0 rounded-lg bg-surface-raised p-4"
               [class.opacity-60]="card.policy.pending"
             >
               <h3 class="flex items-center gap-2 text-base font-semibold">
