@@ -18,9 +18,12 @@ export interface AccountsFilterValue {
   readonly appetite: readonly Appetite[];
 }
 
-const BELOW_START: ConnectedPosition[] = [
+/** Below the button if it fits, otherwise above it. */
+const POSITIONS: ConnectedPosition[] = [
   { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top', offsetY: 6 },
   { originX: 'end', originY: 'bottom', overlayX: 'end', overlayY: 'top', offsetY: 6 },
+  { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom', offsetY: -6 },
+  { originX: 'end', originY: 'top', overlayX: 'end', overlayY: 'bottom', offsetY: -6 },
 ];
 
 /**
@@ -38,7 +41,7 @@ export class AccountsFilter {
 
   protected readonly statuses = ACCOUNT_STATUSES;
   protected readonly appetites = APPETITES;
-  protected readonly positions = BELOW_START;
+  protected readonly positions = POSITIONS;
   protected readonly open = signal(false);
   protected readonly draftStatus = signal<readonly AccountStatus[]>([]);
   protected readonly draftAppetite = signal<readonly Appetite[]>([]);
