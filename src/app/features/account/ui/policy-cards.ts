@@ -23,7 +23,10 @@ import { type PolicyRow } from '../data-access/policy-math';
                 <li class="rounded-lg bg-surface-raised p-4" [class.opacity-60]="policy.pending">
                   <h3 class="text-base">{{ policy.lob }}</h3>
                   <p class="text-fg-muted">Premium: {{ policy.premium | money: 'full' }}</p>
-                  <p class="text-fg-muted">Eff. date: {{ policy.effective | shortDate }}</p>
+                  <p class="text-fg-muted">
+                    Eff. date:
+                    {{ policy.effective ? (policy.effective | shortDate) : policy.status }}
+                  </p>
                 </li>
               } @empty {
                 <li><ui-empty-state title="No policies yet" icon="file-input" /></li>

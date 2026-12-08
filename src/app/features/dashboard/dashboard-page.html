@@ -1,6 +1,9 @@
 <h1 class="sr-only">Dashboard</h1>
 <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_15.5rem_15.5rem] xl:items-start">
-  <ui-card heading="Work Queue" class="md:col-span-2 xl:col-span-1 xl:self-stretch">
+  <ui-card
+    heading="Work Queue"
+    class="md:col-span-2 xl:col-span-1 xl:flex xl:flex-col xl:self-stretch"
+  >
     <app-work-queue
       [tabs]="queue.tabs()"
       [selected]="queue.tab()"

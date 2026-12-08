@@ -1,4 +1,4 @@
-import { computed, inject, Injectable } from '@angular/core';
+import { computed, effect, inject, Injectable } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { type AccountRow } from '@shared/models/account';
@@ -57,12 +57,23 @@ export class AccountsStore {
   readonly activeFilterCount = computed(
     () => this.query().status.length + this.query().appetite.length,
   );
+  constructor() {
+    // A page past the end (an old link, or fewer results than before) moves to the last
+    // page and drops invalid parameters, instead of showing "No accounts match".
+    effect(() => {
+      const page = dataOf(this.state());
+      if (page && !page.items.length && page.total > 0 && this.query().page > 1) {
+        this.patchQuery({ page: this.pageCount() }, { replaceUrl: true });
+      }
+    });
+  }
+
   /** "11–20 of 26" */
   readonly rangeLabel = computed(() => {
     const { page, size } = this.query();
     const total = this.total();
     const from = (page - 1) * size + 1;
-    // An empty result, or a hand-edited page past the end.
+    // An empty result, or a page past the end while it moves to the last one.
     if (from > total) return `0 of ${total}`;
     return `${from}–${Math.min(page * size, total)} of ${total}`;
   });

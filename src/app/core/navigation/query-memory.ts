@@ -1,4 +1,5 @@
 import { Injectable, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, type Params, Router } from '@angular/router';
 import { filter } from 'rxjs';
 import { pathOf } from './url-path';
@@ -14,9 +15,11 @@ export class QueryMemory {
   readonly #byPath = signal<ReadonlyMap<string, Params>>(new Map());
 
   constructor() {
-    // Lives as long as the app, like the router itself.
     this.#router.events
-      .pipe(filter((event) => event instanceof NavigationEnd))
+      .pipe(
+        filter((event) => event instanceof NavigationEnd),
+        takeUntilDestroyed(),
+      )
       .subscribe((event) => {
         this.#remember(event.urlAfterRedirects);
       });
