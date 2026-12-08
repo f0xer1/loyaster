@@ -129,7 +129,7 @@ Full table: [ADR 0006](docs/adr/0006-data-fetching-and-caching.md).
   - The resolver sends an unknown account (`/accounts/999`) back to the dashboard with a toast.
 - **Auth.** `authInterceptor` adds `Authorization: Bearer mock-<role>` to every `/api` request.
 - **Subscriptions.** Components use `toSignal`. Long-lived manual subscriptions use `takeUntilDestroyed()`; one-shot HTTP calls (reply, apply recommendation) complete on their own.
-- **No data in components.** Everything shown as content comes from the API: accounts, policies, work queue, goals, news, messages, risks, documents and metric history. The fixed lists in the code are vocabulary, not data: domain unions in `shared/models` (lines of business, statuses, roles) that type the API and the form, and UI options (columns, filters, groupings, quick action labels).
+- **No data in components.** Everything shown as content comes from the API: accounts, policies, work queue, goals, news, messages, risks, documents, metric history and the lines of business in the policy form (`GET /api/linesOfBusiness`, cached with `shareReplay`). The fixed lists in the code are vocabulary, not data: domain unions in `shared/models` (statuses, appetites, lifecycle steps, roles) that type the API and validate URL params, and UI options (columns, filters, groupings, quick action labels).
 
 ## AI tools
 
@@ -179,7 +179,7 @@ Full table: [ADR 0006](docs/adr/0006-data-fetching-and-caching.md).
   - AA contrast for text and badges;
   - the whole e2e scenario works with the keyboard alone.
 - [x] **Responsive** at 1440, 1280, 1024 and 768 px with no page-level horizontal scroll. Wide tables scroll inside their cards, and the first column of "My accounts" is sticky.
-- [x] **Tests:** 53 unit and component tests (Vitest), two Playwright scenarios: the happy path and returning to "My accounts" with the same filters.
+- [x] **Tests:** 58 unit and component tests (Vitest), two Playwright scenarios: the happy path and returning to "My accounts" with the same filters.
 - [x] **CI** on every pull request; **lazy-loaded** features; **module boundaries** checked by ESLint.
 - [x] **Performance:** about 98 kB initial transfer. The user menu (it brings the CDK overlay) loads after the first paint, the communication list when it scrolls into view.
 

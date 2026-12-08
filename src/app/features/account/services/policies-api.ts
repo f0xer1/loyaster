@@ -1,8 +1,9 @@
 import { HttpClient, HttpContext } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { API_BASE_URL, SILENT_ERROR } from '@core/http/api-config';
+import { type LineOfBusiness } from '@shared/models/line-of-business';
 import { type Policy, type PolicyDraft } from '@shared/models/policy';
-import { map, type Observable } from 'rxjs';
+import { map, type Observable, shareReplay } from 'rxjs';
 
 const SILENT = { context: new HttpContext().set(SILENT_ERROR, true) };
 
@@ -10,6 +11,13 @@ const SILENT = { context: new HttpContext().set(SILENT_ERROR, true) };
 export class PoliciesApi {
   readonly #http = inject(HttpClient);
   readonly #baseUrl = inject(API_BASE_URL);
+
+  readonly linesOfBusiness$: Observable<readonly string[]> = this.#http
+    .get<LineOfBusiness[]>(`${this.#baseUrl}/linesOfBusiness`, { params: { _sort: 'name' } })
+    .pipe(
+      map((lines) => lines.map((line) => line.name)),
+      shareReplay({ bufferSize: 1, refCount: false }),
+    );
 
   list(accountId: number): Observable<Policy[]> {
     return this.#http.get<Policy[]>(`${this.#baseUrl}/policies`, {

@@ -39,7 +39,8 @@
             aria-describedby="pf-lob-message"
             [attr.aria-invalid]="!!error('lob')"
           >
-            @for (line of lines; track line) {
+            <option value="" disabled>{{ lines() ? 'Select a line' : 'Loading…' }}</option>
+            @for (line of lines() ?? []; track line) {
               <option [value]="line">{{ line }}</option>
             }
           </select>

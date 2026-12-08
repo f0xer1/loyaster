@@ -7,12 +7,7 @@ import {
   type ValidatorFn,
   Validators,
 } from '@angular/forms';
-import {
-  LINES_OF_BUSINESS,
-  type Policy,
-  type PolicyDraft,
-  type PolicyStatus,
-} from '@shared/models/policy';
+import { type Policy, type PolicyDraft, type PolicyStatus } from '@shared/models/policy';
 
 export const POLICY_NO_PATTERN = /^[A-Za-z0-9-]{6,14}$/;
 
@@ -65,7 +60,7 @@ export type PolicyFormValue = ReturnType<PolicyForm['getRawValue']>;
 
 export function formValueOf(policy?: Policy): PolicyFormValue {
   return {
-    lob: policy?.lob ?? LINES_OF_BUSINESS[0],
+    lob: policy?.lob ?? '',
     policyNo: policy?.policyNo ?? '',
     status: policy?.status ?? 'Active',
     effective: policy?.effective ?? '',

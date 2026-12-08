@@ -17,7 +17,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastService } from '@core/toast/toast-service';
 import { type ApiError, isApiError } from '@shared/models/api-error';
-import { LINES_OF_BUSINESS, POLICY_STATUSES, type Policy } from '@shared/models/policy';
+import { POLICY_STATUSES, type Policy } from '@shared/models/policy';
 import { Button, FormField, Icon, IconButton, InputDirective } from '@shared/ui';
 import { PoliciesApi } from '@features/account/services/policies-api';
 import { PoliciesStore } from '@features/account/store/policies-store';
@@ -61,7 +61,7 @@ export class PolicyFormDialog {
   protected readonly editing = computed(() => this.policyId() !== undefined);
   protected readonly title = computed(() => (this.editing() ? 'Edit policy' : 'Add policy'));
 
-  protected readonly lines = LINES_OF_BUSINESS;
+  protected readonly lines = toSignal(inject(PoliciesApi).linesOfBusiness$, { initialValue: null });
   protected readonly statuses = POLICY_STATUSES;
   protected readonly moneyFields = MONEY_FIELDS;
   protected readonly labels = FIELD_LABELS;

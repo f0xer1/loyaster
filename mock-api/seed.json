@@ -6624,5 +6624,22 @@
       "body": "Hi Arthur, please find the proposed renewal terms for NAMEX. The board has asked for an option with a higher Side A limit.",
       "replies": []
     }
+  ],
+  "linesOfBusiness": [
+    { "id": 1, "name": "Aviation Liability" },
+    { "id": 2, "name": "Commercial Auto" },
+    { "id": 3, "name": "Cyber Liability" },
+    { "id": 4, "name": "D&O Liability" },
+    { "id": 5, "name": "Environmental Liability" },
+    { "id": 6, "name": "General Liability" },
+    { "id": 7, "name": "Marine Cargo" },
+    { "id": 8, "name": "Marine Hull" },
+    { "id": 9, "name": "Media Liability" },
+    { "id": 10, "name": "Medical Malpractice" },
+    { "id": 11, "name": "Product Liability" },
+    { "id": 12, "name": "Professional Liability" },
+    { "id": 13, "name": "Property" },
+    { "id": 14, "name": "Umbrella" },
+    { "id": 15, "name": "Workers Comp" }
   ]
 }
