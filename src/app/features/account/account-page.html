@@ -13,7 +13,7 @@
   />
 </ui-page-section>
 
-<ui-page-section heading="Policies">
+<ui-page-section heading="Policy summary">
   <app-policy-cards [state]="policies.rowsState()" />
 </ui-page-section>
 
@@ -73,5 +73,25 @@
     } @placeholder {
       <ui-skeleton [rows]="2" size="block" />
     }
+  </ui-card>
+</ui-page-section>
+
+<ui-page-section heading="Policies" id="policies">
+  @if (roles.can('policy:write')) {
+    <button type="button" uiButton size="sm" sectionActions (click)="openPolicyForm()">
+      <ui-icon name="plus" [size]="14" />
+      Add policy
+    </button>
+  }
+  <ui-card>
+    <app-policies-table
+      [state]="policies.rowsState()"
+      [totals]="policies.totals()"
+      [canEdit]="roles.can('policy:write')"
+      [highlightId]="policies.highlightId()"
+      (add)="openPolicyForm()"
+      (edit)="openPolicyForm($event.id)"
+      (retry)="policies.reload()"
+    />
   </ui-card>
 </ui-page-section>

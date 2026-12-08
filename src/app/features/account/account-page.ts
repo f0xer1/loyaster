@@ -1,8 +1,9 @@
 import { Component, computed, effect, inject, input } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { RoleService } from '@core/auth/role-service';
 import { ToastService } from '@core/toast/toast-service';
 import { type Account } from '@shared/models/account';
-import { Badge, Card, PageSection, Skeleton } from '@shared/ui';
+import { Badge, Button, Card, Icon, PageSection, Skeleton } from '@shared/ui';
 import { DETAILS_SECTIONS } from './account-sections';
 import { AccountDetailStore } from './data-access/account-detail-store';
 import { PoliciesStore } from './data-access/policies-store';
@@ -12,6 +13,7 @@ import { Breadcrumb, type Crumb } from './ui/breadcrumb';
 import { ComplianceList } from './ui/compliance-list';
 import { DetailsNav } from './ui/details-nav';
 import { MessageList } from './ui/message-list';
+import { PoliciesTable } from './ui/policies-table';
 import { MetricCards } from './ui/metric-cards';
 import { PolicyCards } from './ui/policy-cards';
 import { Recommendations } from './ui/recommendations';
@@ -36,6 +38,9 @@ import { WinnabilityPanel } from './ui/winnability-panel';
     WinnabilityPanel,
     Recommendations,
     MessageList,
+    PoliciesTable,
+    Button,
+    Icon,
   ],
   templateUrl: './account-page.html',
 })
@@ -47,6 +52,8 @@ export class AccountPage {
   protected readonly roles = inject(RoleService);
   protected readonly sections = DETAILS_SECTIONS;
   readonly #toasts = inject(ToastService);
+  readonly #router = inject(Router);
+  readonly #route = inject(ActivatedRoute);
 
   protected readonly crumbs = computed<Crumb[]>(() => [
     { label: 'Dashboard', link: '/dashboard' },
@@ -61,6 +68,12 @@ export class AccountPage {
       this.policies.load(id);
       this.detail.setAccount(id);
     });
+  }
+
+  /** The form is a child route, so the dialog has a URL and survives a reload. */
+  protected openPolicyForm(policyId?: number): void {
+    const path = policyId === undefined ? ['policies', 'new'] : ['policies', policyId, 'edit'];
+    void this.#router.navigate(path, { relativeTo: this.#route });
   }
 
   protected openDetails(id: string): void {
