@@ -4,7 +4,7 @@ import { dataOf, type LoadState } from '@shared/models/load-state';
 import { type Tone } from '@shared/models/tone';
 import { type WorkItem, type WorkItemStatus } from '@shared/models/work-item';
 import { ShortDatePipe } from '@shared/pipes/short-date-pipe';
-import { Avatar, EmptyState, ErrorState, Skeleton, StatusDot } from '@shared/ui';
+import { Avatar, EmptyState, ErrorState, RowLink, Skeleton, StatusDot } from '@shared/ui';
 
 const STATUS_TONE: Record<WorkItemStatus, Tone> = {
   New: 'info',
@@ -14,7 +14,16 @@ const STATUS_TONE: Record<WorkItemStatus, Tone> = {
 
 @Component({
   selector: 'app-work-queue-table',
-  imports: [RouterLink, ShortDatePipe, Avatar, EmptyState, ErrorState, Skeleton, StatusDot],
+  imports: [
+    RouterLink,
+    ShortDatePipe,
+    Avatar,
+    EmptyState,
+    ErrorState,
+    RowLink,
+    Skeleton,
+    StatusDot,
+  ],
   host: { class: 'block min-w-0' },
   template: `
     @let current = state();
@@ -46,7 +55,7 @@ const STATUS_TONE: Record<WorkItemStatus, Tone> = {
                 </thead>
                 <tbody>
                   @for (item of items; track item.id) {
-                    <tr class="hover:bg-row-hover focus-within:bg-row-hover">
+                    <tr uiRowLink class="hover:bg-row-hover focus-within:bg-row-hover">
                       <td class="h-12 border-b border-line px-3">
                         <span class="flex items-center gap-2">
                           <ui-avatar

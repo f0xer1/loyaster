@@ -27,7 +27,14 @@
         <div class="grid gap-4 lg:grid-cols-2">
           <div class="grid content-start gap-4">
             @for (message of fresh(); track message.id) {
-              <app-message-card [message]="message" (reply)="reply.emit(message)" />
+              <app-message-card
+                [message]="message"
+                [canReply]="canReply()"
+                [draft]="draft()?.messageId === message.id ? draft() : null"
+                (replyStart)="replyStart.emit(message)"
+                (replySend)="replySend.emit({ message, body: $event })"
+                (replyCancel)="replyCancel.emit()"
+              />
             }
           </div>
           <div class="grid content-start gap-4">
@@ -35,7 +42,11 @@
               <app-message-card
                 [message]="message"
                 [compact]="true"
-                (reply)="reply.emit(message)"
+                [canReply]="canReply()"
+                [draft]="draft()?.messageId === message.id ? draft() : null"
+                (replyStart)="replyStart.emit(message)"
+                (replySend)="replySend.emit({ message, body: $event })"
+                (replyCancel)="replyCancel.emit()"
               />
             }
           </div>

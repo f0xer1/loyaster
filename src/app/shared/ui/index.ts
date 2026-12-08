@@ -15,3 +15,4 @@ export { Paginator } from './paginator';
 export { type SortDirection, SortButton } from './sort-button';
 export { PageSection } from './page-section';
 export { FormField, InputDirective } from './form-field';
+export { RowLink } from './row-link';

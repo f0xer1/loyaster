@@ -61,4 +61,13 @@ export class AccountApi {
       params: { accountId, _sort: 'sentAt', _order: 'desc' },
     });
   }
+
+  /** Returns the whole message: the reply is appended and the state becomes "responded". */
+  reply(messageId: number, body: string): Observable<Message> {
+    return this.#http.post<Message>(
+      `${this.#baseUrl}/messages/${messageId}/replies`,
+      { body },
+      { context: new HttpContext().set(SILENT_ERROR, true) },
+    );
+  }
 }

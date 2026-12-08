@@ -2,6 +2,7 @@ import { Component, computed, input, output, signal } from '@angular/core';
 import { dataOf, type LoadState } from '@shared/models/load-state';
 import { type Message } from '@shared/models/message';
 import { EmptyState, ErrorState, Icon, Skeleton } from '@shared/ui';
+import { type ReplyDraft } from '../data-access/account-detail-store';
 import { MessageCard } from './message-card';
 
 /** New messages first and in full; the rest compact. Search filters on the client. */
@@ -12,7 +13,11 @@ import { MessageCard } from './message-card';
 })
 export class MessageList {
   readonly state = input.required<LoadState<readonly Message[]>>();
-  readonly reply = output<Message>();
+  readonly canReply = input(false);
+  readonly draft = input<ReplyDraft | null>(null);
+  readonly replyStart = output<Message>();
+  readonly replySend = output<{ message: Message; body: string }>();
+  readonly replyCancel = output();
 
   protected readonly term = signal('');
 

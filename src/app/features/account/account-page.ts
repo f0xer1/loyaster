@@ -4,7 +4,8 @@ import { RoleService } from '@core/auth/role-service';
 import { ToastService } from '@core/toast/toast-service';
 import { type Account } from '@shared/models/account';
 import { Badge, Button, Card, Icon, PageSection, Skeleton } from '@shared/ui';
-import { DETAILS_SECTIONS } from './account-sections';
+import { dataOf } from '@shared/models/load-state';
+import { detailsSections } from './account-sections';
 import { AccountDetailStore } from './data-access/account-detail-store';
 import { PoliciesStore } from './data-access/policies-store';
 import { AccountHeader } from './ui/account-header';
@@ -51,10 +52,13 @@ export class AccountPage {
   protected readonly policies = inject(PoliciesStore);
   protected readonly detail = inject(AccountDetailStore);
   protected readonly roles = inject(RoleService);
-  protected readonly sections = DETAILS_SECTIONS;
   readonly #toasts = inject(ToastService);
   readonly #router = inject(Router);
   readonly #route = inject(ActivatedRoute);
+
+  protected readonly sections = computed(() =>
+    detailsSections(dataOf(this.detail.winnability()), this.account().compliance),
+  );
 
   protected readonly crumbs = computed<Crumb[]>(() => [
     { label: 'Dashboard', link: '/dashboard' },
@@ -78,7 +82,8 @@ export class AccountPage {
   }
 
   protected openDetails(id: string): void {
-    if (id === 'winnability') this.scrollTo(id);
+    if (id === 'winnability' || id.startsWith('factor-')) this.scrollTo('winnability');
+    else if (id.startsWith('compliance-')) this.scrollTo('compliance');
     else this.notInDemo('This section');
   }
 
