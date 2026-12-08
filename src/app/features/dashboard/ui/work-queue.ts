@@ -9,7 +9,7 @@ import { WorkQueueTable } from './work-queue-table';
 @Component({
   selector: 'app-work-queue',
   imports: [QueueTabs, WorkQueueTable],
-  host: { class: 'grid gap-5' },
+  host: { class: 'grid min-w-0 gap-5' },
   template: `
     <app-queue-tabs
       #tabList
@@ -21,6 +21,7 @@ import { WorkQueueTable } from './work-queue-table';
     />
     <div
       id="work-queue-panel"
+      class="min-w-0"
       role="tabpanel"
       tabindex="0"
       [attr.aria-labelledby]="tabList.tabId(selected())"

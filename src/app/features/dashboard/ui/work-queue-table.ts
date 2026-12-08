@@ -15,6 +15,7 @@ const STATUS_TONE: Record<WorkItemStatus, Tone> = {
 @Component({
   selector: 'app-work-queue-table',
   imports: [RouterLink, ShortDatePipe, Avatar, EmptyState, ErrorState, Skeleton, StatusDot],
+  host: { class: 'block min-w-0' },
   template: `
     @let current = state();
     @switch (current.status) {
