@@ -22,12 +22,12 @@ const STATE_BADGE: Record<MessageState, { label: string; tone: BadgeTone } | nul
       [class.border-2]="item.state === 'new'"
       [class.border-primary]="item.state === 'new'"
     >
-      <h3 class="flex flex-wrap items-center gap-2 text-base font-normal">
+      <h4 class="flex flex-wrap items-center gap-2 text-base font-normal">
         @if (badge(); as state) {
           <ui-badge [tone]="state.tone">{{ state.label }}</ui-badge>
         }
         {{ item.subject }}
-      </h3>
+      </h4>
       <p class="text-fg-muted">{{ item.sender }} // {{ item.sentAt | date: 'MMM d' }}</p>
       <p [class]="compact() ? 'line-clamp-1' : 'line-clamp-3'">{{ item.body }}</p>
 

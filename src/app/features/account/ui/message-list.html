@@ -1,19 +1,19 @@
 <div class="mb-4 flex flex-wrap items-center gap-2">
-  <label class="relative">
-    <span class="sr-only">Search messages</span>
-    <ui-icon
-      name="search"
-      [size]="14"
-      class="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-fg-muted"
-    />
-    <input
-      type="search"
-      placeholder="Search"
-      class="h-7 w-56 rounded-full border border-line bg-surface-input pr-3 pl-8 text-xs placeholder:text-fg-muted"
-      [value]="term()"
-      (input)="onSearch($event)"
-    />
-  </label>
+  <ui-search-field label="Search messages" [value]="term()" (valueChange)="term.set($event)" />
+  <ui-choice-menu
+    label="Filter"
+    [multiple]="true"
+    [groups]="filterGroups"
+    [selected]="filters()"
+    (selectedChange)="setFilters($event)"
+  />
+  <ui-choice-menu
+    label="Group"
+    icon="layers"
+    [groups]="groupings"
+    [selected]="[groupBy()]"
+    (selectedChange)="setGroupBy($event)"
+  />
 </div>
 
 @let current = state();
@@ -22,41 +22,43 @@
     <ui-error-state [error]="current.error" />
   }
   @default {
-    @if (loaded()) {
-      @if (fresh().length || older().length) {
+    @if (groups(); as list) {
+      @if (list.length) {
         <div class="grid gap-4 lg:grid-cols-2">
-          <div class="grid content-start gap-4">
-            @for (message of fresh(); track message.id) {
-              <app-message-card
-                [message]="message"
-                [canReply]="canReply()"
-                [draft]="draft()?.messageId === message.id ? draft() : null"
-                (replyStart)="replyStart.emit(message)"
-                (replySend)="replySend.emit({ message, body: $event })"
-                (replyCancel)="replyCancel.emit()"
-              />
-            }
-          </div>
-          <div class="grid content-start gap-4">
-            @for (message of older(); track message.id) {
-              <app-message-card
-                [message]="message"
-                [compact]="true"
-                [canReply]="canReply()"
-                [draft]="draft()?.messageId === message.id ? draft() : null"
-                (replyStart)="replyStart.emit(message)"
-                (replySend)="replySend.emit({ message, body: $event })"
-                (replyCancel)="replyCancel.emit()"
-              />
-            }
-          </div>
+          @for (group of list; track group.id) {
+            <section
+              class="grid content-start gap-4"
+              [attr.aria-labelledby]="'messages-' + group.id"
+            >
+              <!-- The default view matches the mockup: the columns speak for themselves. -->
+              <h3
+                [id]="'messages-' + group.id"
+                class="text-sm font-semibold text-fg-secondary"
+                [class.sr-only]="groupBy() === 'state'"
+              >
+                {{ group.label }}
+                <span class="font-normal text-fg-muted">({{ group.messages.length }})</span>
+              </h3>
+              @for (message of group.messages; track message.id) {
+                <app-message-card
+                  [message]="message"
+                  [compact]="message.state !== 'new'"
+                  [canReply]="canReply()"
+                  [draft]="draft()?.messageId === message.id ? draft() : null"
+                  (replyStart)="replyStart.emit(message)"
+                  (replySend)="replySend.emit({ message, body: $event })"
+                  (replyCancel)="replyCancel.emit()"
+                />
+              }
+            </section>
+          }
         </div>
       } @else {
         <ui-empty-state
           title="No messages"
           [message]="
-            term()
-              ? 'Nothing matches your search.'
+            narrowed()
+              ? 'Nothing matches the search and filters.'
               : 'There is no correspondence for this account yet.'
           "
           icon="paperclip"
