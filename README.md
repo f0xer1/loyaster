@@ -114,6 +114,7 @@ Full table: [ADR 0006](docs/adr/0006-data-fetching-and-caching.md).
   - Every widget has its own skeleton, empty and error state with Retry.
 - **Caching.**
   - `AccountApi.detail(id)` keeps one `shareReplay` stream per account. The route resolver, the title resolver and the page share one request.
+  - The account resolver also starts the policies, winnability, messages and recommendations, so they load in parallel with the account instead of after it. Until the account arrives, the shell shows a page skeleton (after 150 ms, so quick navigations do not flash it).
   - An error evicts the entry. Saving a policy calls `invalidate(id)`.
   - The current user is fetched once with `shareReplay`.
 - **Optimistic updates.**
