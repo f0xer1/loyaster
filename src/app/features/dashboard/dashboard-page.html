@@ -24,7 +24,13 @@
     </ui-card>
   </div>
 
-  <ui-card heading="My accounts" class="md:col-span-2 xl:col-span-3">
+  <!-- Target of the "Accounts" nav item and breadcrumb (/dashboard#my-accounts). -->
+  <ui-card
+    id="my-accounts"
+    tabindex="-1"
+    heading="My accounts"
+    class="focus:outline-none md:col-span-2 xl:col-span-3"
+  >
     <app-accounts-toolbar
       cardActions
       [query]="accounts.query().q"

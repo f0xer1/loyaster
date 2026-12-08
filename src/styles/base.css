@@ -2,6 +2,14 @@
   html {
     color-scheme: dark;
     -webkit-font-smoothing: antialiased;
+
+    /*
+     * Space taken by the pinned header (measured by StickyHeader) plus a gap. Keeps
+     * focused elements out from under it, and ViewportScroller reads it as the anchor offset.
+     */
+    @variant sticky-header {
+      scroll-padding-top: calc(var(--app-header-height, 0px) + 1rem);
+    }
   }
 
   body {

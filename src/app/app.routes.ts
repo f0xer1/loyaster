@@ -1,4 +1,5 @@
-import { type Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router, type Routes } from '@angular/router';
 import { NotFoundPage } from './shell/not-found-page';
 
 export const routes: Routes = [
@@ -9,10 +10,11 @@ export const routes: Routes = [
     loadChildren: () => import('@features/dashboard/dashboard.routes'),
   },
   {
+    // The accounts list is "My accounts" on the dashboard; a bare /accounts goes there.
     path: 'accounts',
     pathMatch: 'full',
-    title: 'Accounts',
-    loadChildren: () => import('@features/dashboard/accounts.routes'),
+    redirectTo: ({ queryParams }) =>
+      inject(Router).createUrlTree(['/dashboard'], { queryParams, fragment: 'my-accounts' }),
   },
   {
     path: 'accounts',

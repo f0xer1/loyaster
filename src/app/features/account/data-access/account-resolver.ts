@@ -1,5 +1,6 @@
 import { inject } from '@angular/core';
 import { type ResolveFn, RedirectCommand, Router } from '@angular/router';
+import { QueryMemory } from '@core/navigation/query-memory';
 import { ToastService } from '@core/toast/toast-service';
 import { type Account } from '@shared/models/account';
 import { isApiError } from '@shared/models/api-error';
@@ -13,7 +14,11 @@ import { AccountApi } from './account-api';
 export const accountResolver: ResolveFn<Account> = (route) => {
   const router = inject(Router);
   const toasts = inject(ToastService);
-  const toDashboard = new RedirectCommand(router.parseUrl('/dashboard'));
+  const toDashboard = new RedirectCommand(
+    router.createUrlTree(['/dashboard'], {
+      queryParams: inject(QueryMemory).forPath('/dashboard'),
+    }),
+  );
   const id = Number(route.paramMap.get('id'));
 
   if (!Number.isInteger(id) || id <= 0) {

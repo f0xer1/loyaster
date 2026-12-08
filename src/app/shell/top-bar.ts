@@ -10,7 +10,7 @@ import { UserMenu } from './user-menu';
   selector: 'app-top-bar',
   imports: [UserMenu, Icon],
   template: `
-    <header class="border-b border-line">
+    <div class="border-b border-line">
       <div class="mx-auto flex max-w-page items-center gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <p class="flex-1 truncate text-lg font-semibold">{{ session.greeting() }}</p>
         <label class="relative hidden md:block">
@@ -33,7 +33,7 @@ import { UserMenu } from './user-menu';
           (roleChange)="changeRole($event)"
         />
       </div>
-    </header>
+    </div>
   `,
 })
 export class TopBar {

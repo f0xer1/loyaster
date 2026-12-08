@@ -10,12 +10,13 @@ An underwriter workspace with two screens, a **Dashboard** and an **Account** pa
 1. [Tech stack](#tech-stack)
 2. [Running locally](#running-locally)
 3. [State management](#state-management)
-4. [Data fetching, caching and errors](#data-fetching-caching-and-errors)
-5. [AI tools](#ai-tools)
-6. [Status: done, not done, next steps](#status)
-7. [Deviations from the mockups](#deviations-from-the-mockups)
-8. [Trade-offs](#trade-offs)
-9. [Project structure](#project-structure)
+4. [Navigation and scrolling](#navigation-and-scrolling)
+5. [Data fetching, caching and errors](#data-fetching-caching-and-errors)
+6. [AI tools](#ai-tools)
+7. [Status: done, not done, next steps](#status)
+8. [Deviations from the mockups](#deviations-from-the-mockups)
+9. [Trade-offs](#trade-offs)
+10. [Project structure](#project-structure)
 
 ## Tech stack
 
@@ -53,6 +54,7 @@ npm start           # app on http://localhost:4200; /api is proxied to port 3001
 
 - **Role.** Open the avatar menu in the top right and switch between **Underwriter** and **Viewer**. A viewer sees no "Add policy", "Edit" or "Apply" buttons. Opening `/accounts/103/policies/new` directly as a viewer redirects with a message, and the API returns 403 for a viewer's writes.
 - **URL state.** Filter, sort, page or switch the work queue tab, then reload or copy the link.
+- **Back to the list.** Filter "My accounts", open an account, then press **Accounts** in the nav or the breadcrumb: you land on "My accounts" with the same filters. Back returns to the scroll position you left.
 - **Rollback.** Add a policy whose number starts with `FAIL-`, for example `FAIL-0001`. The row appears at once, the API returns 500, and the row is removed. The dialog stays open with the values still filled in.
 - **Async validation.** Type `17030212` as a policy number: it is already taken.
 - **Replies.** On Maritime Logistics (`/accounts/103`), press **Reply** on a message and send a reply. The message moves to "Responded" with your reply in its thread. A reply that starts with `FAIL-` makes the API return 500: the form stays open with your text and shows the reason.
@@ -87,6 +89,15 @@ Derived values are always `computed`, never stored. This covers the table range 
 - Defaults are not written to the URL.
 
 For example: `/dashboard?tab=pending&status=Active&sort=premium&order=desc&page=2`.
+
+## Navigation and scrolling
+
+- **Sticky header.** The header is `position: sticky` only where it leaves enough of the screen: at least 768 × 640 CSS px (a `sticky-header` Tailwind variant). On phones, in short windows and at 200 % zoom it scrolls away with the page (WCAG 1.4.10 Reflow).
+- **One offset.** `StickyHeader` measures the header with a `ResizeObserver` and publishes `--app-header-height`. The root's `scroll-padding-top` uses it, which keeps focused elements out from under the header (WCAG 2.4.11), and `ViewportScroller` reads the same value as its anchor offset. Where the header is not sticky the value is 0.
+- **Router scrolling** (`withInMemoryScrolling`): a new page starts at the top, Back and Forward restore the position, a fragment scrolls to its element and moves focus to it. Navigations that only change state on the same page (filters, sort, paging, work queue tab, opening and closing the policy dialog) pass `scroll: 'manual'`, so the page does not jump.
+- **Late data.** The router scrolls once, right after render, while tables are still skeletons. `ScrollKeeper` re-applies the same target each time the page changes size, until the user scrolls, types or clicks, or for 5 seconds. Without it, Back to the dashboard stopped short and `/dashboard#my-accounts` landed above the section.
+- **Accounts.** There is no separate list page: "Accounts" and the breadcrumb point to `/dashboard#my-accounts`, and a bare `/accounts` redirects there with its query. `QueryMemory` remembers the last query of each page, so these links return to the dashboard with the filters, sort and page it was left with. Clicking the item again while already there scrolls again.
+- **Skip link.** "Skip to main content" moves focus to `<main>` without adding `#main` to the URL, which would be a router navigation.
 
 ## Data fetching, caching and errors
 
@@ -138,7 +149,7 @@ Full table: [ADR 0006](docs/adr/0006-data-fetching-and-caching.md).
   - work queue with tabs (roving tabindex, URL state);
   - portfolio goals, quick actions, market intelligence;
   - "My accounts" with server-side search, status / appetite filters, sort on ten columns, paging and page size, all in the URL.
-- [x] **Accounts page** (`/accounts`, the "Accounts" tab): the full list with the same URL-driven search, filters, sort and paging as the dashboard table.
+- [x] **Navigation**: the header (greeting and main nav) stays pinned while the page scrolls, on screens at least 768 px wide and 640 px tall. "Accounts" leads to "My accounts" on the dashboard (`/dashboard#my-accounts`) from any page, and is the current item on account pages. See [Navigation and scrolling](#navigation-and-scrolling).
 - [x] **Account page:**
   - resolver with a cached detail request;
   - header and "Needs attention";
@@ -214,13 +225,13 @@ Full table: [ADR 0006](docs/adr/0006-data-fetching-and-caching.md).
 
 ```
 src/app/
-  core/            app-wide services: HTTP interceptors, API errors, role and session, toasts
+  core/            app-wide services: HTTP interceptors, API errors, role and session, toasts, navigation and scrolling
   shared/
     models/        API and view types
     utils/         pure functions and RxJS operators
     pipes/         money, percent, date
     ui/            presentational kit (button, badge, card, table parts, paginator, ...)
-  shell/           top bar, navigation, user menu, toast outlet, 404
+  shell/           sticky header, top bar, navigation, user menu, toast outlet, 404
   features/
     dashboard/     data-access/ (API, stores, URL query) + ui/ + page + routes
     account/       data-access/ (API, stores, resolver, maths) + ui/ + policy-form/ + page + routes

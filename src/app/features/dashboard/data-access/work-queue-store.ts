@@ -77,6 +77,7 @@ export class WorkQueueStore {
     void this.#router.navigate([], {
       queryParams: { tab: tab === DEFAULT_TAB ? null : tab },
       queryParamsHandling: 'merge',
+      scroll: 'manual',
     });
   }
 

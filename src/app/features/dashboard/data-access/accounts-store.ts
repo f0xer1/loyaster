@@ -71,6 +71,8 @@ export class AccountsStore {
       queryParams: toQueryParams(applyPatch(this.query(), patch)),
       queryParamsHandling: 'merge',
       replaceUrl: options.replaceUrl ?? false,
+      // Same page: keep the scroll position while the table changes.
+      scroll: 'manual',
     });
   }
 
