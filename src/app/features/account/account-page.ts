@@ -4,11 +4,13 @@ import { Component, computed, inject, input } from '@angular/core';
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 import { RoleService } from '@core/auth/role-service';
 import { QueryMemory } from '@core/navigation/query-memory';
+import { queryState } from '@core/navigation/query-state';
 import { toSection } from '@core/navigation/section-link';
 import { ToastService } from '@core/toast/toast-service';
 import { type Account } from '@shared/models/account';
 import { Badge, Button, Card, Icon, PageSection } from '@shared/ui';
 import { scrollBehavior } from '@shared/utils/motion';
+import { textParam } from '@shared/utils/query-codec';
 import { detailsSections } from './account-sections';
 import { PoliciesPanel } from './policies-panel/policies-panel';
 import { type HistoryMetric, metricHistory } from './metric-history/metric-history';
@@ -23,6 +25,7 @@ import { AttentionCard } from './ui/attention-card';
 import { Breadcrumb, type Crumb } from './ui/breadcrumb';
 import { ComplianceList } from './ui/compliance-list';
 import { DetailsNav } from './ui/details-nav';
+import { MESSAGE_FILTER_PARAM, MESSAGE_GROUP_PARAM } from './ui/message-groups';
 import { MessageList } from './ui/message-list';
 import { MessageListSkeleton } from './ui/message-list-skeleton';
 import { MetricCards } from './ui/metric-cards';
@@ -70,6 +73,11 @@ export class AccountPage {
 
   protected readonly sections = computed(() => detailsSections(this.account()));
 
+  // Communication is presentational; its search, filters and grouping live in the URL.
+  protected readonly messageTerm = queryState('messageQ', textParam);
+  protected readonly messageFilters = queryState('messageFilter', MESSAGE_FILTER_PARAM);
+  protected readonly messageGroupBy = queryState('messageGroup', MESSAGE_GROUP_PARAM);
+
   protected readonly crumbs = computed<Crumb[]>(() => {
     const queryParams = this.#queryMemory.forPath('/dashboard');
     return [
@@ -82,8 +90,12 @@ export class AccountPage {
   // Child route, so the dialog has a URL and survives a reload.
   protected openPolicyForm(policyId?: number): void {
     const path = policyId === undefined ? ['policies', 'new'] : ['policies', policyId, 'edit'];
-    // Dialog opens over the page, so keep its scroll position.
-    void this.#router.navigate(path, { relativeTo: this.#route, scroll: 'manual' });
+    // Dialog opens over the page, so keep its scroll position and panel query.
+    void this.#router.navigate(path, {
+      relativeTo: this.#route,
+      queryParamsHandling: 'preserve',
+      scroll: 'manual',
+    });
   }
 
   protected openDetails(id: string): void {

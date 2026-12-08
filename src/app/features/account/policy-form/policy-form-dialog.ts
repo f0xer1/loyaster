@@ -197,6 +197,10 @@ export class PolicyFormDialog {
   }
 
   #leave(): void {
-    void this.#router.navigate(['.'], { relativeTo: this.#route.parent, scroll: 'manual' });
+    void this.#router.navigate(['.'], {
+      relativeTo: this.#route.parent,
+      queryParamsHandling: 'preserve',
+      scroll: 'manual',
+    });
   }
 }

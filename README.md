@@ -53,7 +53,7 @@ npm start           # app on http://localhost:4200; /api is proxied to port 3001
 ### Things to try
 
 - **Role.** Open the avatar menu in the top right and switch between **Underwriter** and **Viewer**. A viewer sees no "Add policy", "Edit" or "Apply" buttons. Opening `/accounts/103/policies/new` directly as a viewer redirects with a message, and the API returns 403 for a viewer's writes.
-- **URL state.** Filter, sort, page or switch the work queue tab, then reload or copy the link.
+- **URL state.** Filter, sort, page or switch the work queue tab, then reload or copy the link. On an account, the search, Filter and Group of Policies and Communication work the same way.
 - **Back to the list.** Filter "My accounts", open an account, then press **Accounts** in the nav or the breadcrumb: you land on "My accounts" with the same filters. Back returns to the scroll position you left.
 - **Rollback.** Add a policy whose number starts with `FAIL-`, for example `FAIL-0001`. The row appears at once, the API returns 500, and the row is removed. The dialog stays open with the values still filled in.
 - **Async validation.** Type `17030212` as a policy number: it is already taken.
@@ -83,13 +83,15 @@ Every store has the same shape:
 
 Derived values are always `computed`, never stored. This covers the table range label, the policies `TOTAL` row with premium-weighted rate change and loss ratio (over the rows the Policies search and filters leave), the exposure chart and the work queue counters.
 
-**The URL is the only source of truth for the dashboard tables** ([ADR 0003](docs/adr/0003-url-as-source-of-truth.md)):
+**The URL is the only source of truth for every list's search, filters, sorting, grouping and page** ([ADR 0003](docs/adr/0003-url-as-source-of-truth.md)):
 
 - Components call `store.patchQuery()`, which only navigates.
 - The store only reads `queryParamMap` through a pure `parseAccountsQuery`.
 - Defaults are not written to the URL.
+- On the account page, `queryState(name, codec)` (`core/navigation/query-state.ts`) gives one query param as a signal. Its setter only navigates. The pure codecs in `shared/utils/query-codec.ts` drop unknown values. The params are prefixed (`policyQ`, `policyFilter`, `policyGroup`, `messageQ`, `messageFilter`, `messageGroup`) so the two panels do not clash. Opening and closing the policy dialog keeps them.
+- Search writes to the URL after a 300 ms debounce, with `replaceUrl`, so typing does not fill the history.
 
-For example: `/dashboard?tab=pending&status=Active&sort=premium&order=desc&page=2`.
+For example: `/dashboard?tab=pending&status=Active&sort=premium&order=desc&page=2` or `/accounts/103?policyGroup=line&messageFilter=new`.
 
 ## Navigation and scrolling
 

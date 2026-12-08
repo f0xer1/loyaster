@@ -1,3 +1,4 @@
+import { choiceParam, listParam } from '@shared/utils/query-codec';
 import { POLICY_STATUSES, type PolicyStatus } from '@shared/models/policy';
 import { type ChoiceGroup } from '@shared/ui';
 import { type PolicyRow } from '../data-access/policy-math';
@@ -23,6 +24,19 @@ export const POLICY_GROUPINGS: readonly ChoiceGroup<PolicyGroupBy>[] = [
     ],
   },
 ];
+
+export const POLICY_GROUP_KEYS = ['none', 'status', 'line'] as const satisfies PolicyGroupBy[];
+
+export const POLICY_FILTER_PARAM = listParam(isPolicyFilter);
+export const POLICY_GROUP_PARAM = choiceParam(POLICY_GROUP_KEYS, 'none');
+
+/** Lines depend on the loaded policies, so any non-empty line is kept. */
+export function isPolicyFilter(value: string): value is string {
+  if (value.startsWith(STATUS)) {
+    return POLICY_STATUSES.some((status) => STATUS + status === value);
+  }
+  return value.startsWith(LINE) && value.length > LINE.length;
+}
 
 export function policyFilters(rows: readonly PolicyRow[]): ChoiceGroup[] {
   const lines = [...new Set(rows.map((row) => row.lob))].sort((a, b) => a.localeCompare(b));

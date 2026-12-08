@@ -1,3 +1,4 @@
+import { choiceParam, listParam } from '@shared/utils/query-codec';
 import { type Message, type MessageState } from '@shared/models/message';
 import { type ChoiceGroup } from '@shared/ui';
 
@@ -32,6 +33,18 @@ export const MESSAGE_GROUPINGS: readonly ChoiceGroup<MessageGroupBy>[] = [
     ],
   },
 ];
+
+const FILTER_VALUES = new Set<string>(
+  MESSAGE_FILTERS.flatMap((group) => group.choices.map((choice) => choice.value)),
+);
+const GROUP_KEYS = MESSAGE_GROUPINGS.flatMap((group) => group.choices.map((c) => c.value));
+
+export function isMessageFilter(value: string): value is MessageFilterValue {
+  return FILTER_VALUES.has(value);
+}
+
+export const MESSAGE_FILTER_PARAM = listParam(isMessageFilter);
+export const MESSAGE_GROUP_PARAM = choiceParam(GROUP_KEYS, 'state');
 
 export function filterMessages(
   messages: readonly Message[],

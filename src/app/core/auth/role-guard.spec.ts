@@ -35,9 +35,9 @@ describe('roleGuard', () => {
     TestBed.inject(RoleService).setRole('viewer');
     const harness = await RouterTestingHarness.create();
 
-    await harness.navigateByUrl('/accounts/103/policies/new');
+    await harness.navigateByUrl('/accounts/103/policies/new?policyGroup=line');
 
-    expect(TestBed.inject(Router).url).toBe('/accounts/103');
+    expect(TestBed.inject(Router).url).toBe('/accounts/103?policyGroup=line');
     expect(TestBed.inject(ToastService).toasts()[0]?.message).toBe('Viewers cannot edit policies.');
   });
 

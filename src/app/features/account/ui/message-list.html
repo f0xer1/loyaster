@@ -1,5 +1,5 @@
 <div class="mb-4 flex flex-wrap items-center gap-2">
-  <ui-search-field label="Search messages" [value]="term()" (valueChange)="term.set($event)" />
+  <ui-search-field label="Search messages" [value]="term()" (valueChange)="typed$.next($event)" />
   <ui-choice-menu
     label="Filter"
     [multiple]="true"

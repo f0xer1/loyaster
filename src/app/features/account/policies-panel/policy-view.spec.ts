@@ -1,5 +1,5 @@
 import { type PolicyRow } from '../data-access/policy-math';
-import { filterPolicies, groupPolicies, policyFilters } from './policy-view';
+import { filterPolicies, groupPolicies, POLICY_FILTER_PARAM, policyFilters } from './policy-view';
 
 const row = (id: number, lob: string, status: 'Active' | 'Pending', policyNo: string) =>
   ({ id, lob, status, policyNo }) as PolicyRow;
@@ -47,5 +47,11 @@ describe('policy view', () => {
       'Workers Comp',
     ]);
     expect(groupPolicies([], 'none')).toEqual([]);
+  });
+
+  it('keeps only valid filters from the URL', () => {
+    expect(
+      POLICY_FILTER_PARAM.parse('status:Active,status:Lost,line:,line:Umbrella,owner:Jane'),
+    ).toEqual(['status:Active', 'line:Umbrella']);
   });
 });

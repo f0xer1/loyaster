@@ -12,6 +12,6 @@ export function roleGuard(permission: Permission, message: string): CanActivateF
     const parentPath = route.pathFromRoot
       .slice(0, -1)
       .flatMap((snapshot) => snapshot.url.map((segment) => segment.path));
-    return router.createUrlTree(['/', ...parentPath]);
+    return router.createUrlTree(['/', ...parentPath], { queryParams: route.queryParams });
   };
 }
