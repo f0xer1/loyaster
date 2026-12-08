@@ -2,13 +2,15 @@ import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { ToastOutlet } from './shell/toast-outlet';
 import { MainNav } from './shell/main-nav';
+import { NavigationProgress } from './shell/navigation-progress';
 import { NAV_ITEMS } from './shell/nav-items';
 import { TopBar } from './shell/top-bar';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, ToastOutlet, TopBar, MainNav],
+  imports: [RouterOutlet, ToastOutlet, TopBar, MainNav, NavigationProgress],
   template: `
+    <app-navigation-progress />
     <a
       href="#main"
       class="sr-only rounded-sm bg-primary-solid px-3 py-2 text-on-primary focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50"

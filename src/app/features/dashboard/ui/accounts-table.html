@@ -54,7 +54,7 @@
             </thead>
             <tbody>
               @for (row of items; track row.id) {
-                <tr class="group">
+                <tr uiRowLink class="group">
                   @for (column of columns; track column.id) {
                     <td
                       class="h-12 border-b border-line px-3 tabular group-focus-within:bg-row-hover group-hover:bg-row-hover first:sticky first:left-0 first:bg-surface first:group-focus-within:bg-surface-raised first:group-hover:bg-surface-raised"
