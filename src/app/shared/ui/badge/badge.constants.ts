@@ -1,4 +1,4 @@
-import { TONE_SOFT } from '../tone-classes';
+import { TONE_SOFT } from '../constants/tone-classes';
 import { type BadgeTone } from './badge.model';
 
 export const TONES: Record<BadgeTone, string> = {

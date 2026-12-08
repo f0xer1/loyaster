@@ -1,7 +1,7 @@
 import { type Routes } from '@angular/router';
-import { DashboardPage } from './dashboard-page/dashboard-page';
-import { AccountsStore } from './data-access/accounts-store';
-import { WorkQueueStore } from './data-access/work-queue-store';
+import { DashboardPage } from './pages/dashboard-page/dashboard-page';
+import { AccountsStore } from './store/accounts-store';
+import { WorkQueueStore } from './store/work-queue-store';
 
 export default [
   {

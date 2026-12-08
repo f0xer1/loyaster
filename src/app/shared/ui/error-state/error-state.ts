@@ -1,6 +1,6 @@
 import { Component, input, output } from '@angular/core';
 import { type ApiError } from '@shared/models/api-error';
-import { Button } from '../button';
+import { Button } from '../directives/button';
 import { Icon } from '../icon/icon';
 
 @Component({

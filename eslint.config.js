@@ -11,9 +11,9 @@ const angular = require('angular-eslint');
  *   shared    -> shared
  *   shell     -> core, shared
  *   features  -> core, shared, own feature only
- *   ui        -> never data-access, never HttpClient, never core
+ *   components -> never services, store, resolvers, HttpClient or core
  *
- * Type-only imports from data-access are allowed in ui (input types).
+ * Type-only imports from services and store are allowed in components (input types).
  * ESLint applies only the last matching config object for a rule, so every zone
  * lists its complete set of restrictions.
  */
@@ -34,7 +34,7 @@ const otherFeatures = (own) =>
   }));
 const presentational = [
   {
-    group: ['**/data-access/**', '@core/**'],
+    group: ['**/services/**', '**/store/**', '**/resolvers/**', '@core/**'],
     allowTypeImports: true,
     message: 'Presentational components receive data through input() and emit output().',
   },
@@ -143,7 +143,7 @@ module.exports = defineConfig([
       rules: { '@typescript-eslint/no-restricted-imports': restrict(otherFeatures(feature)) },
     },
     {
-      files: [`src/app/features/${feature}/ui/**/*.ts`],
+      files: [`src/app/features/${feature}/components/**/*.ts`],
       rules: {
         '@typescript-eslint/no-restricted-imports': restrict(
           [...otherFeatures(feature), ...presentational],
@@ -152,11 +152,18 @@ module.exports = defineConfig([
       },
     },
     {
-      files: [`src/app/features/${feature}/data-access/**/*.ts`],
+      files: [
+        `src/app/features/${feature}/services/**/*.ts`,
+        `src/app/features/${feature}/store/**/*.ts`,
+        `src/app/features/${feature}/resolvers/**/*.ts`,
+      ],
       rules: {
         '@typescript-eslint/no-restricted-imports': restrict([
           ...otherFeatures(feature),
-          { group: ['../ui/**', '**/ui/**'], message: 'data-access must not depend on UI.' },
+          {
+            group: ['**/components/**', '**/pages/**', '**/dialogs/**'],
+            message: 'Data access must not depend on UI.',
+          },
         ]),
       },
     },

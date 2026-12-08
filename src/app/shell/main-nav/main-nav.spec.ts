@@ -4,7 +4,7 @@ import { provideRouter, type Routes } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { QueryMemory } from '@core/navigation/query-memory';
 import { MainNav } from './main-nav';
-import { NAV_ITEMS } from '../nav-items';
+import { NAV_ITEMS } from '../constants/nav-items';
 
 @Component({ template: 'page' })
 class Page {}

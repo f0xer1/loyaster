@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { type IconName, ICONS } from '../icons';
+import { type IconName, ICONS } from './icons';
 
 /** Decorative: give the surrounding control an accessible name. */
 @Component({

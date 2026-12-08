@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { Icon } from '../icon/icon';
-import { type IconName } from '../icons';
+import { type IconName } from '../icon/icons';
 
 @Component({
   selector: 'ui-empty-state',

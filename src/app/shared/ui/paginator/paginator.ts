@@ -1,5 +1,5 @@
 import { Component, input, output } from '@angular/core';
-import { Button } from '../button';
+import { Button } from '../directives/button';
 import { Icon } from '../icon/icon';
 
 @Component({

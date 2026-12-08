@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { type Tone } from '@shared/models/tone';
-import { TONE_SOLID } from '../tone-classes';
+import { TONE_SOLID } from '../constants/tone-classes';
 
 @Component({
   selector: 'ui-status-dot',

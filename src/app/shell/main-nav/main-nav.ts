@@ -5,7 +5,7 @@ import { QueryMemory } from '@core/navigation/query-memory';
 import { pathOf } from '@core/navigation/url-path';
 import { Icon } from '@shared/ui/icon/icon';
 import { filter, map } from 'rxjs';
-import { type NavItem, type NavLink } from '../nav-items';
+import { type NavItem, type NavLink } from '../models/nav-item';
 import { ACTIVE, IDLE } from './main-nav.constants';
 
 @Component({

@@ -1,9 +1,9 @@
 import { CdkMenuGroup, CdkMenuTrigger } from '@angular/cdk/menu';
 import { Component, computed, input, output } from '@angular/core';
-import { Button } from '../button';
+import { Button } from '../directives/button';
 import { Icon } from '../icon/icon';
-import { type IconName } from '../icons';
-import { Menu, MenuItemCheckbox, MenuItemRadio } from '../menu';
+import { type IconName } from '../icon/icons';
+import { Menu, MenuItemCheckbox, MenuItemRadio } from '../directives/menu';
 import { type ChoiceGroup } from './choice-menu.model';
 
 @Component({

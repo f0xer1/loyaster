@@ -237,17 +237,17 @@ src/app/
     models/        API and view types
     utils/         pure functions and RxJS operators
     pipes/         money, percent, date
-    ui/            presentational kit (button, badge, card, table parts, paginator, ...)
+    ui/            presentational kit: components, directives (button, menu, input, row link), barrel
   shell/           sticky header, top bar, navigation, user menu, toast outlet, 404
   features/
-    dashboard/     data-access/ (API, stores, URL query) + ui/ + page + routes
-    account/       data-access/ (API, stores, resolver, maths) + ui/ + policy-form/ + page + routes
+    dashboard/     pages/, components/, services/, store/, utils/, constants/ + routes
+    account/       pages/, dialogs/, components/, services/, store/, resolvers/, forms/, utils/ + routes
 mock-api/          json-server app factory, seed data, local runner
 api/               the same factory as a Vercel function
 e2e/               Playwright scenarios
 docs/adr/          architecture decision records
 ```
 
-Each component has its own folder with `name.ts`, `name.html` and `name.spec.ts` ([ADR 0010](docs/adr/0010-feature-folder-structure.md)).
+Each component has its own folder with `name.ts` (class only), `name.html` and `name.spec.ts`; its constants and types sit next to it in `name.constants.ts` and `name.model.ts` ([ADR 0010](docs/adr/0010-feature-folder-structure.md)).
 
 Module boundaries are enforced by ESLint: see [ADR 0009](docs/adr/0009-module-boundaries.md). All decisions are listed in [docs/adr](docs/adr/README.md).

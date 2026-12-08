@@ -5,8 +5,8 @@ import { MainNav } from './shell/main-nav/main-nav';
 import { NavigationProgress } from './shell/navigation-progress/navigation-progress';
 import { PageSkeleton } from './shell/page-skeleton/page-skeleton';
 import { pendingPage } from './core/navigation/pending-page';
-import { NAV_ITEMS } from './shell/nav-items';
-import { StickyHeader } from './shell/sticky-header';
+import { NAV_ITEMS } from './shell/constants/nav-items';
+import { StickyHeader } from './shell/directives/sticky-header';
 import { TopBar } from './shell/top-bar/top-bar';
 
 @Component({
