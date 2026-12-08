@@ -1,3 +1,4 @@
+import { ViewportScroller } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { pathOf } from '@core/navigation/url-path';
@@ -9,7 +10,9 @@ import { Skeleton } from '@shared/ui';
   imports: [Skeleton],
   host: {
     class:
-      'absolute inset-x-0 top-4 bottom-0 z-10 block bg-bg opacity-0 animate-[fade-in_200ms_ease-out_150ms_forwards]',
+      'absolute inset-x-0 top-4 bottom-0 z-25 block bg-bg opacity-0 animate-[fade-in_200ms_ease-out_150ms_forwards]',
+    // The link may be far down the old page; the router saved that position for Back already.
+    '(animationstart)': 'scrollToTop()',
   },
   template: `
     <div class="grid gap-6">
@@ -28,7 +31,12 @@ import { Skeleton } from '@shared/ui';
   `,
 })
 export class PageSkeleton {
+  readonly #scroller = inject(ViewportScroller);
   protected readonly cards = [1, 2, 3, 4];
+
+  protected scrollToTop(): void {
+    this.#scroller.scrollToPosition([0, 0], { behavior: 'instant' });
+  }
 }
 
 export function pendingPage() {
