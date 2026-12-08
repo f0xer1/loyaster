@@ -33,7 +33,9 @@ export class AccountApi {
   }
 
   winnability(accountId: number): Observable<WinnabilityReport> {
-    return this.#http.get<WinnabilityReport>(`${this.#baseUrl}/winnability/${accountId}`);
+    return this.#http.get<WinnabilityReport>(`${this.#baseUrl}/winnability/${accountId}`, {
+      context: new HttpContext().set(SILENT_ERROR, true),
+    });
   }
 
   recommendations(accountId: number): Observable<Recommendation[]> {
