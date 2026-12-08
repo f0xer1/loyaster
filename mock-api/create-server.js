@@ -19,7 +19,9 @@ function createServer(seed, { delayMs = DEFAULT_DELAY_MS } = {}) {
   const db = router.db;
   const api = jsonServer.create();
 
-  api.use(jsonServer.defaults({ logger: false, noCors: true }));
+  // jsonServer.defaults() is not used: it serves a static folder (json-server's
+  // own home page or ./public) and enables CORS, neither of which is wanted here.
+  api.use(noStore);
   api.use(jsonServer.bodyParser);
   api.use(latency(delayMs));
   api.use(mockAuth);
@@ -45,6 +47,11 @@ function createServer(seed, { delayMs = DEFAULT_DELAY_MS } = {}) {
   const app = jsonServer.create();
   app.use('/api', api);
   return app;
+}
+
+function noStore(req, res, next) {
+  res.set('Cache-Control', 'no-store');
+  next();
 }
 
 function latency([min, max]) {
