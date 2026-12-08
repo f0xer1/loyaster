@@ -3,13 +3,22 @@ import { RouterOutlet } from '@angular/router';
 import { ToastOutlet } from './shell/toast-outlet';
 import { MainNav } from './shell/main-nav';
 import { NavigationProgress } from './shell/navigation-progress';
+import { PageSkeleton, pendingPage } from './shell/page-skeleton';
 import { NAV_ITEMS } from './shell/nav-items';
 import { StickyHeader } from './shell/sticky-header';
 import { TopBar } from './shell/top-bar';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, ToastOutlet, TopBar, MainNav, NavigationProgress, StickyHeader],
+  imports: [
+    RouterOutlet,
+    ToastOutlet,
+    TopBar,
+    MainNav,
+    NavigationProgress,
+    PageSkeleton,
+    StickyHeader,
+  ],
   template: `
     <app-navigation-progress />
     <a
@@ -30,8 +39,11 @@ import { TopBar } from './shell/top-bar';
       </div>
     </header>
     <div class="mx-auto max-w-page px-4 sm:px-6 lg:px-8">
-      <main #main id="main" tabindex="-1" class="pt-4 pb-12 focus:outline-none">
+      <main #main id="main" tabindex="-1" class="relative pt-4 pb-12 focus:outline-none">
         <router-outlet />
+        @if (pendingPage()) {
+          <app-page-skeleton />
+        }
       </main>
     </div>
     <app-toast-outlet />
@@ -39,6 +51,7 @@ import { TopBar } from './shell/top-bar';
 })
 export class App {
   protected readonly navItems = NAV_ITEMS;
+  protected readonly pendingPage = pendingPage();
   private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
 
   /** Moves focus without touching the URL: a `#main` fragment would be a router navigation. */

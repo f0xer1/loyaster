@@ -1,6 +1,6 @@
 import { Dialog } from '@angular/cdk/dialog';
 import { ViewportScroller } from '@angular/common';
-import { Component, computed, effect, inject, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 import { RoleService } from '@core/auth/role-service';
 import { QueryMemory } from '@core/navigation/query-memory';
@@ -78,15 +78,6 @@ export class AccountPage {
       { label: this.account().name },
     ];
   });
-
-  constructor() {
-    // Runs again when the router reuses the page for another account id.
-    effect(() => {
-      const id = this.account().id;
-      this.policies.load(id);
-      this.detail.setAccount(id);
-    });
-  }
 
   /** The form is a child route, so the dialog has a URL and survives a reload. */
   protected openPolicyForm(policyId?: number): void {

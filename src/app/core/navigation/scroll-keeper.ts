@@ -2,6 +2,7 @@ import { DOCUMENT, ViewportScroller } from '@angular/common';
 import { DestroyRef, Injectable, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, Scroll } from '@angular/router';
+import { ScrollMotion } from './scroll-motion';
 import {
   EMPTY,
   Observable,
@@ -34,6 +35,7 @@ export function anchorOffset(root: HTMLElement): number {
 export class ScrollKeeper {
   readonly #document = inject(DOCUMENT);
   readonly #scroller = inject(ViewportScroller);
+  readonly #motion = inject(ScrollMotion);
 
   constructor() {
     const window = this.#document.defaultView;
@@ -57,7 +59,8 @@ export class ScrollKeeper {
 
   /** What to re-apply for this scroll event, or null when growth cannot move the target. */
   #reapplyFor(event: Scroll): (() => void) | null {
-    if (event.scrollBehavior === 'manual') return null;
+    // The same page is already loaded, and re-applying would cut ScrollMotion's animation.
+    if (event.scrollBehavior === 'manual' || this.#motion.samePage) return null;
     const { position, anchor } = event;
     if (position) {
       return () => {
@@ -84,7 +87,12 @@ export class ScrollKeeper {
 
   #resizes(): Observable<void> {
     return new Observable<void>((subscriber) => {
+      // The observer also reports the size it starts with: only a change counts.
+      let height = this.#document.body.offsetHeight;
       const observer = new ResizeObserver(() => {
+        const next = this.#document.body.offsetHeight;
+        if (next === height) return;
+        height = next;
         subscriber.next();
       });
       observer.observe(this.#document.body);

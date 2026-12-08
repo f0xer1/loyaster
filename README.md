@@ -98,6 +98,7 @@ For example: `/dashboard?tab=pending&status=Active&sort=premium&order=desc&page=
 - **Router scrolling** (`withInMemoryScrolling`): a new page starts at the top, Back and Forward restore the position, a fragment scrolls to its element and moves focus to it. Navigations that only change state on the same page (filters, sort, paging, work queue tab, opening and closing the policy dialog) pass `scroll: 'manual'`, so the page does not jump.
 - **Late data.** The router scrolls once, right after render, while tables are still skeletons. `ScrollKeeper` re-applies the same target each time the page changes size, until the user scrolls, types or clicks, or for 5 seconds. Without it, Back to the dashboard stopped short and `/dashboard#my-accounts` landed above the section.
 - **Accounts.** There is no separate list page: "Accounts" and the breadcrumb point to `/dashboard#my-accounts`, and a bare `/accounts` redirects there with its query. `QueryMemory` remembers the last query of each page, so these links return to the dashboard with the filters, sort and page it was left with. Clicking the item again while already there scrolls again.
+- **Motion.** On the same page the router's scroll glides: "Accounts" on the dashboard to "My accounts", "Dashboard" back to the top. `ScrollMotion` sets `data-smooth-scroll` on the root, which turns on `scroll-behavior: smooth` unless the user prefers reduced motion. A new page and Back still jump, since the page is still loading or the position is restored. On the same page `ScrollKeeper` stays out, so it cannot cut the animation.
 - **Skip link.** "Skip to main content" moves focus to `<main>` without adding `#main` to the URL, which would be a router navigation.
 
 ## Data fetching, caching and errors
@@ -113,6 +114,7 @@ Full table: [ADR 0006](docs/adr/0006-data-fetching-and-caching.md).
   - Every widget has its own skeleton, empty and error state with Retry.
 - **Caching.**
   - `AccountApi.detail(id)` keeps one `shareReplay` stream per account. The route resolver, the title resolver and the page share one request.
+  - The account resolver also starts the policies, winnability, messages and recommendations, so they load in parallel with the account instead of after it. Until the account arrives, the shell shows a page skeleton (after 150 ms, so quick navigations do not flash it).
   - An error evicts the entry. Saving a policy calls `invalidate(id)`.
   - The current user is fetched once with `shareReplay`.
 - **Optimistic updates.**

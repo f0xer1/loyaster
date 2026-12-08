@@ -10,10 +10,22 @@
     @variant sticky-header {
       scroll-padding-top: calc(var(--app-header-height, 0px) + 1rem);
     }
+
+    /* Set by ScrollMotion for in-page navigation: "Accounts" glides to "My accounts". */
+    &[data-smooth-scroll] {
+      @media (prefers-reduced-motion: no-preference) {
+        scroll-behavior: smooth;
+      }
+    }
   }
 
   body {
     @apply bg-bg font-sans text-sm text-fg;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-track) transparent;
   }
 
   :focus-visible {
@@ -32,6 +44,12 @@
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
   }
 }
 
