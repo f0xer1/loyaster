@@ -57,6 +57,7 @@ npm start           # app on http://localhost:4200; /api is proxied to port 3001
 - **Back to the list.** Filter "My accounts", open an account, then press **Accounts** in the nav or the breadcrumb: you land on "My accounts" with the same filters. Back returns to the scroll position you left.
 - **Rollback.** Add a policy whose number starts with `FAIL-`, for example `FAIL-0001`. The row appears at once, the API returns 500, and the row is removed. The dialog stays open with the values still filled in.
 - **Async validation.** Type `17030212` as a policy number: it is already taken.
+- **Messages.** In Communication, Filter by state or attachments and Group by sender; the default view keeps new messages first.
 - **Replies.** On Maritime Logistics (`/accounts/103`), press **Reply** on a message and send a reply. The message moves to "Responded" with your reply in its thread. A reply that starts with `FAIL-` makes the API return 500: the form stays open with your text and shows the reason.
 - **Errors.** Stop the API and reload: each widget shows its own error with a Retry button, and a toast explains the network problem.
 
