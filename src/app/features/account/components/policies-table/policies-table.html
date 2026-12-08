@@ -82,7 +82,7 @@
                 }
                 @for (row of group.rows; track row.id) {
                   <tr
-                    class="group border-b border-line transition-colors hover:bg-row-hover focus-within:bg-row-hover"
+                    class="group border-b border-line hover:bg-row-hover focus-within:bg-row-hover"
                     [class.bg-primary-soft]="row.id === highlightId()"
                     [class.opacity-60]="row.pending"
                     [attr.aria-busy]="row.pending"
