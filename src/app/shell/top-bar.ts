@@ -12,7 +12,7 @@ import { UserMenu } from './user-menu';
   template: `
     <div class="border-b border-line">
       <div class="mx-auto flex max-w-page items-center gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <p class="flex-1 truncate text-lg font-semibold">{{ session.greeting() }}</p>
+        <p class="min-w-0 flex-1 text-lg font-semibold text-balance">{{ session.greeting() }}</p>
         <label class="relative hidden md:block">
           <span class="sr-only">Global search (not available in this demo)</span>
           <ui-icon
@@ -24,7 +24,7 @@ import { UserMenu } from './user-menu';
             disabled
             placeholder="Search"
             title="Global search is not part of this demo"
-            class="h-9 w-72 rounded-full border border-line bg-surface pr-4 pl-9 placeholder:text-fg-muted disabled:cursor-not-allowed lg:w-96"
+            class="h-9 w-56 rounded-full border border-line bg-surface pr-4 pl-9 placeholder:text-fg-muted disabled:cursor-not-allowed lg:w-72 xl:w-96"
           />
         </label>
         <app-user-menu

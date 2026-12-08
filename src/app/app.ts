@@ -30,7 +30,7 @@ import { TopBar } from './shell/top-bar';
       </div>
     </header>
     <div class="mx-auto max-w-page px-4 sm:px-6 lg:px-8">
-      <main #main id="main" tabindex="-1" class="pb-12 focus:outline-none">
+      <main #main id="main" tabindex="-1" class="pt-4 pb-12 focus:outline-none">
         <router-outlet />
       </main>
     </div>
