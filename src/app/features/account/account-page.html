@@ -12,3 +12,28 @@
     (seeFactors)="scrollTo('winnability')"
   />
 </ui-page-section>
+
+<ui-page-section heading="Policies">
+  <app-policy-cards [state]="policies.rowsState()" />
+</ui-page-section>
+
+<div class="grid items-end gap-x-5 xl:grid-cols-[minmax(0,1.43fr)_minmax(0,1fr)]">
+  <ui-page-section heading="Account Status">
+    <ui-card>
+      <app-status-stepper [current]="account().lifecycleStep" />
+    </ui-card>
+  </ui-page-section>
+  <ui-page-section heading="Compliance & Documentation">
+    <button
+      type="button"
+      sectionActions
+      class="text-link hover:underline"
+      (click)="notInDemo('Compliance history')"
+    >
+      See history <span aria-hidden="true">→</span>
+    </button>
+    <ui-card>
+      <app-compliance-list [items]="account().compliance" />
+    </ui-card>
+  </ui-page-section>
+</div>

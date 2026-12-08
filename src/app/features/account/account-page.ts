@@ -1,16 +1,29 @@
 import { Component, computed, effect, inject, input } from '@angular/core';
 import { ToastService } from '@core/toast/toast-service';
 import { type Account } from '@shared/models/account';
-import { PageSection } from '@shared/ui';
+import { Card, PageSection } from '@shared/ui';
 import { PoliciesStore } from './data-access/policies-store';
 import { AccountHeader } from './ui/account-header';
 import { AttentionCard } from './ui/attention-card';
 import { Breadcrumb, type Crumb } from './ui/breadcrumb';
+import { ComplianceList } from './ui/compliance-list';
 import { MetricCards } from './ui/metric-cards';
+import { PolicyCards } from './ui/policy-cards';
+import { StatusStepper } from './ui/status-stepper';
 
 @Component({
   selector: 'app-account-page',
-  imports: [Breadcrumb, PageSection, AccountHeader, AttentionCard, MetricCards],
+  imports: [
+    Breadcrumb,
+    Card,
+    PageSection,
+    AccountHeader,
+    AttentionCard,
+    MetricCards,
+    PolicyCards,
+    StatusStepper,
+    ComplianceList,
+  ],
   templateUrl: './account-page.html',
 })
 export class AccountPage {
