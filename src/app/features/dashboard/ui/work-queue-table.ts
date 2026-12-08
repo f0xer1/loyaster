@@ -1,10 +1,22 @@
+import { CdkMenuTrigger } from '@angular/cdk/menu';
 import { Component, computed, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { dataOf, type LoadState } from '@shared/models/load-state';
 import { type Tone } from '@shared/models/tone';
 import { type WorkItem, type WorkItemStatus } from '@shared/models/work-item';
 import { ShortDatePipe } from '@shared/pipes/short-date-pipe';
-import { Avatar, EmptyState, ErrorState, RowLink, Skeleton, StatusDot } from '@shared/ui';
+import {
+  Avatar,
+  EmptyState,
+  ErrorState,
+  Icon,
+  IconButton,
+  Menu,
+  MenuItem,
+  RowLink,
+  Skeleton,
+  StatusDot,
+} from '@shared/ui';
 
 const STATUS_TONE: Record<WorkItemStatus, Tone> = {
   New: 'info',
@@ -15,6 +27,7 @@ const STATUS_TONE: Record<WorkItemStatus, Tone> = {
 @Component({
   selector: 'app-work-queue-table',
   imports: [
+    CdkMenuTrigger,
     RouterLink,
     ShortDatePipe,
     Avatar,
@@ -23,6 +36,10 @@ const STATUS_TONE: Record<WorkItemStatus, Tone> = {
     RowLink,
     Skeleton,
     StatusDot,
+    Icon,
+    IconButton,
+    Menu,
+    MenuItem,
   ],
   host: { class: 'block min-w-0' },
   template: `
@@ -51,6 +68,12 @@ const STATUS_TONE: Record<WorkItemStatus, Tone> = {
                         {{ header }}
                       </th>
                     }
+                    <th
+                      scope="col"
+                      class="sticky top-0 bg-surface px-3 py-2 shadow-[inset_0_-1px_0_var(--color-line)]"
+                    >
+                      <span class="sr-only">Actions</span>
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -85,6 +108,31 @@ const STATUS_TONE: Record<WorkItemStatus, Tone> = {
                       </td>
                       <td class="h-12 border-b border-line px-3 tabular">
                         {{ item.created | shortDate }}
+                      </td>
+                      <td class="h-12 border-b border-line px-2 text-right">
+                        @if (item.accountId; as accountId) {
+                          <button
+                            type="button"
+                            uiIconButton
+                            [cdkMenuTriggerFor]="itemMenu"
+                            [attr.aria-label]="'Actions for ' + item.client + ', ' + item.type"
+                          >
+                            <ui-icon name="more" />
+                          </button>
+                          <ng-template #itemMenu>
+                            <div uiMenu>
+                              <a uiMenuItem [routerLink]="['/accounts', accountId]">
+                                <ui-icon name="eye" [size]="14" /> Open account
+                              </a>
+                              <a
+                                uiMenuItem
+                                [routerLink]="['/accounts', accountId, 'policies', 'new']"
+                              >
+                                <ui-icon name="plus" [size]="14" /> Add policy
+                              </a>
+                            </div>
+                          </ng-template>
+                        }
                       </td>
                     </tr>
                   }
