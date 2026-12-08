@@ -27,11 +27,22 @@ import { UserMenu } from './user-menu';
             class="h-9 w-56 rounded-full border border-line bg-surface pr-4 pl-9 placeholder:text-fg-muted disabled:cursor-not-allowed lg:w-72 xl:w-96"
           />
         </label>
-        <app-user-menu
-          [me]="session.me()"
-          [role]="roles.role()"
-          (roleChange)="changeRole($event)"
-        />
+        <!-- The menu brings the CDK overlay; it loads right after the first paint, so the
+             initial bundle stays small. The placeholder has the same size: no layout shift. -->
+        @defer (on idle) {
+          <app-user-menu
+            [me]="session.me()"
+            [role]="roles.role()"
+            (roleChange)="changeRole($event)"
+          />
+        } @placeholder {
+          <span
+            aria-hidden="true"
+            class="grid size-9 place-items-center rounded-full bg-primary-strong text-xs font-semibold text-on-primary"
+          >
+            {{ session.me()?.initials }}
+          </span>
+        }
       </div>
     </div>
   `,
