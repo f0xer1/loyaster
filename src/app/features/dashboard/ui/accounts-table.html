@@ -116,22 +116,11 @@
                       <ui-icon name="more" />
                     </button>
                     <ng-template #rowMenu>
-                      <div
-                        cdkMenu
-                        class="min-w-44 rounded-lg border border-line bg-surface-raised p-1 shadow-lg shadow-black/40"
-                      >
-                        <a
-                          cdkMenuItem
-                          [routerLink]="['/accounts', row.id]"
-                          class="flex items-center gap-2 rounded-sm px-3 py-2 text-fg no-underline hover:bg-row-hover focus:bg-row-hover focus:outline-none"
-                        >
+                      <div uiMenu>
+                        <a uiMenuItem [routerLink]="['/accounts', row.id]">
                           <ui-icon name="eye" [size]="14" /> Open account
                         </a>
-                        <a
-                          cdkMenuItem
-                          [routerLink]="['/accounts', row.id, 'policies', 'new']"
-                          class="flex items-center gap-2 rounded-sm px-3 py-2 text-fg no-underline hover:bg-row-hover focus:bg-row-hover focus:outline-none"
-                        >
+                        <a uiMenuItem [routerLink]="['/accounts', row.id, 'policies', 'new']">
                           <ui-icon name="plus" [size]="14" /> Add policy
                         </a>
                       </div>

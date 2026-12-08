@@ -119,16 +119,8 @@
                         <ui-icon name="more" />
                       </button>
                       <ng-template #rowMenu>
-                        <div
-                          cdkMenu
-                          class="min-w-40 rounded-lg border border-line bg-surface-raised p-1 shadow-lg shadow-black/40"
-                        >
-                          <button
-                            type="button"
-                            cdkMenuItem
-                            class="flex w-full items-center gap-2 rounded-sm px-3 py-2 text-left hover:bg-row-hover focus:bg-row-hover focus:outline-none"
-                            (cdkMenuItemTriggered)="edit.emit(row)"
-                          >
+                        <div uiMenu>
+                          <button type="button" uiMenuItem (triggered)="edit.emit(row)">
                             <ui-icon name="pencil" [size]="14" /> Edit policy
                           </button>
                         </div>
