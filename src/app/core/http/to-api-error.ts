@@ -24,7 +24,8 @@ export function toApiError(error: unknown): ApiError {
 }
 
 function kindOf(status: number): ApiErrorKind {
-  if (status === 0) return 'network';
+  // 0: the browser got no response; 502-504: a proxy or gateway could not reach the API.
+  if (status === 0 || status === 502 || status === 503 || status === 504) return 'network';
   if (status === 401) return 'unauthorized';
   if (status === 403) return 'forbidden';
   if (status === 404) return 'not-found';

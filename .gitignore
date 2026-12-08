@@ -61,3 +61,6 @@ pnpm-debug.log*
 /typings
 __screenshots__/
 testem.log
+
+# Local tooling output
+.playwright-mcp/

@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
-import { type Toast, ToastService } from './toast-service';
+import { Icon } from '@shared/ui/icon';
+import { type Toast, ToastService } from '@core/toast/toast-service';
 
 /**
  * Renders toasts. Errors use role="alert" (announced immediately), others
@@ -7,6 +8,7 @@ import { type Toast, ToastService } from './toast-service';
  */
 @Component({
   selector: 'app-toast-outlet',
+  imports: [Icon],
   template: `
     <section
       aria-label="Notifications"
@@ -42,7 +44,7 @@ import { type Toast, ToastService } from './toast-service';
             aria-label="Dismiss notification"
             (click)="toasts.dismiss(toast.id)"
           >
-            ✕
+            <ui-icon name="close" />
           </button>
         </div>
       }
