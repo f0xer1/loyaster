@@ -1,11 +1,13 @@
-import { CdkMenu, CdkMenuItemRadio, CdkMenuTrigger } from '@angular/cdk/menu';
+import { CdkMenuTrigger } from '@angular/cdk/menu';
 import { Component, input, output } from '@angular/core';
 import { type Me } from '@shared/models/me';
 import { type Role, ROLES } from '@shared/models/role';
+import { Avatar, Menu, MenuItemRadio } from '@shared/ui';
+import { MENU_POSITIONS, ROLE_OPTIONS } from './user-menu.constants';
 
 @Component({
   selector: 'app-user-menu',
-  imports: [CdkMenuTrigger, CdkMenu, CdkMenuItemRadio],
+  imports: [CdkMenuTrigger, Menu, MenuItemRadio, Avatar],
   templateUrl: './user-menu.html',
 })
 export class UserMenu {
@@ -14,8 +16,6 @@ export class UserMenu {
   readonly roleChange = output<Role>();
 
   protected readonly roles = ROLES;
-  protected readonly labels: Record<Role, string> = {
-    underwriter: 'Underwriter',
-    viewer: 'Viewer',
-  };
+  protected readonly options = ROLE_OPTIONS;
+  protected readonly positions = MENU_POSITIONS;
 }

@@ -2,7 +2,7 @@ import { CdkMenu, CdkMenuItem, CdkMenuItemCheckbox, CdkMenuItemRadio } from '@an
 import { Directive } from '@angular/core';
 
 const ITEM =
-  'flex w-full items-center gap-2 rounded-sm px-3 py-2 text-left text-fg no-underline hover:bg-row-hover focus:bg-row-hover focus:outline-none aria-disabled:cursor-not-allowed aria-disabled:text-fg-muted';
+  'flex w-full items-center gap-2 rounded-sm px-3 py-2 text-left text-fg no-underline hover:bg-row-hover focus:outline-none focus-visible:bg-row-hover aria-disabled:cursor-not-allowed aria-disabled:text-fg-muted';
 
 @Directive({
   selector: '[uiMenu]',
