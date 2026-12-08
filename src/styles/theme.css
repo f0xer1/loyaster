@@ -1,0 +1,77 @@
+/*
+ * Design tokens. Colours come from the provided mockups (SVG); three colours were added
+ * to reach WCAG AA contrast: --color-primary-solid, --color-link, --color-danger-fg.
+ * The default Tailwind palette, type scale and radii are switched off so that only
+ * these tokens can be used.
+ */
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --font-*: initial;
+
+  /* surfaces */
+  --color-bg: #121622;
+  --color-bg-deep: #07090d;
+  --color-surface: #1e2233;
+  --color-surface-raised: #252a3d;
+  --color-surface-sunken: #0c0f17;
+  --color-surface-input: rgb(255 255 255 / 5%);
+  --color-row-hover: rgb(255 255 255 / 4%);
+  --color-track: #313853;
+  --color-line: rgb(255 255 255 / 9%);
+
+  /* text */
+  --color-fg: #e5e7eb;
+  --color-fg-secondary: #c5cad3;
+  --color-fg-muted: #94a3b8;
+  --color-on-primary: #fff;
+  --color-on-status: #121622;
+  --color-on-light: #fff;
+
+  /* accent */
+  --color-primary: #3b82f6;
+  --color-primary-solid: #2563eb;
+  --color-primary-strong: #1e40af;
+  --color-primary-soft: rgb(30 64 175 / 30%);
+  --color-link: #60a5fa;
+  --color-focus: #e5e7eb;
+
+  /* status */
+  --color-success: #3bb979;
+  --color-success-soft: rgb(59 185 121 / 16%);
+  --color-warning: #fdd261;
+  --color-warning-soft: rgb(253 210 97 / 14%);
+  --color-danger: #b93b3b;
+  --color-danger-fg: #f87171;
+  --color-danger-strong: #cc0101;
+  --color-danger-soft: rgb(248 113 113 / 16%);
+  --color-info: #3b82f6;
+  --color-info-strong: #1e40af;
+  --color-violet: #6a3bf6;
+
+  /* type */
+  --font-sans: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 2rem;
+  --text-2xl: 2rem;
+  --text-2xl--line-height: 2.5rem;
+
+  /* shape */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.75rem;
+
+  /* layout */
+  --container-page: 90rem;
+}
