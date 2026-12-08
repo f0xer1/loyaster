@@ -19,7 +19,7 @@ import {
 @Component({
   selector: 'app-policies-panel',
   imports: [ChoiceMenu, SearchField, PoliciesTable],
-  host: { class: 'grid gap-4' },
+  host: { class: 'grid grid-cols-[minmax(0,1fr)] gap-4' },
   template: `
     <div class="flex flex-wrap items-center gap-2">
       <ui-search-field label="Search policies" [value]="term()" (valueChange)="term.set($event)" />
