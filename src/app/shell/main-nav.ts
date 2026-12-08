@@ -22,7 +22,8 @@ const IDLE = 'border-transparent text-fg-secondary hover:bg-row-hover hover:text
               <a
                 [routerLink]="link.path"
                 [queryParams]="queryMemory.forPath(link.path)"
-                [fragment]="link.fragment"
+                [state]="link.extras?.state"
+                [scroll]="link.extras?.scroll"
                 [attr.aria-current]="ariaCurrent(link)"
                 [class]="ariaCurrent(link) ? active : idle"
                 class="flex h-9 items-center gap-2 rounded-sm border px-3 font-medium whitespace-nowrap no-underline"

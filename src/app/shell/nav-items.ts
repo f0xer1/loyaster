@@ -1,8 +1,9 @@
+import { type SectionLink, toSection } from '@core/navigation/section-link';
 import { type IconName } from '@shared/ui/icons';
 
 export interface NavLink {
   readonly path: string;
-  readonly fragment?: string;
+  readonly extras?: SectionLink;
   readonly section: string;
 }
 
@@ -17,7 +18,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   {
     label: 'Accounts',
     icon: 'database',
-    link: { path: '/dashboard', fragment: 'my-accounts', section: 'accounts' },
+    link: { path: '/dashboard', extras: toSection('my-accounts'), section: 'accounts' },
   },
   { label: 'Brokers', icon: 'users' },
   { label: 'Submissions', icon: 'file-input' },

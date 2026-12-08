@@ -1,8 +1,9 @@
 import { DOCUMENT, ViewportScroller } from '@angular/common';
 import { DestroyRef, Injectable, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Router, Scroll } from '@angular/router';
+import { NavigationEnd, NavigationSkipped, Router, Scroll } from '@angular/router';
 import { ScrollMotion } from './scroll-motion';
+import { sectionOf } from './section-link';
 import {
   EMPTY,
   Observable,
@@ -29,6 +30,7 @@ export class ScrollKeeper {
   readonly #document = inject(DOCUMENT);
   readonly #scroller = inject(ViewportScroller);
   readonly #motion = inject(ScrollMotion);
+  #section: { readonly id: number; readonly target: string } | null = null;
 
   constructor() {
     const window = this.#document.defaultView;
@@ -37,8 +39,16 @@ export class ScrollKeeper {
       ...USER_INPUT.map((type) => fromEvent(window, type, { capture: true, passive: true })),
     );
 
-    inject(Router)
-      .events.pipe(
+    const router = inject(Router);
+    router.events
+      .pipe(
+        tap((event) => {
+          if (event instanceof NavigationEnd || event instanceof NavigationSkipped) {
+            const navigation = router.currentNavigation();
+            const section = sectionOf(navigation);
+            this.#section = section && navigation ? { id: navigation.id, target: section } : null;
+          }
+        }),
         filter((event) => event instanceof Scroll),
         switchMap((event) => {
           const reapply = this.#reapplyFor(event);
@@ -51,6 +61,15 @@ export class ScrollKeeper {
   }
 
   #reapplyFor(event: Scroll): (() => void) | null {
+    const section = this.#section?.id === event.routerEvent.id ? this.#section.target : null;
+    if (section) {
+      this.#scrollToSection(section);
+      return this.#motion.samePage
+        ? null
+        : () => {
+            this.#scrollToSection(section, false);
+          };
+    }
     // The same page is already loaded, and re-applying would cut ScrollMotion's animation.
     if (event.scrollBehavior === 'manual' || this.#motion.samePage) return null;
     const { position, anchor } = event;
@@ -66,6 +85,17 @@ export class ScrollKeeper {
     }
     // Scrolled to the top: content growing below does not move it.
     return null;
+  }
+
+  // No behavior: the root's scroll-behavior makes it smooth on the same page only.
+  #scrollToSection(id: string, focus = true): void {
+    const target = this.#document.getElementById(id);
+    if (!target) {
+      this.#scroller.scrollToPosition([0, 0]);
+      return;
+    }
+    target.scrollIntoView({ block: 'start' });
+    if (focus) target.focus({ preventScroll: true });
   }
 
   /** Like ViewportScroller.scrollToAnchor, without moving focus again. */

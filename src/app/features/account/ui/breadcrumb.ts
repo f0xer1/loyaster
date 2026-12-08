@@ -5,7 +5,8 @@ export interface Crumb {
   readonly label: string;
   readonly link?: string;
   readonly queryParams?: Params;
-  readonly fragment?: string;
+  readonly state?: Readonly<Record<string, string>>;
+  readonly scroll?: 'manual';
 }
 
 @Component({
@@ -20,7 +21,8 @@ export interface Crumb {
               <a
                 [routerLink]="link"
                 [queryParams]="crumb.queryParams"
-                [fragment]="crumb.fragment"
+                [state]="crumb.state"
+                [scroll]="crumb.scroll"
                 class="text-fg hover:text-link"
                 >{{ crumb.label }}</a
               >

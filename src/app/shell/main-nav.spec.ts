@@ -12,7 +12,7 @@ class Page {}
 
 /** The app's `/accounts` redirect with stub pages in place of the lazy features. */
 const testRoutes: Routes = [
-  ...routes.filter((route) => route.path === 'accounts' && route.redirectTo),
+  ...routes.filter((route) => route.path === 'accounts' && route.canActivate),
   { path: 'dashboard', component: Page },
   { path: 'accounts/:id', component: Page },
 ];
@@ -51,18 +51,22 @@ describe('MainNav', () => {
     expect(link(nav, 'Dashboard')?.getAttribute('aria-current')).toBeNull();
   });
 
-  it('links Accounts to "My accounts" with the query the dashboard was left with', async () => {
+  it('links Accounts to the dashboard with the query it was left with', async () => {
     await harness.navigateByUrl('/dashboard?status=Active&page=2');
     await harness.navigateByUrl('/accounts/103');
     const nav = renderNav();
-    expect(link(nav, 'Accounts')?.getAttribute('href')).toBe(
-      '/dashboard?status=Active&page=2#my-accounts',
-    );
+    expect(link(nav, 'Accounts')?.getAttribute('href')).toBe('/dashboard?status=Active&page=2');
     expect(link(nav, 'Dashboard')?.getAttribute('href')).toBe('/dashboard?status=Active&page=2');
   });
 
   it('redirects a bare /accounts to "My accounts", keeping its query', async () => {
+    const router = TestBed.inject(Router);
+    const sections: unknown[] = [];
+    router.events.subscribe(() =>
+      sections.push(router.currentNavigation()?.extras.state?.['section']),
+    );
     await harness.navigateByUrl('/accounts?q=mar');
-    expect(TestBed.inject(Router).url).toBe('/dashboard?q=mar#my-accounts');
+    expect(router.url).toBe('/dashboard?q=mar');
+    expect(sections).toContain('my-accounts');
   });
 });

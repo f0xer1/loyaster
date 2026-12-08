@@ -1,5 +1,6 @@
 import { inject } from '@angular/core';
-import { Router, type Routes } from '@angular/router';
+import { type ActivatedRouteSnapshot, RedirectCommand, Router, type Routes } from '@angular/router';
+import { toSection } from '@core/navigation/section-link';
 import { NotFoundPage } from './shell/not-found-page';
 
 export const routes: Routes = [
@@ -12,8 +13,15 @@ export const routes: Routes = [
   {
     path: 'accounts',
     pathMatch: 'full',
-    redirectTo: ({ queryParams }) =>
-      inject(Router).createUrlTree(['/dashboard'], { queryParams, fragment: 'my-accounts' }),
+    children: [],
+    // A guard, not redirectTo: only a RedirectCommand carries the scroll target.
+    canActivate: [
+      ({ queryParams }: ActivatedRouteSnapshot) =>
+        new RedirectCommand(
+          inject(Router).createUrlTree(['/dashboard'], { queryParams }),
+          toSection('my-accounts'),
+        ),
+    ],
   },
   {
     path: 'accounts',

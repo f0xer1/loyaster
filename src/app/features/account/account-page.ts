@@ -4,6 +4,7 @@ import { Component, computed, inject, input } from '@angular/core';
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 import { RoleService } from '@core/auth/role-service';
 import { QueryMemory } from '@core/navigation/query-memory';
+import { toSection } from '@core/navigation/section-link';
 import { ToastService } from '@core/toast/toast-service';
 import { type Account } from '@shared/models/account';
 import { Badge, Button, Card, Icon, PageSection } from '@shared/ui';
@@ -73,7 +74,7 @@ export class AccountPage {
     const queryParams = this.#queryMemory.forPath('/dashboard');
     return [
       { label: 'Dashboard', link: '/dashboard', queryParams },
-      { label: 'Accounts', link: '/dashboard', queryParams, fragment: 'my-accounts' },
+      { label: 'Accounts', link: '/dashboard', queryParams, ...toSection('my-accounts') },
       { label: this.account().name },
     ];
   });

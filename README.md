@@ -96,9 +96,9 @@ For example: `/dashboard?tab=pending&status=Active&sort=premium&order=desc&page=
 - **Sticky header.** The header is `position: sticky` only where it leaves enough of the screen: at least 768 × 640 CSS px (a `sticky-header` Tailwind variant). On phones, in short windows and at 200 % zoom it scrolls away with the page (WCAG 1.4.10 Reflow).
 - **One offset.** `StickyHeader` measures the header with a `ResizeObserver` and publishes `--app-header-height`. The root's `scroll-padding-top` uses it, which keeps focused elements out from under the header (WCAG 2.4.11), and `ViewportScroller` reads the same value as its anchor offset. Where the header is not sticky the value is 0.
 - **Router scrolling** (`withInMemoryScrolling`): a new page starts at the top, Back and Forward restore the position, a fragment scrolls to its element and moves focus to it. Navigations that only change state on the same page (filters, sort, paging, work queue tab, opening and closing the policy dialog) pass `scroll: 'manual'`, so the page does not jump.
-- **Late data.** The router scrolls once, right after render, while tables are still skeletons. `ScrollKeeper` re-applies the same target each time the page changes size, until the user scrolls, types or clicks, or for 5 seconds. Without it, Back to the dashboard stopped short and `/dashboard#my-accounts` landed above the section.
-- **Accounts.** There is no separate list page: "Accounts" and the breadcrumb point to `/dashboard#my-accounts`, and a bare `/accounts` redirects there with its query. `QueryMemory` remembers the last query of each page, so these links return to the dashboard with the filters, sort and page it was left with. Clicking the item again while already there scrolls again.
-- **Motion.** On the same page the router's scroll glides: "Accounts" on the dashboard to "My accounts", "Dashboard" back to the top. `ScrollMotion` sets `data-smooth-scroll` on the root, which turns on `scroll-behavior: smooth` unless the user prefers reduced motion. A new page and Back still jump, since the page is still loading or the position is restored. On the same page `ScrollKeeper` stays out, so it cannot cut the animation.
+- **Late data.** The router scrolls once, right after render, while tables are still skeletons. `ScrollKeeper` re-applies the same target each time the page changes size, until the user scrolls, types or clicks, or for 5 seconds. Without it, Back to the dashboard stopped short and "Accounts" from an account page landed above the section.
+- **Accounts.** There is no separate list page: "Accounts" and the breadcrumb open `/dashboard` and scroll to "My accounts" with `element.scrollIntoView()`, and a bare `/accounts` redirects there with its query. The target travels in navigation state (`toSection()`), not as a `#fragment`, so the URL stays clean: a reload or a shared link opens the dashboard at the top, and Back and Forward restore their own position. `QueryMemory` remembers the last query of each page, so these links return to the dashboard with the filters, sort and page it was left with. Clicking the item again while already there scrolls again.
+- **Motion.** On the same page the scroll glides: "Accounts" on the dashboard to "My accounts", "Dashboard" back to the top. `ScrollMotion` sets `data-smooth-scroll` on the root, which turns on `scroll-behavior: smooth` unless the user prefers reduced motion. A new page and Back still jump, since the page is still loading or the position is restored. On the same page `ScrollKeeper` stays out, so it cannot cut the animation.
 - **Skip link.** "Skip to main content" moves focus to `<main>` without adding `#main` to the URL, which would be a router navigation.
 
 ## Data fetching, caching and errors
@@ -153,7 +153,7 @@ Full table: [ADR 0006](docs/adr/0006-data-fetching-and-caching.md).
   - work queue with tabs (roving tabindex, URL state);
   - portfolio goals, quick actions, market intelligence;
   - "My accounts" with server-side search, status / appetite filters, sort on eleven columns (headers or the Sort menu), paging and page size, all in the URL. Group arranges the rows of the page by status, line or appetite (`group` in the URL, no new request). "+ New" is a stub like the quick actions.
-- [x] **Navigation**: the header (greeting and main nav) stays pinned while the page scrolls, on screens at least 768 px wide and 640 px tall. "Accounts" leads to "My accounts" on the dashboard (`/dashboard#my-accounts`) from any page, and is the current item on account pages. See [Navigation and scrolling](#navigation-and-scrolling).
+- [x] **Navigation**: the header (greeting and main nav) stays pinned while the page scrolls, on screens at least 768 px wide and 640 px tall. "Accounts" leads to "My accounts" on the dashboard from any page, and is the current item on account pages. See [Navigation and scrolling](#navigation-and-scrolling).
 - [x] **Account page:**
   - resolver with a cached detail request;
   - header and "Needs attention";
@@ -177,7 +177,7 @@ Full table: [ADR 0006](docs/adr/0006-data-fetching-and-caching.md).
   - AA contrast for text and badges;
   - the whole e2e scenario works with the keyboard alone.
 - [x] **Responsive** at 1440, 1280, 1024 and 768 px with no page-level horizontal scroll. Wide tables scroll inside their cards, and the first column of "My accounts" is sticky.
-- [x] **Tests:** 51 unit and component tests (Vitest), two Playwright scenarios: the happy path and returning to "My accounts" with the same filters.
+- [x] **Tests:** 53 unit and component tests (Vitest), two Playwright scenarios: the happy path and returning to "My accounts" with the same filters.
 - [x] **CI** on every pull request; **lazy-loaded** features; **module boundaries** checked by ESLint.
 - [x] **Performance:** about 98 kB initial transfer. The user menu (it brings the CDK overlay) loads after the first paint, the communication list when it scrolls into view.
 
