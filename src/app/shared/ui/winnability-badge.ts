@@ -22,13 +22,20 @@ const STEPS = [1, 2, 3, 4] as const;
       }
     </span>
     @if (showLabel()) {
-      <span aria-hidden="true" class="text-fg-secondary">{{ level() }}</span>
+      <span
+        aria-hidden="true"
+        [class]="compact() ? 'hidden text-fg-secondary min-[90rem]:inline' : 'text-fg-secondary'"
+      >
+        {{ level() }}
+      </span>
     }
   `,
 })
 export class WinnabilityBadge {
   readonly level = input.required<WinnabilityLevel>();
   readonly showLabel = input(true);
+  /** Hides the text label below 1440 px, where the dots alone keep the table narrow. */
+  readonly compact = input(false);
 
   protected readonly steps = STEPS;
   protected readonly rank = computed(() => winnabilityScale(this.level()).rank);

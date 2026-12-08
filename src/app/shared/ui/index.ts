@@ -11,3 +11,5 @@ export { type IconName } from './icons';
 export { Skeleton } from './skeleton';
 export { StatusDot } from './status-dot';
 export { WinnabilityBadge } from './winnability-badge';
+export { Paginator } from './paginator';
+export { type SortDirection, SortButton } from './sort-button';

@@ -93,6 +93,16 @@ export function applyPatch(query: AccountsQuery, patch: Partial<AccountsQuery>):
   return 'page' in patch ? next : { ...next, page: 1 };
 }
 
+/** Header click cycles a column: ascending, descending, then back to unsorted. */
+export function nextSort(
+  query: AccountsQuery,
+  key: AccountSortKey,
+): Pick<AccountsQuery, 'sort' | 'order'> {
+  if (query.sort !== key) return { sort: key, order: 'asc' };
+  if (query.order === 'asc') return { sort: key, order: 'desc' };
+  return { sort: null, order: 'asc' };
+}
+
 /** Comma-separated list, filtered to known values and kept in their canonical order. */
 function pickList<T extends string>(raw: string | null, allowed: readonly T[]): T[] {
   const values = new Set((raw ?? '').split(','));

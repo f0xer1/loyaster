@@ -1,0 +1,81 @@
+<button
+  type="button"
+  uiButton
+  variant="outline"
+  size="sm"
+  cdkOverlayOrigin
+  #origin="cdkOverlayOrigin"
+  aria-haspopup="dialog"
+  [attr.aria-expanded]="open()"
+  [attr.aria-label]="buttonLabel()"
+  (click)="toggleOpen()"
+>
+  <ui-icon name="filter" [size]="14" />
+  Filter
+  @if (activeCount()) {
+    <span
+      aria-hidden="true"
+      class="grid size-4 place-items-center rounded-full bg-primary-solid text-2xs text-on-primary"
+    >
+      {{ activeCount() }}
+    </span>
+  }
+</button>
+
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="origin"
+  [cdkConnectedOverlayOpen]="open()"
+  [cdkConnectedOverlayPositions]="positions"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+  (backdropClick)="open.set(false)"
+  (detach)="open.set(false)"
+  (overlayKeydown)="$event.key === 'Escape' && open.set(false)"
+>
+  <form
+    role="dialog"
+    aria-label="Filter accounts"
+    cdkTrapFocus
+    [cdkTrapFocusAutoCapture]="true"
+    class="grid w-64 gap-4 rounded-lg border border-line bg-surface-raised p-4 shadow-lg shadow-black/40"
+    (submit)="$event.preventDefault(); submit()"
+  >
+    <fieldset class="grid gap-2">
+      <legend class="mb-2 text-2xs font-semibold tracking-wide text-fg-muted uppercase">
+        Status
+      </legend>
+      @for (status of statuses; track status) {
+        <label class="flex items-center gap-2">
+          <input
+            type="checkbox"
+            class="size-4 accent-primary-solid"
+            [checked]="draftStatus().includes(status)"
+            (change)="toggleStatus(status, isChecked($event))"
+          />
+          {{ status }}
+        </label>
+      }
+    </fieldset>
+    <fieldset class="grid gap-2">
+      <legend class="mb-2 text-2xs font-semibold tracking-wide text-fg-muted uppercase">
+        Appetite
+      </legend>
+      @for (appetite of appetites; track appetite) {
+        <label class="flex items-center gap-2">
+          <input
+            type="checkbox"
+            class="size-4 accent-primary-solid"
+            [checked]="draftAppetite().includes(appetite)"
+            (change)="toggleAppetite(appetite, isChecked($event))"
+          />
+          {{ appetite }}
+        </label>
+      }
+    </fieldset>
+    <div class="flex justify-end gap-2">
+      <button type="button" uiButton variant="ghost" size="sm" (click)="clear()">Clear</button>
+      <button type="submit" uiButton size="sm">Apply</button>
+    </div>
+  </form>
+</ng-template>

@@ -3,6 +3,7 @@ import {
   type AccountsQuery,
   applyPatch,
   DEFAULT_ACCOUNTS_QUERY,
+  nextSort,
   parseAccountsQuery,
   toQueryParams,
 } from './accounts-query';
@@ -48,5 +49,14 @@ describe('accounts query', () => {
     const onPage3 = { ...DEFAULT_ACCOUNTS_QUERY, page: 3 };
     expect(applyPatch(onPage3, { q: 'cargo' }).page).toBe(1);
     expect(applyPatch(onPage3, { page: 4 }).page).toBe(4);
+  });
+
+  it('cycles a column through ascending, descending and unsorted', () => {
+    const asc = { ...DEFAULT_ACCOUNTS_QUERY, ...nextSort(DEFAULT_ACCOUNTS_QUERY, 'premium') };
+    expect(asc).toMatchObject({ sort: 'premium', order: 'asc' });
+    const desc = { ...asc, ...nextSort(asc, 'premium') };
+    expect(desc).toMatchObject({ sort: 'premium', order: 'desc' });
+    expect(nextSort(desc, 'premium')).toEqual({ sort: null, order: 'asc' });
+    expect(nextSort(desc, 'name')).toEqual({ sort: 'name', order: 'asc' });
   });
 });

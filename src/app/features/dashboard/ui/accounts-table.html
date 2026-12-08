@@ -1,0 +1,163 @@
+@let current = state();
+@switch (current.status) {
+  @case ('error') {
+    <ui-error-state [error]="current.error" (retry)="retry.emit()" />
+  }
+  @default {
+    @if (rows(); as items) {
+      @if (items.length) {
+        <div
+          role="region"
+          tabindex="0"
+          [attr.aria-label]="caption()"
+          [attr.aria-busy]="current.status === 'loading'"
+          class="max-h-[32rem] overflow-auto transition-opacity"
+          [class.opacity-60]="current.status === 'loading'"
+        >
+          <table class="w-full border-collapse whitespace-nowrap">
+            <caption class="sr-only">
+              {{
+                caption()
+              }}
+            </caption>
+            <thead>
+              <tr>
+                @for (column of columns; track column.id) {
+                  @let sorted = direction(column);
+                  <th
+                    scope="col"
+                    class="sticky top-0 z-10 bg-surface px-3 py-2 text-2xs font-medium tracking-wide text-fg-muted uppercase shadow-[inset_0_-1px_0_var(--color-line)] first:left-0 first:z-20"
+                    [class.text-right]="column.numeric"
+                    [class.text-left]="!column.numeric"
+                    [attr.aria-sort]="sorted"
+                  >
+                    @if (column.sortKey && sorted) {
+                      <ui-sort-button
+                        [label]="column.label"
+                        [direction]="sorted"
+                        (sortToggle)="sortChange.emit(column.sortKey)"
+                      >
+                        {{ column.label }}
+                      </ui-sort-button>
+                    } @else {
+                      {{ column.label }}
+                    }
+                  </th>
+                }
+                <th
+                  scope="col"
+                  class="sticky top-0 z-10 bg-surface px-3 py-2 shadow-[inset_0_-1px_0_var(--color-line)]"
+                >
+                  <span class="sr-only">Actions</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of items; track row.id) {
+                <tr class="group">
+                  @for (column of columns; track column.id) {
+                    <td
+                      class="h-12 border-b border-line px-3 tabular group-focus-within:bg-row-hover group-hover:bg-row-hover first:sticky first:left-0 first:bg-surface first:group-focus-within:bg-surface-raised first:group-hover:bg-surface-raised"
+                      [class.text-right]="column.numeric"
+                    >
+                      @switch (column.kind) {
+                        @case ('account') {
+                          <a
+                            [routerLink]="['/accounts', row.id]"
+                            class="grid leading-tight text-fg no-underline hover:text-link"
+                          >
+                            <span class="font-medium">{{ row.name }}</span>
+                            <span class="text-xs text-fg-muted">{{ row.segment }}</span>
+                          </a>
+                        }
+                        @case ('text') {
+                          {{ column.id === 'line' ? row.line : row.broker }}
+                        }
+                        @case ('date') {
+                          {{ row.renewalDate | shortDate }}
+                        }
+                        @case ('accent-money') {
+                          <span class="font-bold text-link">{{ row.premium | money }}</span>
+                        }
+                        @case ('money') {
+                          {{ row.ratedPremium | money }}
+                        }
+                        @case ('loss-ratio') {
+                          <ui-badge [tone]="lossRatioTone(row.lossRatio) ?? 'neutral'">
+                            {{ row.lossRatio | percentValue }}
+                          </ui-badge>
+                        }
+                        @case ('appetite') {
+                          <ui-badge>{{ row.appetite }}</ui-badge>
+                        }
+                        @case ('status') {
+                          <ui-status-dot [tone]="row.status === 'Active' ? 'success' : 'info'">
+                            {{ row.status }}
+                          </ui-status-dot>
+                        }
+                        @case ('triage') {
+                          <ui-badge tone="outline">{{ row.triage }}</ui-badge>
+                        }
+                        @case ('winnability') {
+                          <ui-winnability-badge [level]="row.winnability" [compact]="true" />
+                        }
+                      }
+                    </td>
+                  }
+                  <td
+                    class="h-12 border-b border-line px-3 text-right group-focus-within:bg-row-hover group-hover:bg-row-hover"
+                  >
+                    <button
+                      type="button"
+                      uiIconButton
+                      [cdkMenuTriggerFor]="rowMenu"
+                      [attr.aria-label]="'Actions for ' + row.name"
+                    >
+                      <ui-icon name="more" />
+                    </button>
+                    <ng-template #rowMenu>
+                      <div
+                        cdkMenu
+                        class="min-w-44 rounded-lg border border-line bg-surface-raised p-1 shadow-lg shadow-black/40"
+                      >
+                        <a
+                          cdkMenuItem
+                          [routerLink]="['/accounts', row.id]"
+                          class="flex items-center gap-2 rounded-sm px-3 py-2 text-fg no-underline hover:bg-row-hover focus:bg-row-hover focus:outline-none"
+                        >
+                          <ui-icon name="eye" [size]="14" /> Open account
+                        </a>
+                        <a
+                          cdkMenuItem
+                          [routerLink]="['/accounts', row.id, 'policies', 'new']"
+                          class="flex items-center gap-2 rounded-sm px-3 py-2 text-fg no-underline hover:bg-row-hover focus:bg-row-hover focus:outline-none"
+                        >
+                          <ui-icon name="plus" [size]="14" /> Add policy
+                        </a>
+                      </div>
+                    </ng-template>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <ui-empty-state
+          title="No accounts match"
+          message="Try another search term or clear the filters."
+        >
+          <button
+            type="button"
+            class="mt-2 font-semibold text-link hover:underline"
+            (click)="resetFilters.emit()"
+          >
+            Clear filters
+          </button>
+        </ui-empty-state>
+      }
+    } @else {
+      <ui-skeleton [rows]="6" />
+    }
+  }
+}
