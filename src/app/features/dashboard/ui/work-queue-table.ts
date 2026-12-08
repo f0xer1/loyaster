@@ -41,7 +41,7 @@ const STATUS_TONE: Record<WorkItemStatus, Tone> = {
     Menu,
     MenuItem,
   ],
-  host: { class: 'block min-w-0' },
+  host: { class: 'block min-w-0 xl:flex xl:flex-1 xl:flex-col' },
   template: `
     @let current = state();
     @switch (current.status) {
@@ -51,7 +51,12 @@ const STATUS_TONE: Record<WorkItemStatus, Tone> = {
       @default {
         @if (rows(); as items) {
           @if (items.length) {
-            <div class="max-h-96 overflow-auto" [attr.aria-busy]="current.status === 'loading'">
+            <!-- On wide screens the card is as tall as its neighbours: the list fills it and
+                 scrolls (contain-size keeps the list from making the row taller). -->
+            <div
+              class="max-h-96 overflow-auto xl:max-h-none xl:flex-1 xl:contain-size"
+              [attr.aria-busy]="current.status === 'loading'"
+            >
               <table class="w-full border-collapse whitespace-nowrap">
                 <caption class="sr-only">
                   {{
