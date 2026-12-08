@@ -162,7 +162,7 @@
         </ui-empty-state>
       }
     } @else {
-      <ui-skeleton [rows]="6" />
+      <ui-table-skeleton [rows]="pageSize()" class="max-h-[40rem] overflow-hidden" />
     }
   }
 }

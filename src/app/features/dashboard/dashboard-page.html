@@ -50,6 +50,7 @@
     <app-accounts-table
       [state]="accounts.state()"
       [sort]="accounts.query()"
+      [pageSize]="accounts.query().size"
       [groupBy]="accounts.groupBy()"
       [caption]="caption()"
       (sortChange)="accounts.sortBy($event)"

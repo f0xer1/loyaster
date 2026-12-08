@@ -32,7 +32,15 @@ import { type PolicyRow } from '../data-access/policy-math';
               }
             </ul>
           } @else {
-            <ui-skeleton [rows]="1" size="block" />
+            <ui-skeleton>
+              <div
+                class="grid auto-cols-[minmax(12rem,1fr)] grid-flow-col gap-4 overflow-hidden pb-1"
+              >
+                @for (card of [1, 2, 3, 4]; track card) {
+                  <div class="ghost h-24 rounded-lg"></div>
+                }
+              </div>
+            </ui-skeleton>
           }
         }
       }

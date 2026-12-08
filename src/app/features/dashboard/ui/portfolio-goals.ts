@@ -33,7 +33,14 @@ import { GoalRange } from './goal-range';
             }
           </ul>
         } @else {
-          <ui-skeleton [rows]="4" size="line" />
+          <ui-skeleton>
+            <div class="grid gap-6">
+              <div class="ghost h-24"></div>
+              <div class="ghost h-24"></div>
+              <div class="ghost h-15.5"></div>
+              <div class="ghost h-15.5"></div>
+            </div>
+          </ui-skeleton>
         }
       }
     }

@@ -6,7 +6,7 @@ import { RoleService } from '@core/auth/role-service';
 import { QueryMemory } from '@core/navigation/query-memory';
 import { ToastService } from '@core/toast/toast-service';
 import { type Account } from '@shared/models/account';
-import { Badge, Button, Card, Icon, PageSection, Skeleton } from '@shared/ui';
+import { Badge, Button, Card, Icon, PageSection } from '@shared/ui';
 import { scrollBehavior } from '@shared/utils/motion';
 import { detailsSections } from './account-sections';
 import { PoliciesPanel } from './policies-panel/policies-panel';
@@ -23,6 +23,7 @@ import { Breadcrumb, type Crumb } from './ui/breadcrumb';
 import { ComplianceList } from './ui/compliance-list';
 import { DetailsNav } from './ui/details-nav';
 import { MessageList } from './ui/message-list';
+import { MessageListSkeleton } from './ui/message-list-skeleton';
 import { MetricCards } from './ui/metric-cards';
 import { PolicyCards } from './ui/policy-cards';
 import { Recommendations } from './ui/recommendations';
@@ -36,7 +37,7 @@ import { WinnabilityPanel } from './ui/winnability-panel';
     Badge,
     Card,
     PageSection,
-    Skeleton,
+    MessageListSkeleton,
     AccountHeader,
     AttentionCard,
     MetricCards,

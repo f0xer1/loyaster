@@ -45,7 +45,17 @@ import { Badge, Button, Card, ErrorState, Icon, Skeleton } from '@shared/ui';
               }
             </ul>
           } @else {
-            <ui-skeleton [rows]="2" size="line" />
+            <ui-skeleton>
+              <div class="grid gap-5">
+                @for (row of [1, 2]; track row) {
+                  <div class="grid">
+                    <span class="ghost my-0.5 h-4 w-1/2"></span>
+                    <span class="ghost my-0.5 h-4"></span>
+                    <span class="ghost my-0.5 h-4 w-2/3"></span>
+                  </div>
+                }
+              </div>
+            </ui-skeleton>
           }
         }
       }

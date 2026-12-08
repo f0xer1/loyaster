@@ -1,19 +1,22 @@
 import { Component, computed, input } from '@angular/core';
 
-/** Screen readers hear "Loading…" once, not the shapes. */
+/**
+ * Screen readers hear "Loading…" once, not the shapes. Project `ghost` shapes sized like the
+ * loaded content to avoid layout shift; without content it draws plain rows.
+ */
 @Component({
   selector: 'ui-skeleton',
   host: { 'aria-busy': 'true', class: 'block' },
   template: `
     <span class="sr-only" role="status">Loading…</span>
-    <div aria-hidden="true" class="grid gap-3">
-      @for (row of rowList(); track row) {
-        <div
-          class="animate-pulse rounded-sm bg-surface-raised"
-          [class]="height()"
-          [style.width.%]="row % 3 === 2 ? 70 : 100"
-        ></div>
-      }
+    <div aria-hidden="true" class="contents">
+      <ng-content>
+        <div class="grid gap-3">
+          @for (row of rowList(); track row) {
+            <div class="ghost" [class]="height()" [style.width.%]="row % 3 === 2 ? 70 : 100"></div>
+          }
+        </div>
+      </ng-content>
     </div>
   `,
 })

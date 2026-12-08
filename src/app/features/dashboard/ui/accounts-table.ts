@@ -16,7 +16,7 @@ import {
   Menu,
   MenuItem,
   RowLink,
-  Skeleton,
+  TableSkeleton,
   SortButton,
   type SortDirection,
   StatusDot,
@@ -47,7 +47,7 @@ import { ACCOUNT_COLUMNS, type AccountColumn } from './accounts-columns';
     Icon,
     IconButton,
     RowLink,
-    Skeleton,
+    TableSkeleton,
     SortButton,
     StatusDot,
     WinnabilityBadge,
@@ -57,6 +57,7 @@ import { ACCOUNT_COLUMNS, type AccountColumn } from './accounts-columns';
 export class AccountsTable {
   readonly state = input.required<LoadState<Page<AccountRow>>>();
   readonly sort = input.required<Pick<AccountsQuery, 'sort' | 'order'>>();
+  readonly pageSize = input(10);
   readonly groupBy = input<AccountGroupKey | null>(null);
   readonly caption = input.required<string>();
   readonly sortChange = output<AccountSortKey>();

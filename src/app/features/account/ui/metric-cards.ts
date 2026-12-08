@@ -64,7 +64,7 @@ import { ExposureChart } from './exposure-chart';
 })
 export class MetricCards {
   readonly account = input.required<Account>();
-  readonly exposure = input.required<readonly ExposureSlice[]>();
+  readonly exposure = input.required<readonly ExposureSlice[] | null>();
   readonly seeFactors = output();
   readonly viewHistory = output<HistoryMetric>();
 

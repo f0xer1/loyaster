@@ -43,7 +43,10 @@ export class PoliciesStore {
         return { status: 'error', error: state.error };
     }
   });
-  readonly exposure = computed(() => computeExposure(this.#policies()));
+  readonly exposure = computed(() => {
+    const policies = dataOf(this.#state());
+    return policies ? computeExposure(policies) : null;
+  });
 
   constructor() {
     this.#load$

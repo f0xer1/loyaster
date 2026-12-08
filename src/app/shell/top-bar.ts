@@ -12,7 +12,16 @@ import { UserMenu } from './user-menu';
   template: `
     <div class="border-b border-line">
       <div class="mx-auto flex max-w-page items-center gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <p class="min-w-0 flex-1 text-lg font-semibold text-balance">{{ session.greeting() }}</p>
+        <p class="min-w-0 flex-1 text-lg font-semibold text-balance">
+          @if (session.loading()) {
+            <span
+              aria-hidden="true"
+              class="ghost inline-block h-5 w-80 max-w-full align-middle"
+            ></span>
+          } @else {
+            {{ session.greeting() }}
+          }
+        </p>
         <label class="relative hidden md:block">
           <span class="sr-only">Global search (not available in this demo)</span>
           <ui-icon
@@ -38,6 +47,7 @@ import { UserMenu } from './user-menu';
           <span
             aria-hidden="true"
             class="grid size-9 place-items-center rounded-full bg-primary-strong text-xs font-semibold text-on-primary"
+            [class.animate-pulse]="session.loading()"
           >
             {{ session.me()?.initials }}
           </span>

@@ -13,7 +13,7 @@ import {
   IconButton,
   Menu,
   MenuItem,
-  Skeleton,
+  TableSkeleton,
   StatusDot,
 } from '@shared/ui';
 import { lossRatioTone } from '@shared/utils/tone';
@@ -37,7 +37,7 @@ const HIGH_RATE_CHANGE = 5;
     ErrorState,
     Icon,
     IconButton,
-    Skeleton,
+    TableSkeleton,
     StatusDot,
   ],
   templateUrl: './policies-table.html',

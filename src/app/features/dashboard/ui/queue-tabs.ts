@@ -32,6 +32,8 @@ import { type QueueTabView } from '../data-access/work-queue-store';
         {{ tab.label }}
         @if (tab.count !== null) {
           ({{ tab.count }})
+        } @else {
+          <span aria-hidden="true" class="ghost inline-block h-3 w-5 align-middle"></span>
         }
       </button>
     }

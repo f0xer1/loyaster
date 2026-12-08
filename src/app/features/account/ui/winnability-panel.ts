@@ -57,7 +57,17 @@ import { TrendChart } from './trend-chart';
             />
           </div>
         } @else {
-          <ui-skeleton [rows]="2" size="block" />
+          <ui-skeleton>
+            <div class="grid gap-4 lg:grid-cols-3">
+              <div class="ghost h-38 rounded-lg"></div>
+              <div class="ghost h-38 rounded-lg"></div>
+              <div class="ghost h-38 rounded-lg"></div>
+            </div>
+            <div class="mt-4 grid gap-4 lg:grid-cols-2">
+              <div class="ghost h-72 rounded-lg"></div>
+              <div class="ghost h-72 rounded-lg"></div>
+            </div>
+          </ui-skeleton>
         }
       }
     }

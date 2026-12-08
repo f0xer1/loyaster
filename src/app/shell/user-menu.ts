@@ -12,8 +12,9 @@ import { type Role, ROLES } from '@shared/models/role';
       [cdkMenuTriggerFor]="menu"
       [attr.aria-label]="'User menu, role: ' + role()"
       class="grid size-9 place-items-center rounded-full bg-primary-strong text-xs font-semibold text-on-primary hover:brightness-125"
+      [class.animate-pulse]="me() === undefined"
     >
-      {{ me()?.initials ?? '?' }}
+      {{ me() === null ? '?' : me()?.initials }}
     </button>
 
     <ng-template #menu>
@@ -46,7 +47,7 @@ import { type Role, ROLES } from '@shared/models/role';
   `,
 })
 export class UserMenu {
-  readonly me = input<Me>();
+  readonly me = input<Me | null>();
   readonly role = input.required<Role>();
   readonly roleChange = output<Role>();
 

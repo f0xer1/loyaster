@@ -1,7 +1,8 @@
 import { Component, computed, input, output, signal } from '@angular/core';
 import { dataOf, type LoadState } from '@shared/models/load-state';
 import { type Message } from '@shared/models/message';
-import { ChoiceMenu, EmptyState, ErrorState, SearchField, Skeleton } from '@shared/ui';
+import { ChoiceMenu, EmptyState, ErrorState, SearchField } from '@shared/ui';
+import { MessageListSkeleton } from './message-list-skeleton';
 import { type ReplyDraft } from '../data-access/account-detail-store';
 import { MessageCard } from './message-card';
 import {
@@ -15,7 +16,7 @@ import {
 
 @Component({
   selector: 'app-message-list',
-  imports: [ChoiceMenu, EmptyState, ErrorState, SearchField, Skeleton, MessageCard],
+  imports: [ChoiceMenu, EmptyState, ErrorState, SearchField, MessageCard, MessageListSkeleton],
   templateUrl: './message-list.html',
 })
 export class MessageList {

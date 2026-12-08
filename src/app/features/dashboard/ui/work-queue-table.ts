@@ -14,7 +14,7 @@ import {
   Menu,
   MenuItem,
   RowLink,
-  Skeleton,
+  TableSkeleton,
   StatusDot,
 } from '@shared/ui';
 
@@ -34,7 +34,7 @@ const STATUS_TONE: Record<WorkItemStatus, Tone> = {
     EmptyState,
     ErrorState,
     RowLink,
-    Skeleton,
+    TableSkeleton,
     StatusDot,
     Icon,
     IconButton,
@@ -147,7 +147,10 @@ const STATUS_TONE: Record<WorkItemStatus, Tone> = {
             <ui-empty-state title="Nothing in this queue" icon="check" />
           }
         } @else {
-          <ui-skeleton [rows]="5" />
+          <ui-table-skeleton
+            [rows]="8"
+            class="max-h-96 overflow-hidden xl:max-h-none xl:flex-1 xl:contain-size"
+          />
         }
       }
     }

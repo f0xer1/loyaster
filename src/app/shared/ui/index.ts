@@ -9,6 +9,7 @@ export { ErrorState } from './error-state';
 export { Icon } from './icon';
 export { type IconName } from './icons';
 export { Skeleton } from './skeleton';
+export { TableSkeleton } from './table-skeleton';
 export { StatusDot } from './status-dot';
 export { WinnabilityBadge } from './winnability-badge';
 export { Paginator } from './paginator';

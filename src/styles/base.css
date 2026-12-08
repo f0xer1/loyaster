@@ -70,3 +70,8 @@
 @utility tabular {
   font-variant-numeric: tabular-nums;
 }
+
+/* Placeholder shape; visible on both surface and raised cards. */
+@utility ghost {
+  @apply animate-pulse rounded-sm bg-fg/8;
+}

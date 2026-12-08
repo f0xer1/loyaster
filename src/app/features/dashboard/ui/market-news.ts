@@ -36,7 +36,18 @@ import { TONE_SOLID } from '@shared/ui/tone-classes';
             }
           </ul>
         } @else {
-          <ui-skeleton [rows]="3" size="line" />
+          <ui-skeleton>
+            @for (row of [1, 2, 3]; track row) {
+              <div class="flex gap-3 border-b border-line py-2 last:border-b-0">
+                <span class="ghost mt-1 size-3 shrink-0 rounded-full"></span>
+                <span class="grid flex-1 gap-0.5">
+                  <span class="ghost my-0.5 h-4"></span>
+                  <span class="ghost my-0.5 hidden h-4 w-2/3 xl:block"></span>
+                  <span class="ghost my-0.5 h-3 w-1/3"></span>
+                </span>
+              </div>
+            }
+          </ui-skeleton>
         }
       }
     }
